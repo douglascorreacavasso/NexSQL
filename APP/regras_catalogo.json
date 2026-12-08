@@ -1,0 +1,287 @@
+[
+  {
+    "id": "parenteses",
+    "titulo": "Parênteses sem par",
+    "nivel": "erro"
+  },
+  {
+    "id": "aberto",
+    "titulo": "Texto ou comentário sem fechar",
+    "nivel": "erro"
+  },
+  {
+    "id": "digitacao",
+    "titulo": "Palavra do SQL escrita errada",
+    "nivel": "erro"
+  },
+  {
+    "id": "virgula_sobrando",
+    "titulo": "Vírgula sobrando",
+    "nivel": "erro"
+  },
+  {
+    "id": "virgula_faltando",
+    "titulo": "Vírgula faltando entre colunas",
+    "nivel": "erro"
+  },
+  {
+    "id": "join_sem_on",
+    "titulo": "JOIN sem a condição ON",
+    "nivel": "erro"
+  },
+  {
+    "id": "igual_null",
+    "titulo": "Comparação com NULL usando =",
+    "nivel": "erro"
+  },
+  {
+    "id": "agregada_no_where",
+    "titulo": "Soma ou contagem dentro do WHERE",
+    "nivel": "erro"
+  },
+  {
+    "id": "group_by_faltando",
+    "titulo": "Coluna fora do GROUP BY",
+    "nivel": "erro"
+  },
+  {
+    "id": "apelido_desconhecido",
+    "titulo": "Apelido de tabela que não existe",
+    "nivel": "erro"
+  },
+  {
+    "id": "apelido_repetido",
+    "titulo": "Dois apelidos iguais",
+    "nivel": "erro"
+  },
+  {
+    "id": "alias_no_where",
+    "titulo": "Nome de coluna calculada usado no WHERE",
+    "nivel": "atencao"
+  },
+  {
+    "id": "sem_where_perigo",
+    "titulo": "UPDATE ou DELETE sem WHERE",
+    "nivel": "erro"
+  },
+  {
+    "id": "insert_contagem",
+    "titulo": "INSERT com número diferente de colunas e valores",
+    "nivel": "erro"
+  },
+  {
+    "id": "having_sem_group",
+    "titulo": "HAVING sem GROUP BY",
+    "nivel": "atencao"
+  },
+  {
+    "id": "falta_ponto_virgula",
+    "titulo": "Dois comandos colados",
+    "nivel": "atencao"
+  },
+  {
+    "id": "select_sem_from",
+    "titulo": "Coluna de tabela sem FROM",
+    "nivel": "erro"
+  },
+  {
+    "id": "concat_pipes",
+    "titulo": "Juntar textos com ||",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_getdate",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_isnull2",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_len",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_ifnull",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_now",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_length",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_charlen",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_dateadd_my",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_groupconcat",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_stringagg",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_iif",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_curdate",
+    "titulo": "Escrita de outro banco",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_limit_top",
+    "titulo": "LIMIT ou TOP do banco errado",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_delimitadores",
+    "titulo": "Aspas de nome do banco errado",
+    "nivel": "erro"
+  },
+  {
+    "id": "d_aspas_duplas",
+    "titulo": "Texto entre aspas duplas",
+    "nivel": "atencao"
+  },
+  {
+    "id": "d_auto_increment",
+    "titulo": "Número automático do banco errado",
+    "nivel": "erro"
+  },
+  {
+    "id": "proc_parametros",
+    "titulo": "Parâmetros da procedure",
+    "nivel": "erro"
+  },
+  {
+    "id": "order_em_view",
+    "titulo": "ORDER BY dentro de view ou subconsulta",
+    "nivel": "erro"
+  },
+  {
+    "id": "and_or",
+    "titulo": "AND e OR misturados sem parênteses",
+    "nivel": "atencao"
+  },
+  {
+    "id": "not_in_null",
+    "titulo": "NOT IN com subconsulta",
+    "nivel": "atencao"
+  },
+  {
+    "id": "left_anulado",
+    "titulo": "LEFT JOIN que vira INNER JOIN",
+    "nivel": "atencao"
+  },
+  {
+    "id": "virgula_join",
+    "titulo": "Tabelas ligadas por vírgula",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "sem_nome_coluna",
+    "titulo": "Coluna calculada sem nome",
+    "nivel": "atencao"
+  },
+  {
+    "id": "top_sem_order",
+    "titulo": "TOP/LIMIT sem ORDER BY",
+    "nivel": "atencao"
+  },
+  {
+    "id": "divisao_inteira",
+    "titulo": "Divisão que corta os decimais",
+    "nivel": "atencao"
+  },
+  {
+    "id": "nolock",
+    "titulo": "Leitura com NOLOCK",
+    "nivel": "atencao"
+  },
+  {
+    "id": "between_data",
+    "titulo": "BETWEEN com data e hora",
+    "nivel": "atencao"
+  },
+  {
+    "id": "ambigua",
+    "titulo": "Coluna sem dizer a tabela",
+    "nivel": "atencao"
+  },
+  {
+    "id": "coluna_esquema",
+    "titulo": "Coluna ou tabela que não existe no esquema",
+    "nivel": "erro"
+  },
+  {
+    "id": "select_estrela",
+    "titulo": "SELECT *",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "funcao_na_coluna",
+    "titulo": "Função em volta da coluna no WHERE",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "like_inicio",
+    "titulo": "LIKE começando com %",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "order_numero",
+    "titulo": "ORDER BY ou GROUP BY por número",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "union_sem_all",
+    "titulo": "UNION sem ALL",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "distinct_group",
+    "titulo": "DISTINCT junto com GROUP BY",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "distinct_esconde",
+    "titulo": "DISTINCT escondendo repetição de JOIN",
+    "nivel": "atencao"
+  },
+  {
+    "id": "sub_no_select",
+    "titulo": "Subconsulta dentro do SELECT",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "count_coluna",
+    "titulo": "COUNT(coluna) e COUNT(*)",
+    "nivel": "melhoria"
+  },
+  {
+    "id": "view_estrela",
+    "titulo": "View com SELECT *",
+    "nivel": "atencao"
+  }
+]

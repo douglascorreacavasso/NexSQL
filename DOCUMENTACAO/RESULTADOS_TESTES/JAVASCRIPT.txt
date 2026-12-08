@@ -1,0 +1,2 @@
+gabaritos ok: 68 erros: 0
+Novos testes JS: CSV multilinha/aspas/campos extras, comparador exato, XLSX real, recusa JOIN sem relação — OK

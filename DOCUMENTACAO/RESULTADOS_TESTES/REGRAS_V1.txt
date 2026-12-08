@@ -1,0 +1,60 @@
+
+### selct nome form clientes where id = null [sqlserver]
+ [erro] digitacao: "selct" na linha 1 parece ser SELECT escrito errado. (corrige)
+ [erro] digitacao: "form" na linha 1 parece ser FROM escrito errado. (corrige)
+ [erro] igual_null: Na linha 1: "= NULL" nunca é verdadeiro. (corrige)
+ >> SELECT nome FROM clientes where id IS NULL
+
+### SELECT c.nome, COUNT(*), SUM(p.valor) FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.status = 'ok' AND c.ativo=1 OR c.vip=1 LIMIT 10 [sqlserver]
+ [erro] group_by_faltando: "c.nome" (linha 1) não está no GROUP BY nem dentro de COUNT/SUM/MAX…
+ [erro] d_limit_top: LIMIT na linha 1: o SQL Server não tem LIMIT. (corrige)
+ [atencao] and_or: WHERE (linha 1) mistura AND e OR sem parênteses.
+ [atencao] left_anulado: O WHERE (linha 1) filtra "p.status", que vem do LEFT JOIN com "pedidos".
+ [atencao] sem_nome_coluna: "COUNT(*)" (linha 1) não tem nome de coluna. (corrige)
+ [atencao] sem_nome_coluna: "SUM(p.valor)" (linha 1) não tem nome de coluna. (corrige)
+ [atencao] top_sem_order: LIMIT 10 sem ORDER BY (linha 1).
+ >> SELECT TOP 10 c.nome, COUNT(*) AS quantidade, SUM(p.valor) AS total_valor FROM clientes c LEFT JOIN pedidos p ON p.cliente_id = c.id WHERE p.status = 'ok' AND c.ativo=1 OR c.vip=1
+
+### SELECT TOP 5 a.nome b.cidade, x.y FROM clientes a, pedidos b [mysql]
+ [erro] virgula_faltando: Na linha 1, "nome" e "b" estão colados sem vírgula nem operador. (corrige)
+ [erro] apelido_desconhecido: "x.y" (linha 1) usa o apelido "x", que não aparece no FROM nem nos JOINs.
+ [erro] d_limit_top: TOP na linha 1: o MySQL não tem TOP. (corrige)
+ [erro] virgula_join: "pedidos" entra com vírgula (linha 1) e nada no WHERE liga ela às outras.
+ [atencao] top_sem_order: TOP 5 sem ORDER BY (linha 1).
+ >> SELECT  a.nome, b.cidade, x.y FROM clientes a, pedidos b LIMIT 5
+
+### UPDATE clientes SET ativo = 0 [mysql]
+ [erro] sem_where_perigo: UPDATE na linha 1 sem WHERE: muda TODAS as linhas de "clientes".
+ >> UPDATE clientes SET ativo = 0
+
+### SELECT nome, cidade, COUNT(*) AS qtd FROM clientes GROUP BY nome HAVING COUNT(*) > 1 ORDER BY 3 [sqlserver]
+ [erro] group_by_faltando: "cidade" (linha 1) não está no GROUP BY nem dentro de COUNT/SUM/MAX…
+ [melhoria] order_numero: ORDER BY 3 (linha 1) usa a posição da coluna. (corrige)
+ >> SELECT nome, cidade, COUNT(*) AS qtd FROM clientes GROUP BY nome HAVING COUNT(*) > 1 ORDER BY qtd
+
+### SELECT * FROM pedidos WHERE YEAR(data) = 2024 AND cliente_id NOT IN (SELECT id FROM bloqueados) AND nome LIKE '%ana' AND total > 1/2 [sqlserver]
+ [atencao] not_in_null: NOT IN (SELECT …) na linha 1.
+ [atencao] divisao_inteira: Divisão na linha 1 entre números inteiros.
+ [melhoria] select_estrela: SELECT * na linha 1.
+ [melhoria] funcao_na_coluna: YEAR(data) no WHERE (linha 1). (corrige)
+ [melhoria] like_inicio: LIKE '%ana' na linha 1.
+ >> SELECT * FROM pedidos WHERE data >= '2024-01-01' AND data < '2025-01-01' AND cliente_id NOT IN (SELECT id FROM bloqueados) AND nome LIKE '%ana' AND total > 1/2
+
+### CREATE VIEW v AS SELECT * FROM t ORDER BY x [sqlserver]
+ [erro] order_em_view: ORDER BY dentro da view "v" (linha 1).
+ [atencao] view_estrela: A view "v" usa SELECT *.
+ [melhoria] select_estrela: SELECT * na linha 1.
+ >> CREATE VIEW v AS SELECT * FROM t ORDER BY x
+
+### CREATE PROCEDURE sp(IN p_id INT) BEGIN SELECT * FROM t WHERE id = p_id; END [mysql]
+ [atencao] proc_parametros: A procedure "sp" não troca o DELIMITER.
+ [melhoria] select_estrela: SELECT * na linha 1.
+ >> CREATE PROCEDURE sp(IN p_id INT) BEGIN SELECT * FROM t WHERE id = p_id; END
+
+### SELECT `nome`, IFNULL(x,0), NOW() FROM `clientes` [sqlserver]
+ [erro] d_ifnull: IFNULL() na linha 1 é do MySQL. (corrige)
+ [erro] d_now: NOW() na linha 1 é do MySQL. (corrige)
+ [erro] d_delimitadores: `nome` (linha 1) e mais 1 usam crase. (corrige)
+ [atencao] sem_nome_coluna: "IFNULL(x, 0)" (linha 1) não tem nome de coluna. (corrige)
+ [atencao] sem_nome_coluna: "NOW()" (linha 1) não tem nome de coluna. (corrige)
+ >> SELECT [nome], ISNULL(x,0) AS x, GETDATE() AS data_hoje FROM [clientes]

@@ -1,0 +1,36 @@
+name: Validar NexSQL
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install cryptography Pillow
+      - run: python contrato.py
+        working-directory: APP
+      - run: python testes/ciclos_v4.py
+        working-directory: APP
+  windows-build:
+    if: github.event_name == 'workflow_dispatch'
+    needs: tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: cmd /c DISTRIBUICAO\GERAR_WINDOWS.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexSQL-Windows-experimental
+          path: APP/dist/NexSQL
+          if-no-files-found: error

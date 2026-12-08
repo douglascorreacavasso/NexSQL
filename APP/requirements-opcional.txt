@@ -1,0 +1,8 @@
+pywebview>=5,<6
+# Opcional; não necessário para laboratório. Versão sugerida, não homologada nesta entrega.
+PyMySQL==1.1.2
+# Backups cifrados: versão presente e testada nesta bancada (não redistribuída).
+cryptography==46.0.4
+# SQL Server: versão e driver ainda precisam ser homologados. Não instalado automaticamente.
+# pyodbc (e Microsoft ODBC Driver 18 instalado separadamente)
+# OCR: Tesseract executável no PATH; Pillow opcional (verificação de imagem).

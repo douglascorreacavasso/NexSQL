@@ -1,0 +1,569 @@
+{
+  "arquivos": [
+    {
+      "path": ".github/workflows/validar.yml",
+      "bytes": 1038,
+      "sha256": "fe2d6d65c19ff9d6eef016e01c55ef391c6d4432eb503395136c51b8cd7c30f1"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 127,
+      "sha256": "19f984ae03d160d51c24136817d122b54fff246babe1d2a258980c43a5814ae1"
+    },
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "APP/avancado.py",
+      "bytes": 21494,
+      "sha256": "a99173eba696cc853609198d23814f9f1381262fdab6b98483c217c94ae7eb1c"
+    },
+    {
+      "path": "APP/contrato.py",
+      "bytes": 1350,
+      "sha256": "5c921535af79f187524a011f2023939711669dcd1e242d86c6f91737b4f69e83"
+    },
+    {
+      "path": "APP/desktop.py",
+      "bytes": 2693,
+      "sha256": "010bca444cd99a6460ea0cde6b311a0b520ea93555d7205094325608cee8163a"
+    },
+    {
+      "path": "APP/diagnostico.py",
+      "bytes": 13267,
+      "sha256": "eff3292bd03fa83814343d97b9505cc6f77f31ef9eecfd998c55ff68aff4fc64"
+    },
+    {
+      "path": "APP/formatos.py",
+      "bytes": 3642,
+      "sha256": "124db33b27e5fe27c84a84f2efa97c493497f2455f29334256d5c9f6712abdf5"
+    },
+    {
+      "path": "APP/inicializar.py",
+      "bytes": 3894,
+      "sha256": "681c89d8c5bde6bc5cdb73bb7f8ce75ec23dc8466690094228a83633d13b45a2"
+    },
+    {
+      "path": "APP/mysql_leitura.py",
+      "bytes": 4248,
+      "sha256": "79213b7ed7ce49e6219b676d1c0624c64202480178388d4ebfa83fee81dfec00"
+    },
+    {
+      "path": "APP/receitas.py",
+      "bytes": 3141,
+      "sha256": "9af6f21b7159d8bc8e545d4a7d4c7263ce819416cc6feae7b0f6ab3738889600"
+    },
+    {
+      "path": "APP/regras_catalogo.json",
+      "bytes": 5733,
+      "sha256": "d3bf3b5fefd34faaec7b9edba2b115f8643506ca7581814d3b817e31ed6931ad"
+    },
+    {
+      "path": "APP/requirements-opcional.txt",
+      "bytes": 471,
+      "sha256": "53f20978115995fc55cc428aa6f77f6eb553f6c1602957e6b6e74e0d6d7c0f42"
+    },
+    {
+      "path": "APP/servidor.py",
+      "bytes": 25666,
+      "sha256": "3983e51c5ecddec03c77b76c57dbf1879a54e93f8306130732ef7784aa1167f8"
+    },
+    {
+      "path": "APP/sqlp_cli.js",
+      "bytes": 1185,
+      "sha256": "4a2dc9d80bad044eb2b1ec42c61af0dd352e2cd62f1edb0ed792e7205f1a24d9"
+    },
+    {
+      "path": "APP/sqlp_cli.py",
+      "bytes": 835,
+      "sha256": "ecb90da4d0861736eef25dd17271fd22975cd26dea633aaf2a4345223ceef255"
+    },
+    {
+      "path": "APP/sqlserver_leitura.py",
+      "bytes": 4407,
+      "sha256": "8c2a6749711c5d93d0966537514cddf33d5c675d01deb3cc231f83f75b494c00"
+    },
+    {
+      "path": "APP/testes/carregar.js",
+      "bytes": 609,
+      "sha256": "b836bea0a620284d70920f37d72a4394ee4bcbef463a41c1dec799d09d8c87d2"
+    },
+    {
+      "path": "APP/testes/ciclos_v4.py",
+      "bytes": 2862,
+      "sha256": "3a4599cc56c3ae5b4ad4b0bea9467f70460486a115cc98254a77d0dde80aeb40"
+    },
+    {
+      "path": "APP/testes/dados/planilha_teste.xlsx",
+      "bytes": 40723,
+      "sha256": "06dfae91246a0051e5eb7616e02d55f70909fa91c720ce2068e85b8335d34ba4"
+    },
+    {
+      "path": "APP/testes/gerar_planilha.py",
+      "bytes": 1450,
+      "sha256": "6b8952404b194c1a856e4e94f71754f1f0978d791b2ccbdf3fd21fe07d88c44a"
+    },
+    {
+      "path": "APP/testes/t_aula.js",
+      "bytes": 888,
+      "sha256": "a9625b4f6f6b0c18b5e53fb900358a362961dfe22aedf4609470cb27aa6f8d02"
+    },
+    {
+      "path": "APP/testes/t_investigar.js",
+      "bytes": 2284,
+      "sha256": "d82f57c19148793a016058c7d42423cca3f598e4140f82f746e8cc57f95b2bb9"
+    },
+    {
+      "path": "APP/testes/t_novos.js",
+      "bytes": 1384,
+      "sha256": "713e59aeaccf8a6706e40469b48fac5709817d15b90eed7a0a1e9b9c4e62ab99"
+    },
+    {
+      "path": "APP/testes/t_regras.js",
+      "bytes": 1186,
+      "sha256": "a25fd87c926b37057bb909c754a740b7fc67b94914980083218240c4c564df70"
+    },
+    {
+      "path": "APP/testes/test_avancado.py",
+      "bytes": 8659,
+      "sha256": "27fa3daec53357325655d4aea460ef43804a4dc0a099b6d4cc0a193a97728c0e"
+    },
+    {
+      "path": "APP/testes/test_bateria.py",
+      "bytes": 3593,
+      "sha256": "95cde7242152fe4e564a55f600705f0c7da50aa3a13688bbada4f13ce8588e04"
+    },
+    {
+      "path": "APP/testes/test_final.py",
+      "bytes": 1356,
+      "sha256": "2c283d123ce3b2bd1a8ae10d940e74947b1d1b4ffef71f5cd6d32db41969fbb4"
+    },
+    {
+      "path": "APP/testes/test_servidor.py",
+      "bytes": 8234,
+      "sha256": "b8498573468f57e971f9c57f0a58ef995c65393668438e622f86135da22dc352"
+    },
+    {
+      "path": "APP/testes/test_ui_isolada.py",
+      "bytes": 9811,
+      "sha256": "39d07e949efb8e5f4733c25fc02e1f460dfb86ef75d4a15f05ea43a6aed18351"
+    },
+    {
+      "path": "APP/testes/test_v4.py",
+      "bytes": 3895,
+      "sha256": "56631c32c05dc8e5e1efe87aceeef5605d7367d94ce1eb96798705462e45d6b2"
+    },
+    {
+      "path": "APP/transformar.py",
+      "bytes": 1678,
+      "sha256": "8191b1b7ca7a8276d96f533afa7e0946854f152d5ba372e09676345758711215"
+    },
+    {
+      "path": "APP/web/NexSQL.ico",
+      "bytes": 89736,
+      "sha256": "f7bf3a1ed5cce6165c4def3d107ffe22d4294dfc4337bcd0facebd97bf77bfd5"
+    },
+    {
+      "path": "APP/web/css/estilo.css",
+      "bytes": 20788,
+      "sha256": "5dd4c3cfada15d4deed572916401457b765089301d0ee180e56a9fcef521c724"
+    },
+    {
+      "path": "APP/web/icone.png",
+      "bytes": 59089,
+      "sha256": "dd8ad8c4bd257789ce9d70d56fa7f749e769d852b308d394b08f234b557b73c5"
+    },
+    {
+      "path": "APP/web/index.html",
+      "bytes": 3146,
+      "sha256": "e9a7959589e90581c6043fccd7fec04ab4544f81a8b5e4e48779f7a3757f1129"
+    },
+    {
+      "path": "APP/web/js/app.js",
+      "bytes": 9010,
+      "sha256": "431b830268995956fbb84730d27774335bf4df3bea7fa3c0a008cf74eb34c9a3"
+    },
+    {
+      "path": "APP/web/js/aula/banco_treino.js",
+      "bytes": 2854,
+      "sha256": "6c01994a37e46475689c9db98b99fd2de9cd0f41bdd7e4d92b4270b224144374"
+    },
+    {
+      "path": "APP/web/js/aula/conteudo.js",
+      "bytes": 28510,
+      "sha256": "7cd80fe3e3aca3b5938c2d5cf8b381ce722d7842d670bc251d5c2086191397cf"
+    },
+    {
+      "path": "APP/web/js/modulos/ajuda.js",
+      "bytes": 1293,
+      "sha256": "f9009b1595c46362006c798880b7c3870a71391c8dd57f3e0515cfd9e694d9a7"
+    },
+    {
+      "path": "APP/web/js/modulos/aula.js",
+      "bytes": 23486,
+      "sha256": "b3811dc4c3cdc283a898ecfb214fc8a2cbb1ca2ec649fb7deac0f829a6f1e0c1"
+    },
+    {
+      "path": "APP/web/js/modulos/avancado.js",
+      "bytes": 11877,
+      "sha256": "6674776c6f0372a7c8d7f0e962dcd94bd98b8d2e8bf793c54d16e50371c6cb8e"
+    },
+    {
+      "path": "APP/web/js/modulos/diagnostico.js",
+      "bytes": 5740,
+      "sha256": "8aef51b363ab8393a3f1916c0ffccdd4822c5fdb86b9dc2fa05509bfa7d21f72"
+    },
+    {
+      "path": "APP/web/js/modulos/esquema.js",
+      "bytes": 26610,
+      "sha256": "6595b42ca05807f3107dc390d8eabb9c735b6a44b2e36a199f2da7ec11cf806f"
+    },
+    {
+      "path": "APP/web/js/modulos/estudio.js",
+      "bytes": 19172,
+      "sha256": "e4d6b4f1213dbe2874720057918ebc3afb4ac3ea2beed3d4a85ac1dadc7598ab"
+    },
+    {
+      "path": "APP/web/js/modulos/inicio.js",
+      "bytes": 14100,
+      "sha256": "cd6cce32454052824e273124eb0a7c12307d826bff550e9722000760b118f112"
+    },
+    {
+      "path": "APP/web/js/modulos/investigar.js",
+      "bytes": 14065,
+      "sha256": "3af432ae2f8857915e94596aa8109076defb92461707de61ba8d450ea0b2e987"
+    },
+    {
+      "path": "APP/web/js/modulos/planilha.js",
+      "bytes": 1423,
+      "sha256": "1de1b7bc7d3c305f9c3644477ef40603b81d846466739cc471bdeac93a8e85bf"
+    },
+    {
+      "path": "APP/web/js/nucleo/descrever.js",
+      "bytes": 15534,
+      "sha256": "d1b078549c480ec69bf024c3af77ac450979c84583f8e6219c19e862399c6b1e"
+    },
+    {
+      "path": "APP/web/js/nucleo/esquema_parser.js",
+      "bytes": 15397,
+      "sha256": "d1d15fdd9cd3efb24bd4321856d9df1eb9bbf749a722091f0305e47a7f3dda3b"
+    },
+    {
+      "path": "APP/web/js/nucleo/estrutura.js",
+      "bytes": 24634,
+      "sha256": "a9867cb754345af751d1853f260cc5ebf1e4d2085684487a358a4f06a44805c9"
+    },
+    {
+      "path": "APP/web/js/nucleo/explicador.js",
+      "bytes": 22757,
+      "sha256": "02c0927204a51fad2f9798bf8e13976c39babedcfffc3469bc2e773c29deed6d"
+    },
+    {
+      "path": "APP/web/js/nucleo/formatador.js",
+      "bytes": 13304,
+      "sha256": "316b08663d2883d5ad43fde1d78fef481895eb4862815177dff776be64560a27"
+    },
+    {
+      "path": "APP/web/js/nucleo/investigar.js",
+      "bytes": 23004,
+      "sha256": "c17ec56ea6778ad3c293246269a48de49f21cb6b2aec840c1e9f75cf395f3aed"
+    },
+    {
+      "path": "APP/web/js/nucleo/lexer.js",
+      "bytes": 5867,
+      "sha256": "76db8ff0fcf0867e2012cd8bb1865ef3c08a9d13ee49d108fe566690535b99c3"
+    },
+    {
+      "path": "APP/web/js/nucleo/motor.js",
+      "bytes": 39008,
+      "sha256": "27d728cfe284dcdd4e40bd43283dbc861d515f826d522f08334649d194d2b634"
+    },
+    {
+      "path": "APP/web/js/nucleo/planilha.js",
+      "bytes": 23324,
+      "sha256": "5e6ceff414687601962b66f639fd1cf30e4befd3b709b8c424707489173bdccc"
+    },
+    {
+      "path": "APP/web/js/nucleo/regras.js",
+      "bytes": 55975,
+      "sha256": "3cce9d9e5a22aedcb7059bf38776d02f7f4fe997230a73ca308865b264db5ce1"
+    },
+    {
+      "path": "APP/web/js/nucleo/tabela.js",
+      "bytes": 6166,
+      "sha256": "2c3e8fe426b39b5670bc33deefeb66d4cf6d314d5ecc3cbfdd10ed5b21609ca6"
+    },
+    {
+      "path": "APP/web/js/nucleo/xlsx.js",
+      "bytes": 8639,
+      "sha256": "a32a1b74d4f37b2983d9dc33cd2e4692b4b6e761c493eb8adc3c33e32da377a9"
+    },
+    {
+      "path": "APP/web/js/tour.js",
+      "bytes": 978,
+      "sha256": "df978a2d9937e94de6f1b518b2f15e45d79d9fa986ede28dc6f5a2c2d21b5cac"
+    },
+    {
+      "path": "APP/web/js/tour_sql.js",
+      "bytes": 47,
+      "sha256": "2b8b7c2ebca0bada3f2ca749533a1cc3d555838555f48271cfe62364fe08beb1"
+    },
+    {
+      "path": "DISTRIBUICAO/GERAR_WINDOWS.bat",
+      "bytes": 615,
+      "sha256": "699a295428d13385c455879da21a06fa0d0c50782ec4cb9e3ee715eefe462976"
+    },
+    {
+      "path": "DISTRIBUICAO/LEIA-ME.md",
+      "bytes": 1022,
+      "sha256": "193812416457201c74d9409102197819d3656301126ba5d085898cb8f4237040"
+    },
+    {
+      "path": "DOCUMENTACAO/AGENTS.md",
+      "bytes": 1419,
+      "sha256": "0be499b3927118488b844314ab1b6a5834f40cc83641fb22dab74191361043eb"
+    },
+    {
+      "path": "DOCUMENTACAO/AUDITORIA_E_STATUS.md",
+      "bytes": 7444,
+      "sha256": "ee562953de7e30fdee541c7ab487d7d9c5502d34bc0b51d5bf94843e243d90d5"
+    },
+    {
+      "path": "DOCUMENTACAO/ENTREGA_FINAL.md",
+      "bytes": 2408,
+      "sha256": "5674dcd42a02615a728da480d6772cc503fdb5ea1b77ba11427ea4e2476154af"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/27_ESPECIFICACAO_HISTORICA.md",
+      "bytes": 16216,
+      "sha256": "abc8f8348c8ce223e02db574e0f4d9dec6485386c29b32da2dd4c21b6244d516"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/27_PESQUISA_PROFUNDA.md",
+      "bytes": 24717,
+      "sha256": "aab1be75d8acfa5b43559e023a13cc70a16d751f26e6e06d4c6a48c6ed19a992"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/27_PLANO_CONSTRUCAO.md",
+      "bytes": 30706,
+      "sha256": "267a0cc4c1f4bafa5856a93c7c5dbf9afee3ed2f80c91b57fc50c034514785a0"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/ARQUITETURA_16NOV.png",
+      "bytes": 64993,
+      "sha256": "061d2c60e05afd21993a3079aaa386fb3de4dad2b47a85df1a570f8f85e60e57"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/DESENHO.md",
+      "bytes": 6523,
+      "sha256": "6e41408aa0bf7a15949e9e80da585a9ab84413b671d18a73b0b323101e34532f"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/ENTREGA_V3.md",
+      "bytes": 6755,
+      "sha256": "74cf09f95e6f31dff336ca5072ad9ccae3e177065ab1b7d8c99ecd859e9a3f49"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/ENTREGA_V4.md",
+      "bytes": 2848,
+      "sha256": "ee5cc8938e54dbf36f8bf34b2fc57356c07eaa0b4914fb464641c349ae261aeb"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/ESTADO.md",
+      "bytes": 2401,
+      "sha256": "bc7598c1403249d5fd025fe1fb7bd36167f454eaf0370fac217878cbf4a3578c"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/ESTADO_ATUAL_V3.json",
+      "bytes": 577,
+      "sha256": "d08e0d1a67806b480dc17e55bd45a1c29d44fb7c44612009fd6b8d6d604e255d"
+    },
+    {
+      "path": "DOCUMENTACAO/HISTORICO/fluxo_ideia.png",
+      "bytes": 57511,
+      "sha256": "fafe6cab3843e800ab5d358e49aff0a5ed1b94fac5a73b165a2e74fb99be53b8"
+    },
+    {
+      "path": "DOCUMENTACAO/INSTALACAO_EXECUCAO.md",
+      "bytes": 898,
+      "sha256": "7d1d2d347b9704cb83cdf19c9bdc06506d71feab1457b842bf38fe7150744b69"
+    },
+    {
+      "path": "DOCUMENTACAO/INTERFACE.md",
+      "bytes": 2879,
+      "sha256": "18a8fec6011edcc27960f29a9e31e589c414bc869d0ada46a92e42f7482a4ba3"
+    },
+    {
+      "path": "DOCUMENTACAO/LICENCAS.md",
+      "bytes": 1628,
+      "sha256": "ede4760ecc0e643f8a9a58593c002525629b0eb28d83a262d747a9ebb4339484"
+    },
+    {
+      "path": "DOCUMENTACAO/MANUAL_USO.md",
+      "bytes": 9874,
+      "sha256": "e5a4b6fda3e1f943a7cd4495c69d08660fed116943283125982d09d79863a809"
+    },
+    {
+      "path": "DOCUMENTACAO/REFERENCIAS/INDICE.md",
+      "bytes": 13311,
+      "sha256": "42a110154a678ef0c3ae83e579f3cbd4b9dc4fef5143132b4f0f36e56ed0fc7f"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/FINAL_500000.json",
+      "bytes": 332,
+      "sha256": "12c5a6c6c5f61bab4c62e79fac3fbe12d4b47294df8c4e5e5d772e16fcb2ed5c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/FINAL_REGRESSAO.json",
+      "bytes": 2396,
+      "sha256": "2ac4c7c8511bbd41472d81443575157dcaa12016d84c72c6e51f5f78a2f4e3b5"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/FINAL_UI.json",
+      "bytes": 1475,
+      "sha256": "1754e808c9caebb5e58e9418039ddf71031429c0ea904ab7851020c63bda729e"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/FINAL_UI_ERROS.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/INVESTIGAR_V1.txt",
+      "bytes": 1969,
+      "sha256": "589411dc99e8a3862f0538d20b6b46a3c0e326fb26804afb6fda6ce08b1e2ca1"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/JAVASCRIPT.txt",
+      "bytes": 141,
+      "sha256": "31c2fffa5f3977e6cf67fe37bc1f9df9ce54a107d07e21b8d003b82cac219265"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/LEIA-ME.md",
+      "bytes": 1078,
+      "sha256": "87d0b96222653a5a396856eda990f07e16898f0ebd293b12f8dfbcedefbb2981"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/NEXSQL_INTEGRADO_REGRESSAO.json",
+      "bytes": 2396,
+      "sha256": "8d0aac8f11b086a1a32bc358c02cbb3ac399200d98b30537b1692a493457c319"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/PYTHON.txt",
+      "bytes": 1121,
+      "sha256": "ddcf0f665ab4b074f2821a6eae172330f286276664f20100c7a2d5abcaf8f250"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/REGRAS_V1.txt",
+      "bytes": 4079,
+      "sha256": "4669f9fc0a20589b3a85d23bba40ec2be28a50c0a5c20eeb9e9347721835c8d4"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/REGRESSAO_INSTALACAO.json",
+      "bytes": 2396,
+      "sha256": "bab3ed0b717e0d4e731ebe77e3fff5324417fa7ae7fcdcf4e49455f22aa5c0e0"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/REORGANIZACAO_REGRESSAO.json",
+      "bytes": 2396,
+      "sha256": "1966d8c58150317deefea7b716cf4450ce4196c1d0cdf7fd29f0d3de6063dde6"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/UI_ISOLADA.json",
+      "bytes": 814,
+      "sha256": "9b57d31d4eb88bbe6ba54d6e7733a5b1271f915b74cb2ecfec8830eab5293093"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V3_AVANCADO.txt",
+      "bytes": 111,
+      "sha256": "60d2862692122c392c5bc64a08be32fe44a96a561b33aa56073c12baf42abc02"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V3_BATERIA_92.txt",
+      "bytes": 139,
+      "sha256": "aab492ba1b863ba97c8e8d4d4d5901b9e28c2ee92dc027ccc09a47504a47f854"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V3_CONTRATO.json",
+      "bytes": 1666,
+      "sha256": "66cf882173b35836543981d88ed981e628cf57cb983a4c5cc8d0712da21e0004"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V3_UI.json",
+      "bytes": 1116,
+      "sha256": "dd6df8b3348fadd5352f3a692af7e96a7246a0f5abc943b1beb68c642a4c04a7"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V3_UI_ERROS.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V4_500000.json",
+      "bytes": 332,
+      "sha256": "cc1bd4083c8fa9a24caf8df8a6a48baf7d4dd23d730866636500d86701381b77"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V4_REGRESSAO.json",
+      "bytes": 2033,
+      "sha256": "4052c120438f0ce8cf8e270c3e2fed5de98998b57c801007d71edf98915c0a69"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V4_UI.json",
+      "bytes": 1407,
+      "sha256": "6d1fe767ac20410f3200562c4bdae7373ca99ee9227f1a4e30603d5f2a85487b"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V4_UI_ERROS.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "DOCUMENTACAO/REVISAO_DISTRIBUICAO.md",
+      "bytes": 1127,
+      "sha256": "955d3bfa4e84edf0282c3913d7053fd668cb0314cfc3ef056b8b16e88f5457bd"
+    },
+    {
+      "path": "INICIAR.bat",
+      "bytes": 2161,
+      "sha256": "a5e130c6a76a748d09ef0d5544628756bae87b67ce6c1cd3e2f59beb7d8d9e18"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1482,
+      "sha256": "b0a7331eea8254467c78636d2e8542fa3656c370f1bb7ee94a2b71d2ee95d6f6"
+    },
+    {
+      "path": "assets/NexSQL.ico",
+      "bytes": 89736,
+      "sha256": "f7bf3a1ed5cce6165c4def3d107ffe22d4294dfc4337bcd0facebd97bf77bfd5"
+    },
+    {
+      "path": "assets/icone.png",
+      "bytes": 59089,
+      "sha256": "dd8ad8c4bd257789ce9d70d56fa7f749e769d852b308d394b08f234b557b73c5"
+    },
+    {
+      "path": "assets/interface.png",
+      "bytes": 113314,
+      "sha256": "a59f1ae3932b9fba6857758b8d220c8044135982d1936fa773792428bcc9ab23"
+    },
+    {
+      "path": "assets/logo.png",
+      "bytes": 91825,
+      "sha256": "1578abf92acb6790c26d34d2d2f65972b9a7497e62a22bc1d6b89dde12e204d6"
+    },
+    {
+      "path": "downloads/NexSQL_Windows.zip",
+      "bytes": 925912,
+      "sha256": "a6675df77ec317931a67af20b8c3c8bb6e942399b7beb8fe535b516395ad5dbe"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2550,
+      "sha256": "bf5f75579cfd9cd071737621797fa1f4b1a06da46393e17323095ff54a2c923f"
+    }
+  ]
+}

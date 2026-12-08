@@ -1,0 +1,58 @@
+linhas 4002 cab true
+[
+  'A coluna 5 tem a fórmula como nome: "COUNT(*)". Dê um nome com AS.',
+  'No SELECT, "COUNT(*)" não tem nome (AS). Sugestão: COUNT(*) AS quantidade.'
+]
+exatos 1 1
+chave id_pedido 1334 2002 [ 'produto:100%', 'qtd:100%' ] identicos 0
+[
+  'A repetição vem do INNER JOIN com itens_pedido (i) (ON i.pedido_id = p.id): para cada linha da principal há várias em itens_pedido — as colunas qtd mudam de uma cópia para outra. É uma ligação 1 para N.',
+  'As colunas de produtos (pr) (produto) também mudam, mas só porque produtos (pr) entra depois, ligada pelo próprio id: ela acompanha a repetição de itens_pedido, não é a causa.'
+]
+## Uma linha só por registro, resumindo itens_pedido (MAX/SUM)
+SELECT
+    p.id AS id_pedido,
+    c.nome AS cliente,
+    pr.nome AS produto,
+    COUNT(*),
+    MAX(i.qtd) AS qtd
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+JOIN itens_pedido i ON i.pedido_id = p.id
+JOIN produtos pr ON pr.id = i.produto_id
+GROUP BY p.id, c.nome, pr.nome
+## Pegar só UMA linha de itens_pedido para cada registro (ROW_NUMBER)
+SELECT
+    p.id AS id_pedido,
+    c.nome AS cliente,
+    pr.nome AS produto,
+    i.qtd,
+    COUNT(*)
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+INNER JOIN (
+    SELECT
+        x.*,
+        ROW_NUMBER() OVER(PARTITION BY x.pedido_id ORDER BY x.qtd DESC) AS rn
+    FROM itens_pedido x
+) i ON i.pedido_id = p.id
+    AND i.rn = 1
+JOIN produtos pr ON pr.id = i.produto_id
+SELECT
+    p.id,
+    c.nome,
+    ci.nome AS cidades_nome,
+    ci.uf
+FROM pedidos p
+JOIN clientes c ON c.id = p.cliente_id
+LEFT JOIN cidades ci ON ci.id = c.cidade_id
+WHERE p.status = 'ok'
+ORDER BY p.id
+[
+  'Usei a ligação do exemplo que você colou (com clientes): ON ci.id = c.cidade_id.',
+  'Usei LEFT JOIN para não perder linhas de quem não tem par em cidades. Troque por INNER JOIN se só quer quem tem.'
+]
+texto MB 74
+leu 500000 x 50 em 3524 ms
+dup exatos 0 em 8769 ms
+perfis em 172 ms mem MB 189

@@ -1,0 +1,23 @@
+test_alter (test_servidor.Tests.test_alter) ... ok
+test_bad_json (test_servidor.Tests.test_bad_json) ... ok
+test_compare (test_servidor.Tests.test_compare) ... ok
+test_design (test_servidor.Tests.test_design) ... ok
+test_file (test_servidor.Tests.test_file) ... ok
+test_foreign_key (test_servidor.Tests.test_foreign_key) ... ok
+test_graph (test_servidor.Tests.test_graph) ... ok
+test_http (test_servidor.Tests.test_http) ... ok
+test_json_fuzz (test_servidor.Tests.test_json_fuzz) ... ok
+test_json_scalar_and_arrays (test_servidor.Tests.test_json_scalar_and_arrays) ... ok
+test_json_types (test_servidor.Tests.test_json_types) ... ok
+test_limits (test_servidor.Tests.test_limits) ... ok
+test_query (test_servidor.Tests.test_query) ... ok
+test_repair (test_servidor.Tests.test_repair) ... ok
+test_search (test_servidor.Tests.test_search) ... ok
+test_table_import (test_servidor.Tests.test_table_import) ... ok
+test_write_attack (test_servidor.Tests.test_write_attack) ... ok
+test_xlsx (test_servidor.Tests.test_xlsx) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.025s
+
+OK

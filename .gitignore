@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+APP/dados/
+*.sqlpbackup
+*.sqlite-wal
+*.sqlite-shm
+.env
+
+.venv/
+
+APP/.buildvenv/
+APP/build/
+APP/dist/
