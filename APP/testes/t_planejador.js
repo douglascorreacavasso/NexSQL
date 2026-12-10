@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('assert/strict'),C=require('./carregar'),P=C.SQLPlanejador,I=C.SQLInvestigacao;
+const t=(id,kind='duplicados',extra={})=>({id,kind,titulo:id,...extra});
+const p={testes:[t('final'),t('fonte0'),t('empate2'),t('temp_1','temporal'),t('card_1','cardinalidade'),t('cruza_fonte0','duplicados',{depends:['final','fonte0']}),t('manual1','manual')],relacoes:[{}],avisos:[{tipo:'temporal'}]};
+const ev=(id,status='indício')=>({id,status});
+assert.equal(P.agenda(p,[],{modo:'Duplicidades',resumo:{extras:11}}).next.id,'final');
+assert.equal(P.agenda(p,[],{modo:'Temporal'}).next.id,'temp_1');
+assert.equal(P.agenda(p,[],{modo:'Relacionamentos'}).next.id,'card_1');
+assert.equal(P.agenda(p,[ev('final','erro')],{modo:'Duplicidades'}).next.id,'empate2');
+assert.equal(P.agenda(p,[ev('final'),ev('fonte0')],{modo:'Duplicidades'}).next.id,'cruza_fonte0');
+assert.equal(P.agenda(p,[ev('cruza_fonte0')]).blocked,1);
+assert.equal(P.agenda({testes:[t('a','manual',{depends:['b']}),t('b','manual',{depends:['a']})]},[]).blocked,2);
+assert.equal(P.agenda({testes:[t('a','manual',{depends:['missing']})]},[]).blocked,1);
+assert.equal(P.agenda({testes:[t('a','manual')]},[ev('a','erro')]).next.id,'a');
+assert.equal(P.agenda({testes:[]},[]).next,null);
+assert.ok(P.agenda(p,[],{modo:'Divergências'}).tools.some(x=>x.id==='comparar'));
+assert.ok(P.agenda(p,[],{modo:'Engenharia reversa'}).tools.some(x=>x.id==='metadata'));
+assert.ok(P.agenda(p,[],{modo:'Temporal'}).tools.some(x=>x.id==='temporal'));
+assert.equal(P.agenda(p,[ev('obsolete')]).done,0);
+let seed=19;for(let i=0;i<300;i++){const arr=p.testes.slice();for(let j=arr.length-1;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const k=seed%(j+1);[arr[j],arr[k]]=[arr[k],arr[j]];}const a=P.agenda({...p,testes:arr},[ev('final'),ev('fonte0')],{modo:'Duplicidades'});assert.equal(a.next.id,'cruza_fonte0');assert.equal(a.done,2);assert.equal(a.ready,5);}
+console.log('Planejador: prioridades por modo, dependências, erros independentes, ferramentas e 300 permutações: OK');
+const hist={grupos:[{grupo:'fonte',validados:4,erros:0,ajuste:12}]};
+assert.equal(P.agenda(p,[ev('final','erro')],{modo:'Duplicidades',estrategias:hist}).next.id,'fonte0');
+assert.equal(P.agenda(p,[],{modo:'Duplicidades',estrategias:hist}).next.id,'final');
+assert.equal(P.agenda(p,[],{modo:'Duplicidades',estrategias:hist}).rows.find(x=>x.id==='cruza_fonte0').estado,'bloqueado');
+assert.match(P.agenda(p,[],{modo:'Duplicidades',estrategias:hist}).rows.find(x=>x.id==='fonte0').motivo,/ajuste \+12/);
+assert.equal(P.agenda(p,[ev('final','erro')],{modo:'Duplicidades'}).next.id,'empate2');
+console.log('Estratégias: bônus limitado, explicação, dependências preservadas e desligamento OK');

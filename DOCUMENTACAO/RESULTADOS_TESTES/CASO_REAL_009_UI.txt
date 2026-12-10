@@ -1,0 +1,1 @@
+Interface Chromium: prioridade, erro independente, cruzamento automático, foco e reabertura OK.

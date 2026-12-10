@@ -1,0 +1,16 @@
+const assert=require('assert/strict'),{SQLTemporal:T,SQLInvestigacao:I}=require('./carregar');
+const c={tabela:'dbo.HIST',chaves:'ID,CONTRATO',inicio:'DT_START',fim:'DT_END',data:'2026-01-05',limite:'inclusivo'};
+const d=n=>'2026-01-'+String(n).padStart(2,'0');
+(async()=>{
+assert.equal(T.day('2026-02-29'),null);assert.notEqual(T.day('2024-02-29'),null);assert.equal(T.day('2026-01-01 00:00:00'),null);
+assert.throws(()=>T.probe({...c,tabela:'X; DROP TABLE Y'}));assert.throws(()=>T.probe({...c,chaves:'ID,id'}));
+const t=T.probe(c);assert.match(t.sql,/T\.CONTRATO AS K2/);
+const rows=[['1','A',d(1),d(3)],['1','A',d(3),d(5)],['1','A',d(3),d(5)],['1','A',d(8),'NULL'],['2','B',d(7),d(9)],['3','C',d(6),d(2)],['NULL','C',d(1),d(2)],['4','C','2026-02-30',d(2)],['4','C',d(1),'abc']];
+const s=T.analyze(rows,c);for(const [k,v] of Object.entries({linhas:9,validas:5,chaves:2,chavesInvalidas:1,iniciosInvalidos:1,finsInvalidos:1,intervalosInvalidos:1,duplicadas:1,gruposComEmpateUltimo:1,linhasEmpateUltimo:2,gruposSemInicioAteData:1,gruposComFuturo:2,gruposAtivos:1,gruposSemAtivo:1,gruposMultiAtivos:1,linhasAtivas:2,gruposSobrepostos:1,paresSobrepostos:3,lacunas:1,diasLacunas:2,abertos:1}))assert.equal(s[k],v,k);
+const evt=T.analyze([['1','A',d(1)],['1','A',d(1)]],{...c,fim:''});assert.equal(evt.gruposComEmpateUltimo,1);assert.equal(evt.lacunas,null);
+const ex=T.analyze([['1','A',d(1),d(3)],['1','A',d(3),d(5)]],{...c,limite:'exclusivo'});assert.equal(ex.paresSobrepostos,0);assert.equal(ex.lacunas,0);assert.equal(ex.linhasAtivas,0);
+const e=await I.evidencia('FIM\tK2\tINICIO\tK1\nNULL\tA\t2026-01-01\t1',t);assert.equal(e.temporal.abertos,1);assert(!JSON.stringify(e).includes('2026-01-01'));assert.equal((await I.evidencia('K1\tK2\tINICIO\tFIM',t)).temporal.linhas,0);await assert.rejects(()=>I.evidencia('K1\tINICIO\n1\t2026-01-01',t));
+let seed=818;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
+for(let it=0;it<500;it++){const rs=[];const groups=new Map();const inclusive=!!(it%2);for(let i=0,n=rnd(75);i<n;i++){const k=String(rnd(6)),a=rnd(20)+1,b=a+1+rnd(8),open=rnd(10)===0;rs.push([k,'X',d(a),open?'NULL':d(b)]);const g=groups.get(k)||[];g.push([a,open?Infinity:b+(inclusive?1:0)]);groups.set(k,g);}const got=T.analyze(rs,{...c,limite:inclusive?'inclusivo':'exclusivo'});let pairs=0,gaps=0,days=0,active=0,multi=0,over=0;for(const g of groups.values()){let gp=0,act=g.filter(([a,b])=>a<=5&&5<b).length;active+=act;multi+=act>1;for(let i=0;i<g.length;i++)for(let j=0;j<i;j++)if(Math.max(g[i][0],g[j][0])<Math.min(g[i][1],g[j][1]))gp++;pairs+=gp;over+=gp>0;const first=Math.min(...g.map(x=>x[0])),last=Math.max(...g.map(x=>x[1]));let gap=false;for(let day=first;day<Math.min(last,31);day++){const covered=g.some(([a,b])=>a<=day&&day<b);if(!covered){days++;if(!gap)gaps++;gap=true;}else gap=false;}}assert.equal(got.paresSobrepostos,pairs);assert.equal(got.gruposSobrepostos,over);assert.equal(got.lacunas,gaps);assert.equal(got.diasLacunas,days);assert.equal(got.linhasAtivas,active);assert.equal(got.gruposMultiAtivos,multi);}
+console.log('Temporal: validação, cabeçalhos, dias inclusivos/exclusivos, eventos e 500 populações × 6 métricas comparadas.');
+})().catch(e=>{console.error(e);process.exit(1);});

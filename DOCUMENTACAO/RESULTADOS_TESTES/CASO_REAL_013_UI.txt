@@ -1,0 +1,1 @@
+Interface Chromium: pré-análise sem dados, edição invalida relatório, novo resultado, transição para plano e SQL preservado OK.

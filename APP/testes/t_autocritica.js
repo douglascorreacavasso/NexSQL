@@ -1,0 +1,23 @@
+'use strict';
+const assert=require('assert/strict'),C=require('./carregar'),I=C.SQLInvestigacao,A=C.SQLAutocritica,P=C.SQLPlanejador;
+const {spawnSync}=require('child_process');
+(async()=>{
+ const p=I.analisar('SELECT A.id FROM a A INNER JOIN b B ON A.id=B.id','id');
+ const base=p.testes.find(t=>t.id==='final'),source=p.testes.find(t=>t.id==='fonte0');
+ const e=async(t,txt)=>({id:t.id,...await I.evidencia(txt,t)});
+ const head='CHAVE\tQUANTIDADE',rows=head+'\n1\t4\n2\t3';
+ let ev=[await e(base,rows),await e(source,head+'\n1\t2')];I.proximo(p,ev);
+ const cross=p.testes.find(t=>t.id==='cruza_fonte0');ev.push(await e(cross,head+'\n1\t4'));A.expand(p,ev);A.expand(p,ev);
+ const contra=p.testes.find(t=>t.id==='contra_fonte0');assert.equal(p.testes.filter(t=>t.id===contra.id).length,1);assert.equal(P.agenda(p,ev,{modo:'Duplicidades'}).next.id,contra.id);
+ const s=await I.resumir('id\n1\n1\n1\n1\n2\n2\n2','id');
+ ev.push(await e(contra,head+'\n2\t3'));let r=A.review(p,ev,s);assert.equal(r.blocked,false);assert.equal(r.hypotheses[0].estado,'cobertura parcial ou ausente');
+ assert.equal(A.review(p,ev,{...s,extras:4}).blocked,true);
+ assert.equal(A.review(p,ev.map(x=>x.id===contra.id?{...x,excedentes:99}:x),s).blocked,true);
+ assert.equal(A.review(p,ev.map(x=>x.id===cross.id?{...x,linhas:3}:x),s).blocked,true);
+ assert.equal(A.review(p,ev.map(x=>x.id==='final'?{...x,excedentes:undefined}:x),s).blocked,true);
+ await assert.rejects(()=>I.evidencia(head+'\n1\t2\n1\t2',base));await assert.rejects(()=>I.evidencia(head+'\n1\t2e1',base));
+ const py=`import sqlite3,json,sys,random\np=json.load(sys.stdin);r=random.Random(11)\nfor n in range(150):\n db=sqlite3.connect(':memory:');db.executescript('create table a(id int);create table b(id int);')\n a=[r.choice([None,1,2,3,4,5]) for _ in range(r.randrange(20))];b=[r.choice([None,1,2,3,4,5]) for _ in range(r.randrange(20))]\n db.executemany('insert into a values(?)',[(x,) for x in a]);db.executemany('insert into b values(?)',[(x,) for x in b]);f={k:a.count(k)*b.count(k) for k in range(1,6) if a.count(k)*b.count(k)>1};c={k:v for k,v in f.items() if a.count(k)>1};z={k:v for k,v in f.items() if k not in c};assert dict(db.execute(p['final']))==f;assert {row[0]:row[1] for row in db.execute(p['cross'])}==c;assert dict(db.execute(p['contra']))==z;db.close()\nprint('150 populações SQLite: referência, cruzamento e contraprova coincidem com cálculo independente.')`;
+ const out=spawnSync(process.env.PYTHON|| (process.platform==='win32'?'python':'python3'),['-c',py],{input:JSON.stringify({final:base.sql,cross:cross.sql,contra:contra.sql}),encoding:'utf8'});assert.equal(out.status,0,out.stderr);console.log(out.stdout.trim());
+ ev=I.atualizarEvidencia(p,ev,'fonte0',await e(source,head));assert.ok(!p.testes.some(t=>t.id===contra.id||t.id===cross.id));assert.ok(!ev.some(x=>x.id===contra.id||x.id===cross.id));
+ console.log('Autocrítica: cobertura parcial, conflito de fotografia, partição, legado, entrada inválida, prioridade e invalidação OK.');
+})().catch(e=>{console.error(e);process.exitCode=1});

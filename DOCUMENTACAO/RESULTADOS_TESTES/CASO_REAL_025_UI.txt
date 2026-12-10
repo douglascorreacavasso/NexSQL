@@ -1,0 +1,1 @@
+Chromium inline/bridge: ativação, backup binário, auditoria, pseudonimização, bloqueio e desbloqueio OK.

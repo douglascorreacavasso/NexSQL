@@ -1,0 +1,489 @@
+{
+  "ok": true,
+  "node_available": true,
+  "results": [
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_servidor.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.912s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_avancado.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 6.928s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_bateria.py"
+      ],
+      "ok": true,
+      "stdout": "Compara\u00e7\u00f5es de resultado aprovadas: 92\n",
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.006s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_v4.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_final.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_memoria_investigativa.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": ".\n----------------------------------------------------------------------\nRan 1 test in 0.023s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_grafo.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.031s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_cardinalidade.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.053s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_engenharia_reversa.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.033s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_estrategias.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.092s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_negocio.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.049s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_receitas_investigativas.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.091s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_glossario.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.086s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_cofre.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 4.135s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_tradutor_contextual.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.156s\n\nOK\n"
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_pseudonimos.js"
+      ],
+      "ok": true,
+      "stdout": "10 verifica\u00e7\u00f5es de pseudonimiza\u00e7\u00e3o OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_aula.js"
+      ],
+      "ok": true,
+      "stdout": "gabaritos ok: 68 erros: 0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_novos.js"
+      ],
+      "ok": true,
+      "stdout": "Novos testes JS: CSV multilinha/aspas/campos extras, comparador exato, XLSX real, recusa JOIN sem rela\u00e7\u00e3o \u2014 OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_caso_corporativo.js"
+      ],
+      "ok": true,
+      "stdout": "Caso corporativo: regress\u00e3o, escopos, ODBC, preserva\u00e7\u00e3o de tokens e idempot\u00eancia OK.\nResultado anonimizado: 23 linhas, 12 pessoas, 8 grupos repetidos, 11 linhas excedentes \u2014 OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_investigacao_dinamica.js"
+      ],
+      "ok": true,
+      "stdout": "simula\u00e7\u00e3o {\n  colunas: [ 'unidade', 'id', 'nome', 'status', 'STATUS_ENVIO' ],\n  linhas: [\n    [ '110', 1, 'P1', 0, 'ENVIADO' ],\n    [ '110', 1, 'P1', 0, 'ENVIADO' ],\n    [ '110', 1, 'P1', 0, 'ENVIADO' ],\n    [ '110', 1, 'P1', 0, 'ENVIADO' ],\n    [ '110', 2, 'P2', null, 'N\u00c3O ENVIADO' ],\n    [ '110', 3, 'P3', null, 'N\u00c3O ENVIADO' ]\n  ],\n  ordenado: true\n}\nPlano, ODBC, evid\u00eancias, expans\u00e3o por cruzamento e limites: OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_fotografias.js"
+      ],
+      "ok": true,
+      "stdout": "Fotografias: 100 permuta\u00e7\u00f5es, chaves compostas, multiplicidade, altera\u00e7\u00e3o, aus\u00eancias, estrutura, nulos e invalida\u00e7\u00e3o: OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_grafo.js"
+      ],
+      "ok": true,
+      "stdout": "Extra\u00e7\u00e3o relacional conservadora: OK\nEvid\u00eancias quantitativas do grafo: OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_linhagem.js"
+      ],
+      "ok": true,
+      "stdout": "Linhagem: aliases, CTEs, curingas, correla\u00e7\u00e3o, rela\u00e7\u00f5es compostas, casos amb\u00edguos e 100 varia\u00e7\u00f5es de alias: OK\nEstrutura do caso real: cinco sa\u00eddas, duas rela\u00e7\u00f5es observadas e CASE calculado \u2014 OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_cardinalidade.js"
+      ],
+      "ok": true,
+      "stdout": "Cardinalidade: perfis, JOINs, popula\u00e7\u00e3o casada e rejei\u00e7\u00e3o de inconsist\u00eancias OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_temporal.js"
+      ],
+      "ok": true,
+      "stdout": "Temporal: valida\u00e7\u00e3o, cabe\u00e7alhos, dias inclusivos/exclusivos, eventos e 500 popula\u00e7\u00f5es \u00d7 6 m\u00e9tricas comparadas.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_planejador.js"
+      ],
+      "ok": true,
+      "stdout": "Planejador: prioridades por modo, depend\u00eancias, erros independentes, ferramentas e 300 permuta\u00e7\u00f5es: OK\nEstrat\u00e9gias: b\u00f4nus limitado, explica\u00e7\u00e3o, depend\u00eancias preservadas e desligamento OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_autocritica.js"
+      ],
+      "ok": true,
+      "stdout": "150 popula\u00e7\u00f5es SQLite: refer\u00eancia, cruzamento e contraprova coincidem com c\u00e1lculo independente.\nAutocr\u00edtica: cobertura parcial, conflito de fotografia, parti\u00e7\u00e3o, legado, entrada inv\u00e1lida, prioridade e invalida\u00e7\u00e3o OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_evolucao.js"
+      ],
+      "ok": true,
+      "stdout": "Evolu\u00e7\u00e3o: edi\u00e7\u00e3o localizada, filtros, JOIN composto, caso real estrutural, rejei\u00e7\u00f5es, SQLite e 150 popula\u00e7\u00f5es (300 compara\u00e7\u00f5es): OK\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_preventivo.js"
+      ],
+      "ok": true,
+      "stdout": "Preventivo: caso estrutural, hist\u00f3rico por dire\u00e7\u00e3o/chave/data, comandos fora de escopo, 400 express\u00f5es \u00d7 5 valores SQLite: OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_auditoria.js"
+      ],
+      "ok": true,
+      "stdout": "Auditoria 014: 25 crit\u00e9rios de refer\u00eancia e regress\u00e3o do JOIN sem evid\u00eancia: OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_intencao.js"
+      ],
+      "ok": true,
+      "stdout": "147 verifica\u00e7\u00f5es de inten\u00e7\u00e3o, ambiguidade, exclus\u00e3o, seguran\u00e7a e integra\u00e7\u00e3o aprovadas.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_negocio.js"
+      ],
+      "ok": true,
+      "stdout": "Neg\u00f3cio: classifica\u00e7\u00e3o, origem, invers\u00e3o, diverg\u00eancia, rejei\u00e7\u00f5es e 100 varia\u00e7\u00f5es de coluna OK.\nCaso original sem dados pessoais e proje\u00e7\u00e3o calculada rejeitada: OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_causa_raiz.js"
+      ],
+      "ok": true,
+      "stdout": "017: 150 popula\u00e7\u00f5es, 600 est\u00e1gios SQL, 450 transi\u00e7\u00f5es, regress\u00e3o do SELECT real, valida\u00e7\u00e3o de evid\u00eancias e chaves NULL OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_filtros.js"
+      ],
+      "ok": true,
+      "stdout": "018: 150 popula\u00e7\u00f5es, 900 consultas SQLite, 600 transi\u00e7\u00f5es de filtro, casos estruturais e par\u00e2metros OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_complexos.js"
+      ],
+      "ok": true,
+      "stdout": "019: 160 popula\u00e7\u00f5es, 2400 consultas SQLite conferidas; escopos, correla\u00e7\u00e3o, MAX, CTE, UNION e bloqueios OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_receitas_investigativas.js"
+      ],
+      "ok": true,
+      "stdout": "Receitas: 8 verifica\u00e7\u00f5es de recomenda\u00e7\u00e3o e 100 permuta\u00e7\u00f5es OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_hipoteses.js"
+      ],
+      "ok": true,
+      "stdout": "Hip\u00f3teses: casos de compartilhamento, depend\u00eancias, erros, manual e 243 combina\u00e7\u00f5es/permutac\u00f5es OK.\nCaso estrutural original: 3 ramos, 5 testes prontos \u00fanicos e refer\u00eancia compartilhada.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_qualidade.js"
+      ],
+      "ok": true,
+      "stdout": "Qualidade: verifica\u00e7\u00f5es de estados, conflitos, fotografia, depend\u00eancias, legado e 64 combina\u00e7\u00f5es/permutac\u00f5es OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_cooperacao.js"
+      ],
+      "ok": true,
+      "stdout": "023: 512 combina\u00e7\u00f5es de contagens, encaminhamentos cruzados, recusa de altera\u00e7\u00f5es, deduplica\u00e7\u00e3o, contrato, qualidade e integra\u00e7\u00e3o de evid\u00eancia OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_auditoria026.js"
+      ],
+      "ok": true,
+      "stdout": "026: 640 compara\u00e7\u00f5es com SQLite; 48 no painel; rejei\u00e7\u00e3o de EXCEPT ALL e coluna inexistente em lado nulo.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_traducao_pt.js"
+      ],
+      "ok": true,
+      "stdout": "Tradu\u00e7\u00e3o PT: caso original, cinco modos, escopos, gloss\u00e1rio, contratos, proje\u00e7\u00f5es, SQL delimitado, rejei\u00e7\u00f5es e 150 varia\u00e7\u00f5es l\u00f3gicas OK.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "testes",
+        "-p",
+        "test_traducao_pt.py"
+      ],
+      "ok": true,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.025s\n\nOK\n"
+    },
+    {
+      "command": [
+        "node",
+        "testes/t_dialetos.js"
+      ],
+      "ok": true,
+      "stdout": "Dialetos: 710 verifica\u00e7\u00f5es aprovadas, 270 combina\u00e7\u00f5es de pagina\u00e7\u00e3o entre 6 dialetos.\n",
+      "stderr": ""
+    }
+  ]
+}

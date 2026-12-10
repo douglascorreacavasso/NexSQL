@@ -1,0 +1,3 @@
+'use strict';
+const assert=require('node:assert/strict'), C=require('./carregar'), data=require('./dados/auditoria026.json');
+const r=C.SQLAuditoria026.run(data);assert.equal(r.checks.length,640);assert.equal(r.totais.falhou,0,JSON.stringify(r.checks.filter(x=>x.state==='falhou').slice(0,3)));assert.equal(r.totais.indisponivel,0);assert.equal(C.SQLAuditoria026.run().totais.passou,48);assert.throws(()=>C.SQLMotor.rodar('SELECT v FROM a EXCEPT ALL SELECT v FROM b',data.fixtures[0].bank));assert.throws(()=>C.SQLMotor.rodar('SELECT a.inexistente FROM a RIGHT JOIN b ON a.v=b.v',data.fixtures[1].bank));console.log('026: 640 comparações com SQLite; 48 no painel; rejeição de EXCEPT ALL e coluna inexistente em lado nulo.');

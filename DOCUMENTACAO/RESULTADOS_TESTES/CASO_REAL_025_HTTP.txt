@@ -1,0 +1,1 @@
+HTTP local: 7 verificações de sessão, origem, ativação e bloqueio OK.

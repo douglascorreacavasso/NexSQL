@@ -1,0 +1,1 @@
+Chromium: cadastro, consulta lexical, isolamento e integração com objetivos OK.

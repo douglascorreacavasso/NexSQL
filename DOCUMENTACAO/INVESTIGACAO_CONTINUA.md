@@ -1,0 +1,28 @@
+# NexSQL — Caso Real 002: investigação contínua e memória por cliente/ambiente
+
+## Uso
+1. Abra `Investigar` para a análise estatística clássica; clique **Continuar em Casos e memória**. Ou abra diretamente **Casos e memória** no menu.
+2. Informe um código de cliente e ambiente (por exemplo, Cliente X / Homologação). Clique **Abrir contexto**. Reutilize os mesmos nomes; a comparação ignora maiúsculas/minúsculas. A identificação é lógica, não é autenticação por usuário.
+3. Clique Novo caso, informe título, objetivo, tipo de investigação, data da fotografia, SELECT e resultado com cabeçalho. Escolha a chave se a inferência automática não corresponder ao grão desejado. O resultado é analisado em memória. A data representa os dados, não a data de execução do programa.
+4. Clique Montar / atualizar plano. O motor gera alertas, referências por escopo e testes de leitura quando reconhece uma estrutura suportada. O SQL original não é alterado (exceto a recuperação explicitamente indicada de um SELECT ausente). Copie cada teste para o banco autorizado, execute e cole o resultado com cabeçalho, inclusive quando ele retornar zero linhas. Erro de execução não é ausência de indícios. Os testes positivos podem gerar novos SELECTs de cruzamento, condicionados à cadeia de igualdades das chaves. As fontes isoladas não reproduzem necessariamente os filtros externos.
+5. Acrescente ramos manuais, registre evidências e uma conclusão revisada. Validação depende de revisão humana: indício não é comprovação. Marque a autorização de armazenamento e clique Gravar revisão. O banco não é alterado sem essa ação.
+6. Na próxima visita, informe o mesmo contexto, abra o caso existente, mude a data e cole o resultado atualizado. Monte o plano: o programa compara métricas e reinicia as evidências para a nova fotografia. Grave nova revisão. O histórico mantém versões anteriores. Uma fotografia mais antiga deve ser registrada em outro caso histórico, em vez de substituir a atual. Revisões concorrentes desatualizadas são recusadas.
+7. Clique Ver base de conhecimento. A aplicação deriva tabelas, colunas diretamente observadas e ligações de consultas salvas. Casos com fonte ou SELECT em comum aparecem como referência histórica no novo plano. Não significa que a tabela, chave, relação ou regra de negócio esteja confirmada no banco atual.
+
+## Dados e segurança
+- Persistência SQLite `investigacoes.sqlite` em `SQLP_DATA_DIR` (normalmente `%LOCALAPPDATA%\NexSQL\dados` no Windows com INICIAR.bat). Cada gravação é uma transação; o banco fica fora da pasta de distribuição e não depende da porta local do desktop. Guardar revisão é explícito; alterações não gravadas podem ser perdidas.
+- O padrão guarda SQL, objetivo, data, estrutura observada, resumos estatísticos, testes e conclusões, **não** os resultados completos. Opção separada permite guardar fotografia integral de até 1 MB; o limite por revisão é 2 MB. O SQL e as notas também podem conter informação pessoal. Use identificadores fictícios quando possível. Não há criptografia própria nem controle de acesso multiusuário. Proteja o dispositivo, permissões e backups conforme a política do cliente.
+- Exportação JSON de caso/revisão e, se autorizado, texto da fotografia integral. Excluir remove as revisões da base ativa, não cópias ou backups. Não é apagamento forense. A base não envia informações para IA externa. Não há sincronização automática entre computadores.
+- O pacote inclui testes sintéticos, não dados de funcionários do caso real. Não publique a base local, backups ou exportações no GitHub.
+
+## Escopo técnico
+- Planejador determinístico: `APP/web/js/nucleo/investigacao_dinamica.js`; UI: `APP/web/js/modulos/investigacao_dinamica.js`; persistência: `APP/memoria_investigativa.py`, endpoint local com token existente.
+- Detecta padrões de parâmetros opcionais, comparação com NULL, MAX/MIN, CASE em contexto de LEFT JOIN, datas ODBC e BETWEEN, grão e escopos. Trata esses achados como hipóteses e alertas, não como semântica universal. O simulador passa a aceitar literais ODBC como strings ISO; não replica integralmente o tipo temporal e a collation de cada SGBD.
+- Gera testes para SELECT simples com chave qualificada no resultado, JOIN por igualdade simples e algumas subconsultas derivadas, inclusive empates do valor extremo. O cruzamento depende de equivalência sintática da chave, não de metadados comprovados. Não gera automaticamente testes completos para CTEs, UNIÃO, chaves compostas, consultas complexas e todos os tipos de investigação. Modos adicionais orientam o analista e aceitam testes manuais; não há um planejador semântico geral, aprendizagem de regras autônoma, nem execução automática em produção. O conhecimento histórico é recuperado por contexto e fontes, não treina um modelo neural. As 14 linhas de evolução anteriores continuam parcialmente abertas.
+- A execução de SQL no banco real permanece manual no novo fluxo. Os conectores preexistentes continuam separados. O perfil corporativo anterior permanece disponível.
+
+## Testes
+- `node APP/testes/t_investigacao_dinamica.js`: simulação anonimizada da estrutura do caso real, literais ODBC, análise de resultados, cinco testes iniciais e dois cruzamentos automáticos, validação de evidências.
+- `cd APP && python -m unittest discover -s testes -p test_memoria_investigativa.py`: persistência, versões, colisão de revisão, isolamento, catálogo e exclusão.
+- `cd APP && python testes/test_ui_investigacao.py`: Chromium com HTML inline e ligação ao dispatch real (não rede HTTP no navegador), gravação e reabertura. Dependências opcionais Playwright e Chromium.
+- `cd APP && python contrato.py`: bateria anterior e novas regressões. Windows, instalador nativo e banco real não testados neste ambiente.

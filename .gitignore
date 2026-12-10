@@ -12,3 +12,11 @@ APP/dados/
 APP/.buildvenv/
 APP/build/
 APP/dist/
+
+*.sqlite
+*.sqlite-journal
+
+*.nexvault
+*.protected
+investigacoes.lock
+.cofre-*

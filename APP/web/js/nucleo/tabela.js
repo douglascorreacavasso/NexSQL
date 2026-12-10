@@ -111,7 +111,7 @@
       if (++k % 20000 === 0) { prog(pos / texto.length, tab.n); await espera(); }
     }
     // tira linhas vazias do fim
-    while (tab.n > 0 && tab.colunas.every(c => c.valor(tab.n - 1) === '')) tab.n--;
+    if (!op.preservarVazias) while (tab.n > 0 && tab.colunas.every(c => c.valor(tab.n - 1) === '')) tab.n--;
     if (tortas) tab.avisos.push(`${tortas.toLocaleString('pt-BR')} linha(s) têm um número de colunas diferente do cabeçalho (${nCols}). Campos extras foram preservados e campos ausentes preenchidos; confira o separador.`);
     tab.ms = Date.now() - t0;
     prog(1, tab.n);

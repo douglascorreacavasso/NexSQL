@@ -1,0 +1,1 @@
+Interface Chromium: ramos, compartilhamento, hipótese manual, erro isolado, navegação, persistência, invalidação e retirada OK.

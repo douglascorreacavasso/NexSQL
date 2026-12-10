@@ -1,0 +1,361 @@
+{
+  "version": "033",
+  "checks": [
+    {
+      "id": "T001",
+      "area": "dialeto",
+      "desc": "SELECT 0xFF FROM T (mysql → postgres)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T002",
+      "area": "dialeto",
+      "desc": "SELECT 0x10 FROM T (sqlite → sqlserver)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T003",
+      "area": "dialeto",
+      "desc": "SELECT 1_000 FROM T (postgres → sqlserver)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T004",
+      "area": "dialeto",
+      "desc": "SELECT 1.2.3 FROM T (sqlite → postgres)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T005",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A == 1 (sqlite → sqlserver)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T006",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A IS 1 (sqlite → sqlserver)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T007",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A IS NOT 1 (sqlite → postgres)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T008",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A GLOB 'a*' (sqlite → postgres)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T009",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A MATCH 'abc' (sqlite → sqlserver)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T010",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A IS DISTINCT FROM B (postgres → mysql)",
+      "expected": "blocked",
+      "actual": "review",
+      "state": "falhou"
+    },
+    {
+      "id": "T011",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A IS TRUE (postgres → sqlserver)",
+      "expected": "blocked",
+      "actual": "blocked",
+      "state": "passou"
+    },
+    {
+      "id": "T012",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A = 1 /* x */ (sqlite → mysql)",
+      "expected": "blocked",
+      "actual": "blocked",
+      "state": "passou"
+    },
+    {
+      "id": "T013",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T ORDER BY A LIMIT -1 (sqlite → mysql)",
+      "expected": "blocked",
+      "actual": "blocked",
+      "state": "passou"
+    },
+    {
+      "id": "T014",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A = $1 (postgres → mysql)",
+      "expected": "blocked",
+      "actual": "blocked",
+      "state": "passou"
+    },
+    {
+      "id": "T015",
+      "area": "dialeto",
+      "desc": "SELECT DATE_TRUNC('day', A) FROM T (postgres → mysql)",
+      "expected": "blocked",
+      "actual": "blocked",
+      "state": "passou"
+    },
+    {
+      "id": "T016",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A IS NULL (sqlite → postgres)",
+      "expected": "review",
+      "actual": "review",
+      "state": "passou"
+    },
+    {
+      "id": "T017",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A IS NOT NULL (postgres → mysql)",
+      "expected": "review",
+      "actual": "review",
+      "state": "passou"
+    },
+    {
+      "id": "T018",
+      "area": "dialeto",
+      "desc": "SELECT 1.25 FROM T (mysql → sqlite)",
+      "expected": "review",
+      "actual": "review",
+      "state": "passou"
+    },
+    {
+      "id": "T019",
+      "area": "dialeto",
+      "desc": "SELECT A FROM T WHERE A != 3 (sqlite → postgres)",
+      "expected": "review",
+      "actual": "review",
+      "state": "passou"
+    },
+    {
+      "id": "T020",
+      "area": "dialeto",
+      "desc": "SELECT COUNT(*) FROM T WHERE A BETWEEN -3 AND 9 (mysql → sqlite)",
+      "expected": "review",
+      "actual": "review",
+      "state": "passou"
+    },
+    {
+      "id": "T021",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2026-02-29",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T022",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2024-04-31",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T023",
+      "area": "equivalência",
+      "desc": "Valor inválido: 0000-01-01",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T024",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2026-13-01",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T025",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2024-02-30T12:00:00",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T026",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2024-02-29T24:00:00",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T027",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2024-02-29T12:60:00",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T028",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2024-02-29T12:00:60",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T029",
+      "area": "equivalência",
+      "desc": "Valor inválido: 2024-02-29T12:00:00+99:00",
+      "expected": "rejeitado",
+      "actual": "aceito",
+      "state": "falhou"
+    },
+    {
+      "id": "T030",
+      "area": "equivalência",
+      "desc": "Valor válido: 2024-02-29",
+      "expected": "sample-match",
+      "actual": "sample-match",
+      "state": "passou"
+    },
+    {
+      "id": "T031",
+      "area": "equivalência",
+      "desc": "Valor válido: 2000-02-29",
+      "expected": "sample-match",
+      "actual": "sample-match",
+      "state": "passou"
+    },
+    {
+      "id": "T032",
+      "area": "equivalência",
+      "desc": "Valor válido: 2024-02-29T23:59:59.123456-03:00",
+      "expected": "sample-match",
+      "actual": "sample-match",
+      "state": "passou"
+    },
+    {
+      "id": "T033",
+      "area": "equivalência",
+      "desc": "Valor válido: 2024-02-29 00:00:00Z",
+      "expected": "sample-match",
+      "actual": "sample-match",
+      "state": "passou"
+    },
+    {
+      "id": "T034",
+      "area": "explicação",
+      "desc": "T.A NOT BETWEEN 0 AND 1 OR T.A IS NULL",
+      "expected": "OR",
+      "actual": "OR",
+      "state": "passou"
+    },
+    {
+      "id": "T035",
+      "area": "explicação",
+      "desc": "NOT (T.A IS NULL AND T.B IS NULL)",
+      "expected": "NOT",
+      "actual": "NOT",
+      "state": "passou"
+    },
+    {
+      "id": "T036",
+      "area": "explicação",
+      "desc": "T.A IN (1,2,3)",
+      "expected": "literal",
+      "actual": "literal",
+      "state": "passou"
+    },
+    {
+      "id": "T037",
+      "area": "explicação",
+      "desc": "T.A = 1 OR T.B BETWEEN 2 AND 4 AND T.C IS NULL",
+      "expected": "OR",
+      "actual": "OR",
+      "state": "passou"
+    },
+    {
+      "id": "T038",
+      "area": "explicação",
+      "desc": "T.A = NULL",
+      "expected": "atom",
+      "actual": "atom",
+      "state": "passou"
+    },
+    {
+      "id": "T039",
+      "area": "explicação",
+      "desc": "T.A IS NOT NULL",
+      "expected": "atom",
+      "actual": "atom",
+      "state": "passou"
+    },
+    {
+      "id": "T040",
+      "area": "explicação",
+      "desc": "NULL não é igualdade verdadeira",
+      "expected": true,
+      "actual": true,
+      "state": "passou"
+    },
+    {
+      "id": "T041",
+      "area": "explicação",
+      "desc": "BETWEEN com OR preserva condição interna",
+      "expected": "AND",
+      "actual": "AND",
+      "state": "passou"
+    },
+    {
+      "id": "T042",
+      "area": "equivalência",
+      "desc": "Mesmas distribuições, pares diferentes",
+      "expected": "different",
+      "actual": "different",
+      "state": "passou"
+    },
+    {
+      "id": "T043",
+      "area": "equivalência",
+      "desc": "Fotografia não confirmada",
+      "expected": "inconclusive",
+      "actual": "inconclusive",
+      "state": "passou"
+    },
+    {
+      "id": "T044",
+      "area": "equivalência",
+      "desc": "Duplicata a mais",
+      "expected": "different",
+      "actual": "different",
+      "state": "passou"
+    }
+  ],
+  "totais": {
+    "passou": 25,
+    "falhou": 19
+  }
+}

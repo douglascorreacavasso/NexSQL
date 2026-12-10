@@ -1,0 +1,1 @@
+Interface Chromium: contexto, encaminhamentos, incorporação, contagens, conflito, bloqueio de validação, persistência, correção e invalidação OK.

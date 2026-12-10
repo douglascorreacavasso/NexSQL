@@ -1,0 +1,1 @@
+Interface: importação, prévia, persistência, caminho FK, atualização e histórico OK.

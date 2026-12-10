@@ -1,0 +1,1 @@
+Chromium inline/bridge: ida e volta, glossário, isolamento, alteração de contexto, modos técnico e literal, rejeição de DELETE e ausência de erros de página OK.

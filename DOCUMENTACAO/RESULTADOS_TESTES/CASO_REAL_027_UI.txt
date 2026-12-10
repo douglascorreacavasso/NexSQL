@@ -1,0 +1,1 @@
+Chromium inline/bridge: JOIN composto, invalidação, ambiguidade, isolamento de contexto e ausência de erros de página OK.

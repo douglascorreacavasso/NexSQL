@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as td, sync_playwright() as w:
  s.DATA=pathlib.Path(td);s.GRAPH=s.DATA/'g.sqlite'
  executable=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium') or shutil.which('chromium-browser')
  b=w.chromium.launch(executable_path=executable,args=['--no-sandbox']);page=b.new_page(viewport={'width':1440,'height':900});page.on('pageerror',lambda e:errors.append(str(e)));page.expose_binding('testBackend',backend);page.set_content(html)
- assert page.locator('#abas button').count()==30
+ assert page.locator('#abas button').count()==31
  for t in page.locator('#abas button').all():
   tid=t.get_attribute('data-aba');t.click();expect(page.locator('#tela-'+tid)).to_be_visible();assert not page.locator('#tela-'+tid).get_by_text('Esta tela não abriu:',exact=False).count();checks.append('abertura '+tid)
  def go(id):page.locator('[data-aba='+id+']').click();return page.locator('#tela-'+id)

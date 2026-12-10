@@ -90,7 +90,7 @@
     },
     iniciar() {
       const abas = document.getElementById('abas'), conteudo = document.getElementById('conteudo');
-      const sections=[['Análise e criação',['inicio','esquema','replica','clone','novo','investigar','planilha','json','massivo','auditoria','migracao']],['Consultas e dados',['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao']],['Controle e aprendizado',['alterar','backups','versoes','aula','grafo','receitas','config','ajuda','privacidade']]];
+      const sections=[['Análise e criação',['inicio','esquema','replica','clone','novo','investigar','investigacao_dinamica','negocio','glossario','tradutor_contextual','traducao_pt','dialetos','equivalencia','causa_raiz','complexos','planilha','json','massivo','auditoria','migracao']],['Consultas e dados',['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao']],['Controle e aprendizado',['alterar','backups','versoes','aula','grafo','receitas','auditoria_motores','cofre','config','ajuda','privacidade']]];
       const slots=new Map();for(const [label,ids] of sections){const group=App.el('div',{class:'nav-group'},App.el('div',{class:'nav-label'},label));abas.append(group);for(const id of ids)slots.set(id,group);}
       for (const t of telas) {
         t._el = App.el('section', { class: 'tela', id: 'tela-' + t.id });

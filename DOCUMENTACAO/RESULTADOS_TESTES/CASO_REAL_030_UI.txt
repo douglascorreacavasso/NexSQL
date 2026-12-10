@@ -1,0 +1,1 @@
+Chromium: integração com dialetos, comparação, ordem, invalidação, exportação e rejeição OK.

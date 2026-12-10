@@ -1,0 +1,1 @@
+Reteste adicional de interfaces antigas: execução interrompida pelo limite da ferramenta, resultado inconclusivo.

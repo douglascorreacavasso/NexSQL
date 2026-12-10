@@ -7,8 +7,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 127,
-      "sha256": "19f984ae03d160d51c24136817d122b54fff246babe1d2a258980c43a5814ae1"
+      "bytes": 206,
+      "sha256": "1fe0eab9e062a2973b18a3223a843c62793e02c3efe7bff91b4c26a08932415c"
     },
     {
       "path": ".nojekyll",
@@ -21,9 +21,19 @@
       "sha256": "a99173eba696cc853609198d23814f9f1381262fdab6b98483c217c94ae7eb1c"
     },
     {
+      "path": "APP/cofre.py",
+      "bytes": 10150,
+      "sha256": "7b542b1ad04ac33ec6fa17f21fddc707a59a06b463140477ba905e3ecee80caa"
+    },
+    {
       "path": "APP/contrato.py",
-      "bytes": 1350,
-      "sha256": "5c921535af79f187524a011f2023939711669dcd1e242d86c6f91737b4f69e83"
+      "bytes": 4090,
+      "sha256": "668ad42a5cc06d6e58c0e1b47f193dd37f4c12396ce3921035843e8d55f224fc"
+    },
+    {
+      "path": "APP/correcoes_traducao.py",
+      "bytes": 6388,
+      "sha256": "4abd9d100c2a8d419029100c6f35ab210ad6cfc1196eae1285774a483724fd28"
     },
     {
       "path": "APP/desktop.py",
@@ -36,14 +46,44 @@
       "sha256": "eff3292bd03fa83814343d97b9505cc6f77f31ef9eecfd998c55ff68aff4fc64"
     },
     {
+      "path": "APP/dicionario.py",
+      "bytes": 5471,
+      "sha256": "bd30cb19a64dbe8ac8b5ec26be922c7c84623254cfedac27a29e6dfe793bcc41"
+    },
+    {
+      "path": "APP/engenharia_reversa.py",
+      "bytes": 11859,
+      "sha256": "8261b6349628c9676a92174c5528cc2e026fece33bca2f939d3db89f1208f939"
+    },
+    {
+      "path": "APP/estrategias.py",
+      "bytes": 3825,
+      "sha256": "b120f347127ce8f664e0611227b52a697ab31b0cd07eaed138eb0468a02ab4f6"
+    },
+    {
       "path": "APP/formatos.py",
       "bytes": 3642,
       "sha256": "124db33b27e5fe27c84a84f2efa97c493497f2455f29334256d5c9f6712abdf5"
     },
     {
+      "path": "APP/glossario.py",
+      "bytes": 4115,
+      "sha256": "9716fa57187b650ca5085b8ee55bc22910b7ae10403359fbffa05dbf8bbc9404"
+    },
+    {
+      "path": "APP/grafo_relacional.py",
+      "bytes": 6313,
+      "sha256": "180405ffd64a6081d57def817d39e87fd168fdfb04347cedd6ce738d095e65c5"
+    },
+    {
       "path": "APP/inicializar.py",
-      "bytes": 3894,
-      "sha256": "681c89d8c5bde6bc5cdb73bb7f8ce75ec23dc8466690094228a83633d13b45a2"
+      "bytes": 4631,
+      "sha256": "538164c3edaaa5d2f14733914ea798e3536997ba863b6f3158f356f4c36f8349"
+    },
+    {
+      "path": "APP/memoria_investigativa.py",
+      "bytes": 8556,
+      "sha256": "d9f6414384fa1d00dd0bfbb062ec64fcdd4701781fcd8e420ca28d0910b3d898"
     },
     {
       "path": "APP/mysql_leitura.py",
@@ -51,9 +91,19 @@
       "sha256": "79213b7ed7ce49e6219b676d1c0624c64202480178388d4ebfa83fee81dfec00"
     },
     {
+      "path": "APP/negocio.py",
+      "bytes": 3126,
+      "sha256": "c290376eecb591e7ea08510fa22a64d43929dcf4ba97ac88059d98f748ca5b4e"
+    },
+    {
       "path": "APP/receitas.py",
       "bytes": 3141,
       "sha256": "9af6f21b7159d8bc8e545d4a7d4c7263ce819416cc6feae7b0f6ab3738889600"
+    },
+    {
+      "path": "APP/receitas_investigativas.py",
+      "bytes": 6033,
+      "sha256": "12a59b8fd34505f8901b263d590e7b9366510ece2a858e57042fe0e2012f6797"
     },
     {
       "path": "APP/regras_catalogo.json",
@@ -67,13 +117,13 @@
     },
     {
       "path": "APP/servidor.py",
-      "bytes": 25666,
-      "sha256": "3983e51c5ecddec03c77b76c57dbf1879a54e93f8306130732ef7784aa1167f8"
+      "bytes": 25879,
+      "sha256": "4fcc698decde449ec51706ceec83374e5fa5e3f73adcd600d375ff33d4207cb8"
     },
     {
       "path": "APP/sqlp_cli.js",
-      "bytes": 1185,
-      "sha256": "4a2dc9d80bad044eb2b1ec42c61af0dd352e2cd62f1edb0ed792e7205f1a24d9"
+      "bytes": 1243,
+      "sha256": "f2dd2cf5a0ce64bb473dac22fd17680a5193cd65302bed5d34f872f1e8e32dc5"
     },
     {
       "path": "APP/sqlp_cli.py",
@@ -86,9 +136,19 @@
       "sha256": "8c2a6749711c5d93d0966537514cddf33d5c675d01deb3cc231f83f75b494c00"
     },
     {
+      "path": "APP/testes/auditoria014.js",
+      "bytes": 506,
+      "sha256": "bb8bec06e2078deba138872694e767842917352cb829663add08e3a7342d5f3b"
+    },
+    {
+      "path": "APP/testes/auditoria026_intencoes.js",
+      "bytes": 967,
+      "sha256": "4545b13c29c3fe31e35ab2b4cfd670e2449c625c6bc892a1a16aada41b445066"
+    },
+    {
       "path": "APP/testes/carregar.js",
-      "bytes": 609,
-      "sha256": "b836bea0a620284d70920f37d72a4394ee4bcbef463a41c1dec799d09d8c87d2"
+      "bytes": 897,
+      "sha256": "508d0cbc66730e667c760d5fd14b9b582369429a664eaab6fa35984ecbd11c87"
     },
     {
       "path": "APP/testes/ciclos_v4.py",
@@ -96,9 +156,19 @@
       "sha256": "3a4599cc56c3ae5b4ad4b0bea9467f70460486a115cc98254a77d0dde80aeb40"
     },
     {
+      "path": "APP/testes/dados/auditoria026.json",
+      "bytes": 55240,
+      "sha256": "901ee513201d8c4465e71479c9e0daaf6e0db92c936d04598818d8ec8119c89d"
+    },
+    {
       "path": "APP/testes/dados/planilha_teste.xlsx",
       "bytes": 40723,
       "sha256": "06dfae91246a0051e5eb7616e02d55f70909fa91c720ce2068e85b8335d34ba4"
+    },
+    {
+      "path": "APP/testes/gerar_auditoria026.py",
+      "bytes": 2303,
+      "sha256": "d74805cd369c1574c433cdeadf0b6095431e6af08566514fe606d14422ee1022"
     },
     {
       "path": "APP/testes/gerar_planilha.py",
@@ -106,9 +176,99 @@
       "sha256": "6b8952404b194c1a856e4e94f71754f1f0978d791b2ccbdf3fd21fe07d88c44a"
     },
     {
+      "path": "APP/testes/t_auditoria.js",
+      "bytes": 436,
+      "sha256": "5f36689c23b4d159a7e1010b991d03df8131e6914df6770e7493590a91193ce8"
+    },
+    {
+      "path": "APP/testes/t_auditoria026.js",
+      "bytes": 729,
+      "sha256": "194c0acae74c0c8874d2b8df5eb120ccdc285a1d9a09f42443ee6b78f5292b4c"
+    },
+    {
+      "path": "APP/testes/t_auditoria033.js",
+      "bytes": 509,
+      "sha256": "c31bfea8df59f881197449f40be1c379da65aaefdbb380aa74c60d9c8c623d82"
+    },
+    {
       "path": "APP/testes/t_aula.js",
       "bytes": 888,
       "sha256": "a9625b4f6f6b0c18b5e53fb900358a362961dfe22aedf4609470cb27aa6f8d02"
+    },
+    {
+      "path": "APP/testes/t_autocritica.js",
+      "bytes": 3074,
+      "sha256": "542f10deb544a6c95d07a777be97b3e1b161053f11ca71c2222b21cd191b891a"
+    },
+    {
+      "path": "APP/testes/t_cardinalidade.js",
+      "bytes": 1298,
+      "sha256": "2a2a7fec8fd435ae07c987ca050d3f4a4ce35dd30b21bef2a62b32c4793ff2ee"
+    },
+    {
+      "path": "APP/testes/t_caso_corporativo.js",
+      "bytes": 3937,
+      "sha256": "2f1d8ab420f8e6f833fb00c605cdd90d1dc98a44cb4e2d4b7b9ab8a05393005e"
+    },
+    {
+      "path": "APP/testes/t_causa_raiz.js",
+      "bytes": 5402,
+      "sha256": "48ef690d5d307d7b69fb0477eb1c857fdcec813ac30ccb7841536474abe237b7"
+    },
+    {
+      "path": "APP/testes/t_complexos.js",
+      "bytes": 4883,
+      "sha256": "841a46e77adb19507a3ba9150a18b5b408228010bcb96a652c746821ec28fb8f"
+    },
+    {
+      "path": "APP/testes/t_cooperacao.js",
+      "bytes": 3009,
+      "sha256": "c1687e9335bde51d7c4bf08ef7d53ae6420974884bd6a17e7a8ea8ccc8f82cfb"
+    },
+    {
+      "path": "APP/testes/t_dialetos.js",
+      "bytes": 4449,
+      "sha256": "0705da508391348e1066cba9980eabc1b22451a4234f6aec2e8e34b6cb51ed51"
+    },
+    {
+      "path": "APP/testes/t_equivalencia.js",
+      "bytes": 3649,
+      "sha256": "5cbf390d6d4f1cb3ce51465af5af58ec73efbe49e7b94e084403652c1961df1f"
+    },
+    {
+      "path": "APP/testes/t_evolucao.js",
+      "bytes": 4568,
+      "sha256": "64dd1998932058ff15e816859643b6070cefa418f604a91bff63d527c09256a7"
+    },
+    {
+      "path": "APP/testes/t_filtros.js",
+      "bytes": 5046,
+      "sha256": "d51531dfd66a0bbd440ebea0cdf24512f190847d56d6afae3e70c91753b753d1"
+    },
+    {
+      "path": "APP/testes/t_fotografias.js",
+      "bytes": 2225,
+      "sha256": "edeb58cab5837298f5d839aae0d82838e04bb27f298573973ae3d0209a3e66a5"
+    },
+    {
+      "path": "APP/testes/t_grafo.js",
+      "bytes": 1015,
+      "sha256": "88a2c2cb494c5f926d5f141de8041baf9a522576a365954e02e2736070ff2927"
+    },
+    {
+      "path": "APP/testes/t_hipoteses.js",
+      "bytes": 4497,
+      "sha256": "c75cb8d4d38d9898220755c8303ccb1edaf73c54415f524a0b237977a62b10b1"
+    },
+    {
+      "path": "APP/testes/t_intencao.js",
+      "bytes": 3189,
+      "sha256": "582052e6365fca2ab53cf4c8fa119d3b97bb0551e5fd4d072667376c3aa1cba8"
+    },
+    {
+      "path": "APP/testes/t_investigacao_dinamica.js",
+      "bytes": 2483,
+      "sha256": "99b4ccae8c19d205e83dcbeffd7c24a1460305c19106d74ba4f65662221c784d"
     },
     {
       "path": "APP/testes/t_investigar.js",
@@ -116,14 +276,64 @@
       "sha256": "d82f57c19148793a016058c7d42423cca3f598e4140f82f746e8cc57f95b2bb9"
     },
     {
+      "path": "APP/testes/t_linhagem.js",
+      "bytes": 3600,
+      "sha256": "2998d62c8838b3763d63b326cf2d847244c508934255b9c90543ac952e43a9bf"
+    },
+    {
+      "path": "APP/testes/t_negocio.js",
+      "bytes": 3203,
+      "sha256": "b4987a13dd78bb8a623a421859ad10331324d9b517e8d5ad51e544b15c07b18c"
+    },
+    {
       "path": "APP/testes/t_novos.js",
       "bytes": 1384,
       "sha256": "713e59aeaccf8a6706e40469b48fac5709817d15b90eed7a0a1e9b9c4e62ab99"
     },
     {
+      "path": "APP/testes/t_planejador.js",
+      "bytes": 2748,
+      "sha256": "9468aad474b552df4bcd720a141c9d88100b859f52e6aa076d9022419d580de3"
+    },
+    {
+      "path": "APP/testes/t_preventivo.js",
+      "bytes": 3497,
+      "sha256": "a761cf3d7b34f1e2f429c45521f590ee8b7a34d17453422fbd0530bc7edb225c"
+    },
+    {
+      "path": "APP/testes/t_pseudonimos.js",
+      "bytes": 704,
+      "sha256": "f014b0f33cc6c8474dc0ce53ebce6fbda2e63944b33261ed5f8b9afaac24897e"
+    },
+    {
+      "path": "APP/testes/t_qualidade.js",
+      "bytes": 2737,
+      "sha256": "7603c252d7f89e0af436d68225cd996a51eca14d7e5d3687324b9450a5b99fab"
+    },
+    {
+      "path": "APP/testes/t_receitas_investigativas.js",
+      "bytes": 1370,
+      "sha256": "39463ed4361c37dd6bd70455996fd82bfaa60de6f9f54232935966f6d804f1cb"
+    },
+    {
       "path": "APP/testes/t_regras.js",
       "bytes": 1186,
       "sha256": "a25fd87c926b37057bb909c754a740b7fc67b94914980083218240c4c564df70"
+    },
+    {
+      "path": "APP/testes/t_temporal.js",
+      "bytes": 3257,
+      "sha256": "1e3050bbf121bc3faafe1c6e0920fca82fc5ef6c4a2d0dcbef4d82e57c744ca9"
+    },
+    {
+      "path": "APP/testes/t_traducao_pt.js",
+      "bytes": 4156,
+      "sha256": "777f34749f5c538a07c297797aee361ecdc2fb2dc9cd8d9796d43c3abd4f7595"
+    },
+    {
+      "path": "APP/testes/test_auditoria033.py",
+      "bytes": 4410,
+      "sha256": "ff8e71400928ab3b69f18da79ff03ab904f9d8cbe647f6d8e06e122edc41cb2a"
     },
     {
       "path": "APP/testes/test_avancado.py",
@@ -136,9 +346,74 @@
       "sha256": "95cde7242152fe4e564a55f600705f0c7da50aa3a13688bbada4f13ce8588e04"
     },
     {
+      "path": "APP/testes/test_cardinalidade.py",
+      "bytes": 2724,
+      "sha256": "5c521f6a073d901a1140486062e38436864c95e1edfa92f4d0b0b837ad397f78"
+    },
+    {
+      "path": "APP/testes/test_cofre.py",
+      "bytes": 4489,
+      "sha256": "eefa368c94febecb36f3539d77760eb526807c00c77d925e1efa2bc0d4601b7c"
+    },
+    {
+      "path": "APP/testes/test_correcoes_traducao.py",
+      "bytes": 4828,
+      "sha256": "0b91f1b582cf2771c78b6457cba4b27cbf7309261d7f32b80619169cb92dc15d"
+    },
+    {
+      "path": "APP/testes/test_dialetos_sqlite.py",
+      "bytes": 1696,
+      "sha256": "0a91a9a5eb751b28c4c3171bf6aa524b31c66f421baba58abc2ffd39594909d0"
+    },
+    {
+      "path": "APP/testes/test_dicionario.py",
+      "bytes": 4620,
+      "sha256": "7ab665ed28d170ecb3538d447b024a1b6532d589927b2521574a668a2190eaf7"
+    },
+    {
+      "path": "APP/testes/test_engenharia_reversa.py",
+      "bytes": 4244,
+      "sha256": "03a0570d8b3a50614b2fdf7869e806c93ce2a74569ab7937d6ff2276a851dfa4"
+    },
+    {
+      "path": "APP/testes/test_estrategias.py",
+      "bytes": 2932,
+      "sha256": "cc17bfc1204888a963520baa5877bf2f91c3fb6c51f88002f3d3ca270903df64"
+    },
+    {
       "path": "APP/testes/test_final.py",
       "bytes": 1356,
       "sha256": "2c283d123ce3b2bd1a8ae10d940e74947b1d1b4ffef71f5cd6d32db41969fbb4"
+    },
+    {
+      "path": "APP/testes/test_glossario.py",
+      "bytes": 2760,
+      "sha256": "41dd7c2307a88c3477a60a66d7cb3943fb7d70eb154aadfc8e5a928b3f1aa644"
+    },
+    {
+      "path": "APP/testes/test_grafo.py",
+      "bytes": 2622,
+      "sha256": "bde49bb483d02ea4286755703035ed1c279cfa71568fdefe5cb5051f08b87c93"
+    },
+    {
+      "path": "APP/testes/test_http_cofre.py",
+      "bytes": 1434,
+      "sha256": "03a369d87a44e6ca5955b0ebd3d58647c6a54ecc5fb905d37e616a08e6b24c26"
+    },
+    {
+      "path": "APP/testes/test_memoria_investigativa.py",
+      "bytes": 1930,
+      "sha256": "e855c4c78e3f21825bac1de45cfc96425ef64f5d4a4b3012ea2c7857716308e2"
+    },
+    {
+      "path": "APP/testes/test_negocio.py",
+      "bytes": 1984,
+      "sha256": "a265a97d9cef6dd53119c8709af2a9aa6e6e92aa4cb3af9d7a4125c5d795ce79"
+    },
+    {
+      "path": "APP/testes/test_receitas_investigativas.py",
+      "bytes": 3930,
+      "sha256": "f6c9295c422df9ce76cceca3932aac3622e0835a117b2e61285367508e241093"
     },
     {
       "path": "APP/testes/test_servidor.py",
@@ -146,14 +421,194 @@
       "sha256": "b8498573468f57e971f9c57f0a58ef995c65393668438e622f86135da22dc352"
     },
     {
+      "path": "APP/testes/test_traducao_pt.py",
+      "bytes": 1399,
+      "sha256": "5104ea4908439c34e220d0e6936fc0d367a78a7c50aad4dc3e5c91f48ecab64d"
+    },
+    {
+      "path": "APP/testes/test_tradutor034.py",
+      "bytes": 5518,
+      "sha256": "6e74b6183ae697f30cc3ba993e4ddb314d50333115ed0d279c8eda4ad54daedc"
+    },
+    {
+      "path": "APP/testes/test_tradutor_contextual.py",
+      "bytes": 5990,
+      "sha256": "95ba38a4823876fe39292aac84626b5f10479c23068a6ef91ab6dd3ad4a40105"
+    },
+    {
+      "path": "APP/testes/test_ui_auditoria.py",
+      "bytes": 1628,
+      "sha256": "d453fd022368d06bac7f5b5efa26bad91b2e820aa58b02d9db142dd8de1f5111"
+    },
+    {
+      "path": "APP/testes/test_ui_auditoria026.py",
+      "bytes": 2159,
+      "sha256": "477681058aa1888441e6d2298b36bca42dd31b1c9eff503179b3ad9667b1de4f"
+    },
+    {
+      "path": "APP/testes/test_ui_auditoria033.py",
+      "bytes": 2668,
+      "sha256": "6f05dc6f11be1fa9f6e7cfd2d0d6f902d804e19c617285b82faf7ad71715e5be"
+    },
+    {
+      "path": "APP/testes/test_ui_autocritica.py",
+      "bytes": 4324,
+      "sha256": "9d6e179ca645c0d3d9b137d910864a0578f11b61f6ddfc3f3fab5eb12daf0cd6"
+    },
+    {
+      "path": "APP/testes/test_ui_cardinalidade.py",
+      "bytes": 4019,
+      "sha256": "793190a525ec9a1b199e6f0029ff9b0fc9f8c977d966ddb7aee8197c99217ebd"
+    },
+    {
+      "path": "APP/testes/test_ui_causa_raiz.py",
+      "bytes": 2041,
+      "sha256": "f2290db2e9aa0d5501c29c4cbe9e460aa0b49e3e07a5b862a3301e8a9c6262dc"
+    },
+    {
+      "path": "APP/testes/test_ui_cofre.py",
+      "bytes": 3623,
+      "sha256": "d2378f282337f3790b6b00778cd175202dffaf9c969487b67aeb5911bb40beec"
+    },
+    {
+      "path": "APP/testes/test_ui_complexos.py",
+      "bytes": 2611,
+      "sha256": "d60e5d64ac2d506e17eb626b50e3b85676540ac9b305df6511b1472053be5913"
+    },
+    {
+      "path": "APP/testes/test_ui_cooperacao.py",
+      "bytes": 5286,
+      "sha256": "8d614a27770aa3b9b65f799d165a593681f119d39413daad15b6279c665a53bd"
+    },
+    {
+      "path": "APP/testes/test_ui_correcoes_traducao.py",
+      "bytes": 4092,
+      "sha256": "a205d8ce9fc81e75fe6aa50f6810d3318611a6678881ee195cc4d366d907cfc9"
+    },
+    {
+      "path": "APP/testes/test_ui_dialetos.py",
+      "bytes": 2261,
+      "sha256": "2cfb50612b5707650b28e69c940e1d2760017b4b2759f2aaea79ab33149d8f57"
+    },
+    {
+      "path": "APP/testes/test_ui_dicionario.py",
+      "bytes": 4016,
+      "sha256": "7f93f5f8a367c07a284ef64dabd992e45021c870603bc9e0d264e05c125e8cea"
+    },
+    {
+      "path": "APP/testes/test_ui_engenharia_reversa.py",
+      "bytes": 4086,
+      "sha256": "c35e934af259663e6c202d15736ead180532e260c19cc9fb4c719ced7a28a351"
+    },
+    {
+      "path": "APP/testes/test_ui_equivalencia.py",
+      "bytes": 3077,
+      "sha256": "a7d2bc61b78a4e4cedb2d505cb9ee7260ebdadff78ef18830e306f21f06cd378"
+    },
+    {
+      "path": "APP/testes/test_ui_estrategias.py",
+      "bytes": 4092,
+      "sha256": "b45eb0c29679a838fcab50b12778b68b8d89ba88892f9ed12f140ed02fcf9d8d"
+    },
+    {
+      "path": "APP/testes/test_ui_evolucao.py",
+      "bytes": 3815,
+      "sha256": "708776534248d989120352920cbc260ee17b929a1de7c73ba6f7d1596c4f75e6"
+    },
+    {
+      "path": "APP/testes/test_ui_filtros.py",
+      "bytes": 2330,
+      "sha256": "e3e082915fc714cd6865689189a2c6e5ef8c8673be39ff296e7797893cf57ce1"
+    },
+    {
+      "path": "APP/testes/test_ui_glossario.py",
+      "bytes": 3912,
+      "sha256": "1c7492d51eeb0ae5910eb8a393008d640ead354d2da0f3f97672126f43cfb6c9"
+    },
+    {
+      "path": "APP/testes/test_ui_grafo.py",
+      "bytes": 5062,
+      "sha256": "2371a2459e41e2587e3f8fbebbc490ce6bb8fee42a614dfdfc4c5311216237f8"
+    },
+    {
+      "path": "APP/testes/test_ui_hipoteses.py",
+      "bytes": 4563,
+      "sha256": "3b5f26aac089157eff4f6d1fc7522b0a7b152cd2182c8c5cc682888a4526d898"
+    },
+    {
+      "path": "APP/testes/test_ui_intencao.py",
+      "bytes": 4077,
+      "sha256": "9806a2b0b5df38400bd407addec20e0cb3c35ffa04b01eab08744d57b1a487c6"
+    },
+    {
+      "path": "APP/testes/test_ui_investigacao.py",
+      "bytes": 4375,
+      "sha256": "9850dac6a0ff8761e47edfdcbdb4f6d959e2cade6fc2bc10ec35102ff94412d5"
+    },
+    {
       "path": "APP/testes/test_ui_isolada.py",
       "bytes": 9811,
-      "sha256": "39d07e949efb8e5f4733c25fc02e1f460dfb86ef75d4a15f05ea43a6aed18351"
+      "sha256": "d43b0cce1b29011e50d0cd46939ecfa585365195861b64e92efb8cfb617a01bc"
+    },
+    {
+      "path": "APP/testes/test_ui_linhagem.py",
+      "bytes": 5251,
+      "sha256": "32a0365c8f6433e58039c821fa6e1f2c80fe4b412a43076c7fc8d32df7142e67"
+    },
+    {
+      "path": "APP/testes/test_ui_negocio.py",
+      "bytes": 3999,
+      "sha256": "77803885ab2be76e05348aad741636b9dc8226bf9caab975b3d3adb828738b8f"
+    },
+    {
+      "path": "APP/testes/test_ui_planejador.py",
+      "bytes": 4169,
+      "sha256": "cb60b3852cf8fe0583ecc81e2bd819bd63dffcce59715066730af56f76443855"
+    },
+    {
+      "path": "APP/testes/test_ui_preventivo.py",
+      "bytes": 3256,
+      "sha256": "6ae3c4da48ad811f70ca639755054c1f17e68155022687c65e07a89422f8c855"
+    },
+    {
+      "path": "APP/testes/test_ui_qualidade.py",
+      "bytes": 4837,
+      "sha256": "c9070339afc3cdec853f8ac8524768a4b274ba24af33fee184a1cf8f0bc0f788"
+    },
+    {
+      "path": "APP/testes/test_ui_receitas_investigativas.py",
+      "bytes": 5630,
+      "sha256": "2f5a78a49274aa59d9483fdb0dcd85e3372a75692323d20e594826bd44eaa17a"
+    },
+    {
+      "path": "APP/testes/test_ui_temporal.py",
+      "bytes": 4310,
+      "sha256": "3d3d88563f3917d194afa6ec93438bca6e6d523361a2b52d0879fabcbacf6a71"
+    },
+    {
+      "path": "APP/testes/test_ui_traducao_pt.py",
+      "bytes": 3536,
+      "sha256": "961ad4c258cc0c55319c3eae785e8b0bbb034b728620e2814baf250394eb1089"
+    },
+    {
+      "path": "APP/testes/test_ui_tradutor034.py",
+      "bytes": 2681,
+      "sha256": "ca34ac0026045b6787e9e48b18f4443e3e95d08e481fb502692c0a2670fa2573"
+    },
+    {
+      "path": "APP/testes/test_ui_tradutor_contextual.py",
+      "bytes": 2651,
+      "sha256": "aa676be47b92108d00a95ae6e65aa0e6a266dace75d26738468bd482c92a50be"
     },
     {
       "path": "APP/testes/test_v4.py",
       "bytes": 3895,
       "sha256": "56631c32c05dc8e5e1efe87aceeef5605d7367d94ce1eb96798705462e45d6b2"
+    },
+    {
+      "path": "APP/tradutor_contextual.py",
+      "bytes": 23130,
+      "sha256": "51187baa2484d1701443f4ebc2d0c73cdc22aea17a2a6475700b256839794c30"
     },
     {
       "path": "APP/transformar.py",
@@ -177,13 +632,13 @@
     },
     {
       "path": "APP/web/index.html",
-      "bytes": 3146,
-      "sha256": "e9a7959589e90581c6043fccd7fec04ab4544f81a8b5e4e48779f7a3757f1129"
+      "bytes": 4918,
+      "sha256": "75c0fdfa3ddfd0b9899c2cfd3dc0760ac7585762d5c8801d94bc4f3762e84e7c"
     },
     {
       "path": "APP/web/js/app.js",
-      "bytes": 9010,
-      "sha256": "431b830268995956fbb84730d27774335bf4df3bea7fa3c0a008cf74eb34c9a3"
+      "bytes": 9171,
+      "sha256": "df31c52e6417548bfcb6364dcead4bf76f8eca1220421a9aa8b08defc1eb3b19"
     },
     {
       "path": "APP/web/js/aula/banco_treino.js",
@@ -201,6 +656,11 @@
       "sha256": "f9009b1595c46362006c798880b7c3870a71391c8dd57f3e0515cfd9e694d9a7"
     },
     {
+      "path": "APP/web/js/modulos/auditoria_motores.js",
+      "bytes": 4550,
+      "sha256": "33516922b42020d7cc99b462d95a40fb968cb190eb0b2fc9a1e7752f908af9ef"
+    },
+    {
       "path": "APP/web/js/modulos/aula.js",
       "bytes": 23486,
       "sha256": "b3811dc4c3cdc283a898ecfb214fc8a2cbb1ca2ec649fb7deac0f829a6f1e0c1"
@@ -211,9 +671,34 @@
       "sha256": "6674776c6f0372a7c8d7f0e962dcd94bd98b8d2e8bf793c54d16e50371c6cb8e"
     },
     {
+      "path": "APP/web/js/modulos/causa_raiz.js",
+      "bytes": 4426,
+      "sha256": "69a4d3e6d8aa1df65fbf3f26df053764e1a4540155aad07b436a0e3a09a302bc"
+    },
+    {
+      "path": "APP/web/js/modulos/cofre.js",
+      "bytes": 5384,
+      "sha256": "77f0a72f0ecac2addfea4da09d7a37b5caba2fc1e453f3d31317e067fe744381"
+    },
+    {
+      "path": "APP/web/js/modulos/complexos.js",
+      "bytes": 4206,
+      "sha256": "a752f8e852fbb5a54eeb30b45aa1b0128b33db8b4f536dcf345a3c5b0cf3a1ee"
+    },
+    {
       "path": "APP/web/js/modulos/diagnostico.js",
       "bytes": 5740,
       "sha256": "8aef51b363ab8393a3f1916c0ffccdd4822c5fdb86b9dc2fa05509bfa7d21f72"
+    },
+    {
+      "path": "APP/web/js/modulos/dialetos.js",
+      "bytes": 2156,
+      "sha256": "dec84af30725bc6f7b0a202ddef2a939d94a96ddf748d1607ac8436756ef008a"
+    },
+    {
+      "path": "APP/web/js/modulos/equivalencia.js",
+      "bytes": 3961,
+      "sha256": "ed7b06a090df9a8767202df85205493d02cc61c31e653ba7cd13723e37d26b89"
     },
     {
       "path": "APP/web/js/modulos/esquema.js",
@@ -226,14 +711,34 @@
       "sha256": "e4d6b4f1213dbe2874720057918ebc3afb4ac3ea2beed3d4a85ac1dadc7598ab"
     },
     {
+      "path": "APP/web/js/modulos/evolucao.js",
+      "bytes": 4522,
+      "sha256": "1dd86ae33ef4b99432af5ccaaf2d12a9dc8efd15b15c4afd0147315b13621479"
+    },
+    {
+      "path": "APP/web/js/modulos/glossario.js",
+      "bytes": 5857,
+      "sha256": "27c1923e5887420d53955029786f9725e6a3ac6115cc23012739a691243e24ef"
+    },
+    {
       "path": "APP/web/js/modulos/inicio.js",
-      "bytes": 14100,
-      "sha256": "cd6cce32454052824e273124eb0a7c12307d826bff550e9722000760b118f112"
+      "bytes": 14881,
+      "sha256": "1bf87f839681f32216b78453bef4d3721eb0826cbe731ce3846fb52fa9ae6607"
+    },
+    {
+      "path": "APP/web/js/modulos/investigacao_dinamica.js",
+      "bytes": 52949,
+      "sha256": "5d37f0b56218b8aea98356737a06e5449775ca20503485c9be14b1d806f5fb20"
     },
     {
       "path": "APP/web/js/modulos/investigar.js",
-      "bytes": 14065,
-      "sha256": "3af432ae2f8857915e94596aa8109076defb92461707de61ba8d450ea0b2e987"
+      "bytes": 14379,
+      "sha256": "e5ab6e272ab38a2a6fc55415eeba72c60da7b55e6242bf6255d0487011958b38"
+    },
+    {
+      "path": "APP/web/js/modulos/negocio.js",
+      "bytes": 6112,
+      "sha256": "750882e628736bf9ca262734d4ae89be1452784b7b4563e74f26c82369a9d5e0"
     },
     {
       "path": "APP/web/js/modulos/planilha.js",
@@ -241,9 +746,69 @@
       "sha256": "1de1b7bc7d3c305f9c3644477ef40603b81d846466739cc471bdeac93a8e85bf"
     },
     {
+      "path": "APP/web/js/modulos/traducao_pt.js",
+      "bytes": 3412,
+      "sha256": "a49d812fdf7b611e6b5fe9ce9b520b2dc005a8e6929b8eedd4944b9f3640d9e9"
+    },
+    {
+      "path": "APP/web/js/modulos/tradutor_contextual.js",
+      "bytes": 14958,
+      "sha256": "ddf07a2c201b959188d2fc08614bc3cde1bc72864a4443c8224ac826de0f431f"
+    },
+    {
+      "path": "APP/web/js/nucleo/auditoria.js",
+      "bytes": 7737,
+      "sha256": "f7e578e222c0e2ebbb894c8a152a14f44334369f9cd2967d7428c6e5f951a34e"
+    },
+    {
+      "path": "APP/web/js/nucleo/auditoria026.js",
+      "bytes": 3906,
+      "sha256": "f0616e8c7a56c3255ac2a25abedec517b9c74d12c9d54c0d9e99e2fa410cf815"
+    },
+    {
+      "path": "APP/web/js/nucleo/auditoria033.js",
+      "bytes": 4143,
+      "sha256": "45b048f4954d69cca3366ac931ffe9fabca73f276778a0d37d19114025cb53f4"
+    },
+    {
+      "path": "APP/web/js/nucleo/autocritica.js",
+      "bytes": 4062,
+      "sha256": "d09d83e0dc39df99d6a8c7002dde7ef1a9c4b54e812406f419fb43990f1c5f40"
+    },
+    {
+      "path": "APP/web/js/nucleo/cardinalidade.js",
+      "bytes": 2663,
+      "sha256": "16689b956f9ad81bcd4dcc094f82e912fa4c425048cabc55c1a4d50e510e9625"
+    },
+    {
+      "path": "APP/web/js/nucleo/causa_raiz.js",
+      "bytes": 5090,
+      "sha256": "1e10e1a019e5f19b357cd9b7d63acaafc275ca7a959b3bbdae0f3ea690582300"
+    },
+    {
+      "path": "APP/web/js/nucleo/complexos.js",
+      "bytes": 10999,
+      "sha256": "722c5458105101a849ac0649087278fa3d2bab2dce6f0b2e5af617bdc406aa1c"
+    },
+    {
+      "path": "APP/web/js/nucleo/cooperacao.js",
+      "bytes": 7798,
+      "sha256": "0599f1cbc284643ed0aa19dbd1e2164df4da7fc8b04fff420ed3bbf5de5885ba"
+    },
+    {
       "path": "APP/web/js/nucleo/descrever.js",
       "bytes": 15534,
       "sha256": "d1b078549c480ec69bf024c3af77ac450979c84583f8e6219c19e862399c6b1e"
+    },
+    {
+      "path": "APP/web/js/nucleo/dialetos.js",
+      "bytes": 11309,
+      "sha256": "6b7ef1a1c5725d2d254271402379e5a713223f874822a5c6d96cb396e6c77d91"
+    },
+    {
+      "path": "APP/web/js/nucleo/equivalencia.js",
+      "bytes": 6553,
+      "sha256": "b42834ea44bfa2881eb9d968f6d59adeb2bc5f2c43bf9c8df68c975b5ed6bf15"
     },
     {
       "path": "APP/web/js/nucleo/esquema_parser.js",
@@ -252,38 +817,98 @@
     },
     {
       "path": "APP/web/js/nucleo/estrutura.js",
-      "bytes": 24634,
-      "sha256": "a9867cb754345af751d1853f260cc5ebf1e4d2085684487a358a4f06a44805c9"
+      "bytes": 24628,
+      "sha256": "2b582f3ae4870e0f6bd8b1e292992b1117ea15517716ae1af4a256e421409ba4"
+    },
+    {
+      "path": "APP/web/js/nucleo/evolucao.js",
+      "bytes": 8048,
+      "sha256": "1a34dd7eee4281f31b34e332e8c7839eddd21b0bd741d2557026a693d4e66407"
     },
     {
       "path": "APP/web/js/nucleo/explicador.js",
-      "bytes": 22757,
-      "sha256": "02c0927204a51fad2f9798bf8e13976c39babedcfffc3469bc2e773c29deed6d"
+      "bytes": 22497,
+      "sha256": "2084595a93ec2ffb3369d3f1cc8f9ca00fb7da32946e1287406381319cf8692f"
+    },
+    {
+      "path": "APP/web/js/nucleo/filtros.js",
+      "bytes": 5021,
+      "sha256": "297fa3bc62de4a3efb65a2e2ddc6964b78898613f81e8a0a97cb4fff00061a6e"
     },
     {
       "path": "APP/web/js/nucleo/formatador.js",
-      "bytes": 13304,
-      "sha256": "316b08663d2883d5ad43fde1d78fef481895eb4862815177dff776be64560a27"
+      "bytes": 18261,
+      "sha256": "f08133214123ed8f4f31ccc4515d5e1d84a70b225a8eec8af51d4984112c55ed"
+    },
+    {
+      "path": "APP/web/js/nucleo/hipoteses.js",
+      "bytes": 3672,
+      "sha256": "2747db08a4f5145dc76a000e0dd512f6df068c2c50d90ef6d3c054218345a0dd"
+    },
+    {
+      "path": "APP/web/js/nucleo/intencao.js",
+      "bytes": 4008,
+      "sha256": "660cdcf4ed17d48ce88d367aa03dce404773a639a6de0cff632c02a1e5c8dacc"
+    },
+    {
+      "path": "APP/web/js/nucleo/investigacao_dinamica.js",
+      "bytes": 16448,
+      "sha256": "3b2d77b1d2e0af74d6bcb7124e2f63f402316eabb9214e3b29ed40aaec34d23f"
     },
     {
       "path": "APP/web/js/nucleo/investigar.js",
-      "bytes": 23004,
-      "sha256": "c17ec56ea6778ad3c293246269a48de49f21cb6b2aec840c1e9f75cf395f3aed"
+      "bytes": 22400,
+      "sha256": "dcc075cdebc6a606fad8b70c0fbd153bafdc9dc3ec98afcb654261c9bf64b933"
     },
     {
       "path": "APP/web/js/nucleo/lexer.js",
-      "bytes": 5867,
-      "sha256": "76db8ff0fcf0867e2012cd8bb1865ef3c08a9d13ee49d108fe566690535b99c3"
+      "bytes": 6229,
+      "sha256": "65a74ea42ec110b3b9a36b5f77d26b9374ee3aaa4e557273193acb2a9a46c1e1"
+    },
+    {
+      "path": "APP/web/js/nucleo/linhagem.js",
+      "bytes": 7596,
+      "sha256": "9277336cac796c0aa43229cac8a85c4f63c6ec5ca6268e28f35f167eedfc1ea3"
     },
     {
       "path": "APP/web/js/nucleo/motor.js",
-      "bytes": 39008,
-      "sha256": "27d728cfe284dcdd4e40bd43283dbc861d515f826d522f08334649d194d2b634"
+      "bytes": 39886,
+      "sha256": "0311d28353bec055f5262e0f8adb6929896804bd392803b137e792ad1075a03a"
+    },
+    {
+      "path": "APP/web/js/nucleo/negocio.js",
+      "bytes": 3019,
+      "sha256": "e059fc4fc9fcc36b48e04a5bad45007839e45cd818f0f615c1c4f0926b1d37cf"
+    },
+    {
+      "path": "APP/web/js/nucleo/planejador.js",
+      "bytes": 5889,
+      "sha256": "422a43a8921aabc08a146d9673559d201809b0eefd82ab682df1cede4e095191"
     },
     {
       "path": "APP/web/js/nucleo/planilha.js",
       "bytes": 23324,
       "sha256": "5e6ceff414687601962b66f639fd1cf30e4befd3b709b8c424707489173bdccc"
+    },
+    {
+      "path": "APP/web/js/nucleo/preventivo.js",
+      "bytes": 9618,
+      "sha256": "2b69096a833990f4a597f2775899709486c0706d861e94a97707fa08e6a3ac73"
+    },
+    {
+      "path": "APP/web/js/nucleo/pseudonimos.js",
+      "bytes": 1355,
+      "sha256": "fe78e1d54e99f63e4f051125f88a9bc6c8f8040ca19c7e8f12edc48adb235f32"
+    },
+    {
+      "path": "APP/web/js/nucleo/qualidade.js",
+      "bytes": 4496,
+      "sha256": "6b0b70d917ffb83f8189bf660ed15c034d71976e79b031e3b1469706890986b7"
+    },
+    {
+      "path": "APP/web/js/nucleo/receitas_investigativas.js",
+      "bytes": 1198,
+      "sha256": "9abaf248c5e335b380d55a8d1bb025cbb1db275982a6dba08af6542797a07190"
     },
     {
       "path": "APP/web/js/nucleo/regras.js",
@@ -292,8 +917,18 @@
     },
     {
       "path": "APP/web/js/nucleo/tabela.js",
-      "bytes": 6166,
-      "sha256": "2c3e8fe426b39b5670bc33deefeb66d4cf6d314d5ecc3cbfdd10ed5b21609ca6"
+      "bytes": 6191,
+      "sha256": "40dcb5f6136c0b99ec3948817a1946c2fe0c92bf46b2f8b602df6688d2e50ff8"
+    },
+    {
+      "path": "APP/web/js/nucleo/temporal.js",
+      "bytes": 5525,
+      "sha256": "7fb1f7e5edca1be0f385134043642a3d0cbc150dcf5187e3173807a563c2453e"
+    },
+    {
+      "path": "APP/web/js/nucleo/traducao_pt.js",
+      "bytes": 12912,
+      "sha256": "e9e49885ca9005f9d7ec503da2338f91e70cad7a764f8cb2ed21977f92dadb26"
     },
     {
       "path": "APP/web/js/nucleo/xlsx.js",
@@ -329,6 +964,171 @@
       "path": "DOCUMENTACAO/AUDITORIA_E_STATUS.md",
       "bytes": 7444,
       "sha256": "ee562953de7e30fdee541c7ab487d7d9c5502d34bc0b51d5bf94843e243d90d5"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_001.md",
+      "bytes": 1466,
+      "sha256": "d86f0e04ab869fb1352bb846a93f29e7b6ef090974d4b5da69950870121addbd"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_003.md",
+      "bytes": 2752,
+      "sha256": "26af4cf7660f7351a6ec5a22feb55afd2e446c6c6415909bb8b97b677b0b7623"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_004.md",
+      "bytes": 3404,
+      "sha256": "1454a0b1a74727e4cf8958cc7d64cc2a6f2a68f0d1c41eaaa6f4b5d4b53f73ec"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_005.md",
+      "bytes": 3222,
+      "sha256": "0849d600124576689383929f4b54944e72cca84777233a8d6dbd2ee6fd007f22"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_006.md",
+      "bytes": 3985,
+      "sha256": "1f14b0046deddd6a2a1d68dab2f5bef15898915e4d2f046eb93dc690953ed31a"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_007.md",
+      "bytes": 3488,
+      "sha256": "c0c33e73dbb5b3d405665198f175e70ad6d7805a479522bdca118ad72b386846"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_008.md",
+      "bytes": 4456,
+      "sha256": "beeb918bfd1e56e4a3dbc36b883c2568bbaa5489c1c54b0fb6a9b62daf8a2833"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_009.md",
+      "bytes": 2544,
+      "sha256": "c4075f29dbb5bbd73143dc16bd4eb5006d423b67644e7449203a0a10fea2eeab"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_010.md",
+      "bytes": 3209,
+      "sha256": "a7180d5e3feb17b5373cb3f1bd61ab6393f271da6a49928ba138e10152536f09"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_011.md",
+      "bytes": 2821,
+      "sha256": "b31c27b86601c4679498de5589b08a6c302a2a9f1b340eefe4a0828532f60e75"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_012.md",
+      "bytes": 4693,
+      "sha256": "f47b2406f412dfc0e575819ea737f8f425ec5e63cf327bd7a67302559951fd8d"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_013.md",
+      "bytes": 3655,
+      "sha256": "50ee5322f76e86cbcec1906ad41bf2b34f18bcd9cd4c36cac0339a9f7d2db311"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_014.md",
+      "bytes": 6201,
+      "sha256": "630b97491b8351844b21b9860d03f84b6b46ce3f66d3c44c63c536b12972b9a8"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_015.md",
+      "bytes": 2842,
+      "sha256": "71ffcde80fde9fbc087a9ebc06f946b7190f59ce311e3baf70004c566fdb4012"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_016.md",
+      "bytes": 3801,
+      "sha256": "343aa1bf7932ad7ab07a93056a846e264379ee1297aa02e76e6ad20a52bc7a09"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_017.md",
+      "bytes": 5017,
+      "sha256": "811b641dd33c06d695ff36d20a0bdcca2b283ae19557d5b086d4b03e9b5585ad"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_018.md",
+      "bytes": 4326,
+      "sha256": "42d69153975dc607ea2e9f4c04e10750eaa01c40f0a718f6cd61dccdcc680547"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_019.md",
+      "bytes": 5099,
+      "sha256": "3fc9d1e673efd4623e5fca344797e5505738072d0504893ce54d671b7031c609"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_020.md",
+      "bytes": 4671,
+      "sha256": "e136ddf1dfda538064ef2de549717790a269bd1cda16214c1224a3156a87d05a"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_021.md",
+      "bytes": 3606,
+      "sha256": "b9900f213620ef8d2d82b185a2bf4d501cef133ec86e6dfcd2aa476308293a98"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_022.md",
+      "bytes": 3463,
+      "sha256": "5cbbbf89d477044c1385ac92c965a697eb5b4ba0f4979d291a42e153035370ca"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_023.md",
+      "bytes": 5131,
+      "sha256": "447d8c9d5511ab654b4b4e408e9e90c9c644ba31f2a17153f818ca6a37120d02"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_024.md",
+      "bytes": 2309,
+      "sha256": "6ad0b4d4e3a8276f36ccf0b98940bc8d54803e11ad65f4c5cc4a0d572c8a38ab"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_025.md",
+      "bytes": 3990,
+      "sha256": "76dbc9206d3664749747d7608c4106eb2d65fc8fc3ac125b29be7067fe48141f"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_026.md",
+      "bytes": 2843,
+      "sha256": "ac20c2f04bb7d3e863653cb72d6dede02527f8ea16b9351ec527112c8ad55b28"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_027.md",
+      "bytes": 3310,
+      "sha256": "8a7057bbdfd41f4436b896c9210241a3aa51bb0cd6b4da434193086851221984"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_028.md",
+      "bytes": 4475,
+      "sha256": "7b9a64b8e8a0a1591a85371d927e440ef448f90162da4b3108928ee7a7ab966e"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_029.md",
+      "bytes": 4539,
+      "sha256": "0854bc7124d80d9f69857648fefb7a438dc408f6ae84ed572079a70fa91cd9f1"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_030.md",
+      "bytes": 3976,
+      "sha256": "954352e6ba775f455e6129c07e22262310e9317809455886c3988d4e1971ea6c"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_031.md",
+      "bytes": 3785,
+      "sha256": "9272a889ddee20208206e49395155a7318e4f75b6f1874ce252f48516bc4246d"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_032.md",
+      "bytes": 5035,
+      "sha256": "e835f6dbb8db12e1ff99a7b641fe3ff322fca51325d68f5e18d30e25c427d6a2"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_033.md",
+      "bytes": 4872,
+      "sha256": "ff1de1ab104a8ce7ff1cac03bbca3a6a04bf4cab3e07369343c5e11a0a25ac89"
+    },
+    {
+      "path": "DOCUMENTACAO/CASO_REAL_034.md",
+      "bytes": 3843,
+      "sha256": "5c8fae2504554219b0bdcfed517e69e16b437430d925746839605404fd15fa87"
     },
     {
       "path": "DOCUMENTACAO/ENTREGA_FINAL.md",
@@ -396,6 +1196,11 @@
       "sha256": "18a8fec6011edcc27960f29a9e31e589c414bc869d0ada46a92e42f7482a4ba3"
     },
     {
+      "path": "DOCUMENTACAO/INVESTIGACAO_CONTINUA.md",
+      "bytes": 5960,
+      "sha256": "5ab725ee5577f8eb2518b5f36fa6e1e93af16013bc6c60034e92545167cd6874"
+    },
+    {
       "path": "DOCUMENTACAO/LICENCAS.md",
       "bytes": 1628,
       "sha256": "ede4760ecc0e643f8a9a58593c002525629b0eb28d83a262d747a9ebb4339484"
@@ -409,6 +1214,401 @@
       "path": "DOCUMENTACAO/REFERENCIAS/INDICE.md",
       "bytes": 13311,
       "sha256": "42a110154a678ef0c3ae83e579f3cbd4b9dc4fef5143132b4f0f36e56ed0fc7f"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_003_CONTRATO.json",
+      "bytes": 4053,
+      "sha256": "a726d2865db09f261833cfaac864c33d40a9ee6afaf0f54fbcd38ecc9e6ddf4c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_003_UI.txt",
+      "bytes": 100,
+      "sha256": "c5ca6d5dfcd3af44c9933369ce6d49da912bd877e0dee25362f9f0c610d85bbd"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_004_CONTRATO.json",
+      "bytes": 4646,
+      "sha256": "09b5c319fa5efb7514e6055075008f1f7121024219c34b5e837726ec54251a9d"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_004_UI.txt",
+      "bytes": 100,
+      "sha256": "c5ca6d5dfcd3af44c9933369ce6d49da912bd877e0dee25362f9f0c610d85bbd"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_005_CONTRATO.json",
+      "bytes": 5047,
+      "sha256": "c1013f168afaacdbdac637aa469674f05f00f535f6844b781cc43895b6384d84"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_005_UI.txt",
+      "bytes": 100,
+      "sha256": "c5ca6d5dfcd3af44c9933369ce6d49da912bd877e0dee25362f9f0c610d85bbd"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_006_CONTRATO.json",
+      "bytes": 5672,
+      "sha256": "42cc9f13a4c5fa556edd910566c38caaea545bd4c5d6ff1639f31b523fbd7b5f"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_006_UI.txt",
+      "bytes": 102,
+      "sha256": "b08c6becda88942e8572824de79e82ec3849e3b89781633ad203b85367cd358c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_007_CONTRATO.json",
+      "bytes": 6052,
+      "sha256": "065c88c2fb494ff587e4c43667846d7f34b69e5ac9aa7a8fc59e921e23ee525c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_007_UI.txt",
+      "bytes": 92,
+      "sha256": "79709ba7171007f221bbfd4328633d10b86f58b0492dd0cd88786981812cbf8c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_008_CONTRATO.json",
+      "bytes": 6344,
+      "sha256": "44f106392e3cdb9963a0ca36d4ad14e8b938aa4f0fedc5f38c6cd169f6193349"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_008_UI.txt",
+      "bytes": 113,
+      "sha256": "7de18c4a694468c644d18706146cd5cb1c723f7d9b1791ae6256e512a7e06687"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_009_CONTRATO.json",
+      "bytes": 6610,
+      "sha256": "b8e33ccc6c7ce04ee5a2a43db3f099637fab409fa9ab59536874ea7b7112cfcb"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_009_UI.txt",
+      "bytes": 97,
+      "sha256": "4ce9ea442f538b93e6efd2ca931501cf5ceb174b45638f7320bc4441deea8e8a"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_010_CONTRATO.json",
+      "bytes": 7090,
+      "sha256": "3cd535d8019bebc09f4a9bce8b9eeddc6f938db186d310482622f7fbad23caf7"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_010_UI.txt",
+      "bytes": 96,
+      "sha256": "9899e3a04d367f5a8459906fca9075cde2add4452263e68a2e0789463912fd68"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_011_CONTRATO.json",
+      "bytes": 7507,
+      "sha256": "235073522028e2891e5c48751f9ae245fba5c52b6dc64946dcfb23a77c918997"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_011_UI.txt",
+      "bytes": 125,
+      "sha256": "31ceb0e3238fe4c664f64993a26f6724a1e27ea89f43b10f9409293c50bbf889"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_012_CONTRATO.json",
+      "bytes": 7835,
+      "sha256": "83ebb1accaf29f256144f8223ce4a7b4e64cd7d15bbb02e288a3421785e139a1"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_012_UI.txt",
+      "bytes": 93,
+      "sha256": "5f6fcad45388e63e4b67538b046dfa36b63c0e830df2fd7c214c3c1af86ccf4e"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_013_CONTRATO.json",
+      "bytes": 8135,
+      "sha256": "18008accf0f5bd06a210e8927e87521581e9635142bf9542d948c138e3e66534"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_013_UI.txt",
+      "bytes": 135,
+      "sha256": "c73604127c518d85ee560b8a7bea6a4773f8cc243be379fbb7bb9130db62c3c7"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_014_COMPARATIVO.json",
+      "bytes": 20675,
+      "sha256": "91ba40589675e4d3f938df173f296e8c89bc856e78ba757e6c46c79ff87b4bc8"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_014_CONTRATO.json",
+      "bytes": 8383,
+      "sha256": "39e0a0eefb5abe25df2aed4e389c514a7bd9dbbabe2739460d52b0dc76fae3e5"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_014_UI.txt",
+      "bytes": 100,
+      "sha256": "0576e45c8facf493944c361b76b8b0f0acc35598798d202654aed3addf61c0bf"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_015_REGRESSAO.json",
+      "bytes": 8656,
+      "sha256": "2b7d522cc7759920ea1db37ec36488b73c682a93f968a24a0c82b807f5fdb37b"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_015_UI.txt",
+      "bytes": 120,
+      "sha256": "d84711d86785da7aea61bb091ab5bd516760b863201fcb08f3ae22eaa2382575"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_016_REGRESSAO.json",
+      "bytes": 9386,
+      "sha256": "3851f74e21ab7643c1896e9a502d1f3775daf1aad0ac0832ce62dcd92713fe7d"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_016_UI.txt",
+      "bytes": 113,
+      "sha256": "935958c2e382247f8e96322b2256df379d38b7fdb39ca36df08608ef75135aa2"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_017_REGRESSAO.json",
+      "bytes": 9702,
+      "sha256": "a57a1a253d151c550719e0191ea49fa4d66ef25e62fad954addd49dd261a02c7"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_017_UI.txt",
+      "bytes": 94,
+      "sha256": "c1b6f031184584b83413a764a775c82fc06e1aced521d1f740f82ac0a73a8953"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_018_REGRESSAO.json",
+      "bytes": 9976,
+      "sha256": "b3e6402eef6e0469bcb4865bbd266a3896395474b7ff4b67c67bd715c9536b08"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_018_UI.txt",
+      "bytes": 101,
+      "sha256": "2e4205a89ef7fd82c9f3341ea4fa2d8563fcc14390a93437998a3d97e1c0c383"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_019_REGRESSAO.json",
+      "bytes": 10251,
+      "sha256": "d99e45964286b06d56fbf731a0cc7b11b8e25f780bd2c2cdf0fdc31a42116a9f"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_019_UI.txt",
+      "bytes": 94,
+      "sha256": "c2c56b303f7508d7e073471a92f20e0ff2a9b16fd04e4537ce363bb6fd1336a4"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_020_REGRESSAO.json",
+      "bytes": 10887,
+      "sha256": "c8f64fa39829e466d5c1f6cc015a2f814fa9f892cd93cb79d1a2fd8d33c6b59c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_020_UI.txt",
+      "bytes": 125,
+      "sha256": "778b17d19b8551c46eac0a27adb28c1cac9ad70f1344be7a1c6d36a84b62d188"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_020_UI_autocritica.txt",
+      "bytes": 125,
+      "sha256": "31ceb0e3238fe4c664f64993a26f6724a1e27ea89f43b10f9409293c50bbf889"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_020_UI_estrategias.txt",
+      "bytes": 96,
+      "sha256": "9899e3a04d367f5a8459906fca9075cde2add4452263e68a2e0789463912fd68"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_021_CONTRATO.json",
+      "bytes": 11257,
+      "sha256": "7ead94eb979e4485d918b26653daaa34cf59ac8fc8a11061ce2f5c5a846ab381"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_021_UI.txt",
+      "bytes": 134,
+      "sha256": "86a207c4ccf739fbfe85349b7f8974a3e1795cccc7c59d2fbab0b2aba7987982"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_021_UI_REGRESSAO.txt",
+      "bytes": 116,
+      "sha256": "72f103eda242ba6c1ed68b7c3c1a29ab879facf20a27763308b79c5e406d45c0"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_022_CONTRATO.json",
+      "bytes": 11547,
+      "sha256": "2010591c16a4774c38f4b8bba0dbbf32115f82402aeef1d8b8a7c8c95322251a"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_022_UI.txt",
+      "bytes": 160,
+      "sha256": "04a36d54caf3ab8b7314f739eec00f9914db637a8d9adf8414cda602f628d5a4"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_023_CONTRATO.json",
+      "bytes": 11887,
+      "sha256": "957b6a5b679e4bc1caa763495c7a76ce3939776d8bb8ce58063ebd5a7ffa15c2"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_023_UI.txt",
+      "bytes": 155,
+      "sha256": "93b883a79cb2c9e7407d151eed99d15417e2366171490f1e2d1baea2ddb92e08"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_023_UI_QUALIDADE.txt",
+      "bytes": 160,
+      "sha256": "04a36d54caf3ab8b7314f739eec00f9914db637a8d9adf8414cda602f628d5a4"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_024_CONTRATO.json",
+      "bytes": 12257,
+      "sha256": "de90f78656c00d991405a5a9bfc59ed157c5bc7eb65d71e1788edaa235914c18"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_024_UI.txt",
+      "bytes": 82,
+      "sha256": "703ba04e3af86241252cd7aefc6238bed726a0de3eb42555e455cad3c688562f"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_025_CONTRATO.json",
+      "bytes": 12830,
+      "sha256": "e66798c537513a84dd20e7cc04a9d0c309d56682387e7d271a43c12ed12a043d"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_025_HTTP.txt",
+      "bytes": 75,
+      "sha256": "aa3a44f5df492eb2d25aad999268ebba599a5cbad4d04a32e0879057f5691249"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_025_UI.txt",
+      "bytes": 110,
+      "sha256": "9fb85a3f2e23f6846451cdc1eee9c4365aaa2bede4b9315ee01c374a6dea6c2f"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_025_UI_HTTP_BLOQUEADO.txt",
+      "bytes": 2212,
+      "sha256": "8a584f88dc5ac4bea7710e1af5dc6dd20261f668cb57f1ccdf00618e31d410a1"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_026_CONTRATO.json",
+      "bytes": 13105,
+      "sha256": "3c2aab584823aae150d23035b836b87d6f8d0d90b325e306806faabbaa21743b"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_026_INTENCOES.json",
+      "bytes": 3882,
+      "sha256": "eaf8cfd02eb3b888aa96309487d53e4a438fdabcf46d3f6b4964c134f58c7ade"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_026_UI.txt",
+      "bytes": 180,
+      "sha256": "a67bbd244d9fc1e1636c6109da421f7f7de77c6fe8ee9441930c6be391a13ff8"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_026_V25.json",
+      "bytes": 165992,
+      "sha256": "4f589c035ebc252599db7713b9898d6ce1a5bb516109cc096a0186b15cf76ff7"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_026_V26.json",
+      "bytes": 165210,
+      "sha256": "57618be3b50c2b7c8bdf610e0ad72732aecd20bbad75abba4a7ce767574a4253"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_027_CONTRATO.json",
+      "bytes": 13486,
+      "sha256": "53a3ce544ec681d9f58fcbd980c9e9048c1e9280008fa61c307ca451dd713132"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_027_INTENCOES.json",
+      "bytes": 4482,
+      "sha256": "4133c8c76213c707d57e12991aa55f6b3e337c407017562f294d845fc9b65a83"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_027_UI.txt",
+      "bytes": 126,
+      "sha256": "e0f558f01c4dbb4f266fa0e40e3c91f3d3fdc3779b2b3a488ba1f315ace2f6a0"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_028_CONTRATO.json",
+      "bytes": 14189,
+      "sha256": "53ef0c9ed333c40a72264322ec96268a777ab2fde28353bcaac7f0af5bf0e94d"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_028_UI.txt",
+      "bytes": 169,
+      "sha256": "0dac299fcc313b1480bfec8cff76cf241bcc03f7f83d4f918a2246d3f787e0ae"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_029_CONTRATO.json",
+      "bytes": 14450,
+      "sha256": "4e0674b1902467a825036f69bdb6283b0d3ad893da02a481eb963c32050d32a3"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_029_SQLITE.txt",
+      "bytes": 185,
+      "sha256": "821fc0b2bceef198ba95eddc982f65ad01a447f55c83855e24cd9d78eb91ca9e"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_029_UI.txt",
+      "bytes": 129,
+      "sha256": "8328b8dba23b5a5f954954a136560ff460b74939bd2ec1ee096dd5ab49a2a1a4"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_030_NUCLEO.txt",
+      "bytes": 70,
+      "sha256": "32eb8714f2ce2eb1f818047e7d1280d6c6f6c0e3852967aa45447bffb74ddb81"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_030_UI.txt",
+      "bytes": 103,
+      "sha256": "8a1b0a3d7987f0af6e64f5ea23aa5c05ab688af3db1a006c74760c250a32b080"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_031_REGRESSAO.json",
+      "bytes": 14333,
+      "sha256": "f9daacfcff6fd2e809d35232e2efa1a4665500f961f0076ee65a3f05ac3f7eaa"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_031_UI.txt",
+      "bytes": 156,
+      "sha256": "729d07db99c1ed11af1c8da13c4e70dfe90bf3def70cb8b530d696e64d68492c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_032_REGRESSAO.json",
+      "bytes": 15458,
+      "sha256": "05ca7b2299bacc4c809c85c7f94208047e258b49e16cf1e97b2527687ec1a0f5"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_032_UI.txt",
+      "bytes": 140,
+      "sha256": "5600e39fa3b3500420b5bd1138884125279134f7bd312699f0b5715142ba98f2"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_032_UI_DICIONARIO.txt",
+      "bytes": 156,
+      "sha256": "729d07db99c1ed11af1c8da13c4e70dfe90bf3def70cb8b530d696e64d68492c"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_033_ANTES.json",
+      "bytes": 8850,
+      "sha256": "505315a3a07ee34c5388d9f1575c4dac294f224df8d021f3fdf9cbe495837164"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_033_DEPOIS.json",
+      "bytes": 8886,
+      "sha256": "2b1dfb620233d32e34de9f7446be67717d0acc13cffaba569494180e45f9059e"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_033_REGRESSAO.json",
+      "bytes": 16255,
+      "sha256": "2e490aa99ee04547ef86fd9ee914f8f90b4aa85c33f230b9a8e601273e9be9ff"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_033_UI.txt",
+      "bytes": 255,
+      "sha256": "edb4bef43a6dcb70e108cfd6ebf81dba00e21fd2f31632b7bf89a362c95ddf30"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_034_REGRESSAO.json",
+      "bytes": 15933,
+      "sha256": "40bb42dab66c1a870be99d26a17823e154741112036c84fce74600f80c07977e"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/CASO_REAL_034_UI.txt",
+      "bytes": 92,
+      "sha256": "98b2d76adf5ab24c84f4a9768b9bda4c27f342664bbac27f7cb2622ee5521cb0"
     },
     {
       "path": "DOCUMENTACAO/RESULTADOS_TESTES/FINAL_500000.json",
@@ -532,8 +1732,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 1482,
-      "sha256": "b0a7331eea8254467c78636d2e8542fa3656c370f1bb7ee94a2b71d2ee95d6f6"
+      "bytes": 18998,
+      "sha256": "dfeb90841b0104426094d978cea3a5d5510532e5db98e913ca2b7250a918c7ec"
     },
     {
       "path": "assets/NexSQL.ico",
@@ -557,13 +1757,13 @@
     },
     {
       "path": "downloads/NexSQL_Windows.zip",
-      "bytes": 925912,
-      "sha256": "a6675df77ec317931a67af20b8c3c8bb6e942399b7beb8fe535b516395ad5dbe"
+      "bytes": 1402164,
+      "sha256": "f83905fe47a846f82fd9b42fe81a0344d4ad36cf400943dee4b4a5926f044561"
     },
     {
       "path": "index.html",
-      "bytes": 2550,
-      "sha256": "bf5f75579cfd9cd071737621797fa1f4b1a06da46393e17323095ff54a2c923f"
+      "bytes": 2637,
+      "sha256": "7984b31ad9a1859cdad3401289d8a433f09b1a21d3357a964549de76ef7fb011"
     }
   ]
 }

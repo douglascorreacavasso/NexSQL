@@ -1,0 +1,1 @@
+Chromium: navegação, execução, 25 linhas, exportação JSON e ausência de erros de página OK.

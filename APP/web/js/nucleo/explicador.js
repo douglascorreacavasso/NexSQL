@@ -210,8 +210,8 @@
   }
 
   // ---------- SQL anotado ----------
-  function anotar(sql, dialeto) {
-    const form = F.formatar(sql);
+  function anotar(sql, dialeto, op) {
+    const form = F.formatar(sql, op);
     const est = E.analisar(form);
     const sig = est.sig;
     const linhas = form.split('\n');

@@ -1,0 +1,18 @@
+# Caso Real 031 — Dicionário evolutivo de traduções
+
+## Uso
+Abra Português → SQL (cliente), informe cliente, ambiente, fotografia e dialeto. Na seção Dicionário evolutivo, carregue o contexto. Cadastre um sinônimo/abreviação de coluna selecionando uma entrada ativa do glossário, ou uma variação de ação escolhendo uma ação suportada. Preencha a fonte, confirme e salve. Use a variante no pedido. O resultado informa a variante e sua revisão quando aplicada. Para revisar/desativar, selecione a entrada, confirme e grave uma nova revisão. O histórico mostra revisões e fontes. Alterar contexto limpa as sugestões e o formulário; editar uma variante invalida o resultado de tradução.
+
+Exemplo sintético: glossário funcionário → dbo.Pessoa.nome; variante colaborador → funcionário; ação exibir dados → listar; abreviação mat → matrícula (dbo.Pessoa.id). Pedido: `Exibir dados colaborador onde mat igual a 1 ordenar por colaborador`. O motor produz um SELECT candidato com projeção e filtro resolvidos. Valores entre aspas duplas não são modificados. O tradutor inverso recebe variantes de coluna ativas e ancoradas, como conhecimento declarado.
+
+## Arquitetura e decisões
+- SQLite `dicionario`: chave cliente/ambiente/tipo/variante normalizada, revisões imutáveis com data observada e data de recebimento. Revisão esperada e fotografia não retroativa evitam sobrescrita desatualizada. Integração com cofre AES-GCM quando ativado e auditoria de `dictionary_save`.
+- As variantes de coluna apontam para uma revisão específica do glossário e uma referência física; uma revisão posterior do significado exige nova aprovação. Referências ausentes ou ambíguas bloqueiam a geração. A variante não substitui uma coluna nativa ou outro termo conflitante silenciosamente.
+- As variantes de ação são prefixos aprovados de seis ações canônicas; não podem conflitar com comandos nativos nem prefixos de outras ações ativas. As variantes são aplicadas apenas na posição sintática correspondente, após proteção de literais. A gramática original permanece e não é ampliada para subconsultas arbitrárias.
+- Normalização insensível a acentos/maiúsculas e espaços para variantes; termos até 120 caracteres, fonte até 1000. Apenas palavras/abreviações alfanuméricas ASCII após normalização; delimitadores da gramática são rejeitados. Sem inferência semântica, criação automática de sinônimos, reuso automático de consultas completas ou aprendizagem a partir de resultados. Uma variante desativada deixa de atuar; um termo nativo de mesmo nome pode continuar reconhecido pela gramática original.
+- O cadastro exige aprovação humana, não é uma demonstração de equivalência da intenção. O motor não executa SQL. O tradutor funcional mostra as variantes ancoradas como conhecimento declarado, sem comprovar a interpretação de negócio. Não há controle de acesso individual por cliente.
+
+## Testes
+7 testes específicos aprovados, incluindo 45 variações executadas em SQLite e comparadas a consultas de referência independentes; normalização, literais, revisão, conflitos, isolamento, reaprovação, proteção do cofre e auditoria. Chromium inline com ponte para backend local aprovado: cadastro de sinônimo e ação, tradução, atalho de equivalência, desativação, histórico e isolamento. A regressão serial excedeu o limite de tempo; os mesmos 45 grupos do contrato foram executados em paralelo, 45/45 aprovados. Sem homologação Windows nativo, HTTP visual real ou execução em SQL Server/MySQL reais. Não se trata de validação cega ou de linguagem natural irrestrita.
+
+Próxima etapa 032: aprendizado e autocorreção das traduções com feedback e validação.

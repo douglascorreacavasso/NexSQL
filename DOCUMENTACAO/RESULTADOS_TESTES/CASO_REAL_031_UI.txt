@@ -1,0 +1,1 @@
+Chromium inline/bridge: cadastro de sinônimo e ação, tradução, atalho de equivalência, desativação, histórico, isolamento e ausência de erros OK.

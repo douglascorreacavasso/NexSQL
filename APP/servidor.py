@@ -7,7 +7,7 @@ from threading import Lock
 from contextlib import closing
 import formatos
 import mysql_leitura
-import avancado, sqlserver_leitura, receitas, diagnostico
+import avancado, sqlserver_leitura, receitas, diagnostico, memoria_investigativa, cofre
 ROOT=pathlib.Path(__file__).resolve().parent
 MAX=16*1024*1024
 TOKEN=secrets.token_urlsafe(32)
@@ -136,6 +136,8 @@ def graph(action=None,rule=None):
   data={r[0]:r[1:] for r in g.execute('SELECT * FROM feedback')}
  return {'schema':'sqlp.feedback.v1 (não GEP oficial)','nodes':[{'id':'SQLP','type':'program'}]+[{'id':k,'type':'rule','label':v} for k,v in RULES.items()],'edges':[{'source':'SQLP','target':k,'relation':'feedback','positive':data.get(k,(0,0))[0],'negative':data.get(k,(0,0))[1],'weight':(data.get(k,(0,0))[0]+1)/(sum(data.get(k,(0,0)))+2),'source_type':'feedback_local','observations':sum(data.get(k,(0,0)))} for k in RULES]}
 def dispatch(route,p):
+ if route=='/api/investigation/memory':return cofre.memory(DATA/'investigacoes.sqlite',p)
+ if route=='/api/investigation/security':return cofre.operate(DATA/'investigacoes.sqlite',p)
  if route in ('/api/sqlserver/schema','/api/sqlserver/query'):
   try:return sqlserver_leitura.operate(p,'schema' if route.endswith('schema') else 'query',mask,cell)
   except ValueError:raise

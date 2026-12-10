@@ -1,0 +1,1 @@
+Chromium: mapa, opção cumulativa, evidências, preservação do SQL e retorno ao modo anterior OK.

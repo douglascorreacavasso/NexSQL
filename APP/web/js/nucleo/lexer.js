@@ -29,7 +29,7 @@
       const c = sql[i], c2 = sql[i + 1];
       const ini = i; linhaIni = linha;
       if (c === '\n') { linha++; i++; add('ws', '\n', ini); continue; }
-      if (/\s/.test(c)) { while (i < n && /[ \t\r\f\v ]/.test(sql[i])) i++; add('ws', sql.slice(ini, i), ini); continue; }
+      if (/\s/.test(c)) { while (i < n && sql[i] !== '\n' && /\s/.test(sql[i])) i++; add('ws', sql.slice(ini, i), ini); continue; }
       if ((c === '-' && c2 === '-') || (c === '#' && !/[A-Za-z_#]/.test(c2 || ''))) {
         while (i < n && sql[i] !== '\n') i++; add('comentario', sql.slice(ini, i), ini); continue;
       }
@@ -39,6 +39,11 @@
         i = fecha ? f + 2 : n;
         const txt = sql.slice(ini, i); linha += (txt.match(/\n/g) || []).length;
         add('comentario', txt, ini, fecha ? null : { aberto: true }); continue;
+      }
+      // Literais ODBC: a unidade léxica inteira não é uma referência de coluna.
+      if (c === '{') {
+        const m = /^\{[ \t]*(d|t|ts)[ \t]+('(?:[^']|'')*')[ \t]*\}/i.exec(sql.slice(i));
+        if (m) { i += m[0].length; linha += (m[0].match(/\n/g) || []).length; add('odbc', m[0], ini, { marcador: m[1], literal: m[2] }); continue; }
       }
       if (c === "'" || ((c === 'N' || c === 'n') && c2 === "'")) {
         if (c !== "'") i++;

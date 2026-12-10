@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('assert/strict'),{spawnSync}=require('child_process'),C=require('./carregar'),P=C.SQLPreventivo;
+const q=w=>'SELECT A.id FROM pessoa A LEFT JOIN envio B ON A.id=B.id WHERE '+w;
+const codes=(sql,opt)=>P.analyze(sql,opt).risks.map(x=>x.code);
+for(const w of ['B.id = 1','B.id IS NOT NULL','NOT (B.id IS NULL)','A.id=1 AND B.id=3','B.id BETWEEN 1 AND 3'])assert.ok(codes(q(w)).includes('left_rejeitado'),w);
+for(const w of ['B.id IS NULL OR B.dt BETWEEN 1 AND 3','B.id=1 OR A.id=1','NULL IS NULL OR B.id=NULL','COALESCE(B.id, 1)=1','B.id IS NULL','B.id NOT BETWEEN 1 AND 3 OR A.id=1'])assert.ok(!codes(q(w)).includes('left_rejeitado'),w);
+assert.ok(codes(q('NULL IS NULL OR A.id=NULL')).includes('where_constante'));assert.ok(codes(q('1=0')).includes('where_sem_verdade'));assert.ok(!codes(q("A.id=1 AND 'OR'='OR'")).includes('where_constante'));
+assert.equal(P.analyze('SELECT A.id INTO copia FROM pessoa A').eligible,false);assert.equal(P.analyze('SELECT 1; DELETE FROM pessoa').eligible,false);
+const real="SELECT A.unidade, B.id, B.nome, C.status, CASE WHEN C.status IS NULL THEN 'NÃO ENVIADO' ELSE 'ENVIADO' END STATUS_ENVIO FROM historico A INNER JOIN pessoa B ON A.id=B.id LEFT JOIN (SELECT X.* FROM envio X WHERE X.ordem=(SELECT MAX(Y.ordem) FROM envio Y WHERE Y.id=X.id AND Y.data BETWEEN {d '2026-01-01'} AND {d '2026-11-23'})) C ON C.id=A.id WHERE 1=1 AND ({d '2026-01-01'} IS NULL OR {d '2026-11-23'} IS NULL OR C.id IS NULL OR C.data BETWEEN {d '2026-01-01'} AND {d '2026-11-23'}) AND (NULL IS NULL OR B.id=NULL) AND ('110' IS NULL OR A.unidade='110')";
+const r=codes(real);for(const x of ['extremo_empate','between','param_opcional','comparacao_null','case_nulo','curinga','left_filtro'])assert.ok(r.includes(x),x);assert.ok(!r.includes('left_rejeitado'));
+const profile={a:{MAX_CASADO:3,TOTAL:6,LINHAS_CASADAS:4},b:{MAX_CASADO:1,TOTAL:4,LINHAS_CASADAS:4}};const edge={a:'envio',b:'pessoa',pares:[['id','id']],perfis:[{data:'2026-01-01',perfil:profile}]};
+assert.ok(codes(q('A.id=1'),{edges:[edge],data:'2026-11-23'}).includes('historico_multiplicidade'));assert.ok(!codes(q('A.id=1'),{edges:[edge],data:'2025-01-01'}).includes('historico_multiplicidade'));assert.ok(!codes(q('A.id=1'),{edges:[{...edge,pares:[['outro','id']]}],data:'2026-11-23'}).includes('historico_multiplicidade'));
+const atoms=['A.id=1','B.id=1','B.id IS NULL','B.id IS NOT NULL','NULL IS NULL','NULL=1','1=0','1=1','B.id BETWEEN 1 AND 3','A.id=2'];
+const cases=[];for(const a of atoms)for(const b of atoms)for(const op of ['AND','OR'])cases.push(`(${a}) ${op} (${b})`,`NOT ((${a}) ${op} (${b}))`);
+const py=spawnSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['-c',`import sqlite3,json,sys\nd=sqlite3.connect(':memory:')\nprint(json.dumps([[d.execute('SELECT CASE WHEN ('+s+') THEN 1 WHEN NOT ('+s+') THEN 0 ELSE NULL END FROM (SELECT ? AS id) A CROSS JOIN (SELECT NULL AS id) B',(a,)).fetchone()[0] for a in [None,0,1,2,3]] for s in json.load(sys.stdin)]))`],{input:JSON.stringify(cases),encoding:'utf8'});assert.equal(py.status,0,py.stderr);
+const results=JSON.parse(py.stdout);for(let i=0;i<cases.length;i++){const tokens=C.SQLLex.significativos(C.SQLLex.tokenizar(cases[i]));const v=P.truth(tokens,'B');for(const x of results[i])assert.ok(v.includes(x===null?'U':x?'T':'F'),cases[i]);}
+console.log('Preventivo: caso estrutural, histórico por direção/chave/data, comandos fora de escopo, '+cases.length+' expressões × 5 valores SQLite: OK.');

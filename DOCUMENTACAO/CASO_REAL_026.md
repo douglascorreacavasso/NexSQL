@@ -1,0 +1,13 @@
+# Caso real 026 — Auditoria de equivalência e lacunas investigativas
+
+## Metodologia
+16 consultas fixas, 40 populações sintéticas (3 casos explícitos e 37 aleatórios com semente 26001), valores inteiros e NULL, duas tabelas. Os gabaritos foram obtidos via execução em SQLite antes das correções e são reproduzíveis por `APP/testes/gerar_auditoria026.py`. A comparação considera multiconjuntos de linhas completos (ordenação externa não exigida). A versão 025 foi executada com os mesmos gabaritos, antes da edição da 026. Não há dados pessoais, acesso a bancos externos ou equivalência universal entre dialetos. Os relatórios completos estão em RESULTADOS_TESTES/CASO_REAL_026*.json. A tela Auditoria dos motores preserva a bateria 014 de 25 critérios e acrescenta 48 casos locais de equivalência. A bateria completa de 640 está no contrato. Os casos não são um conjunto de validação cega após as correções.
+
+## Resultado
+025: 313/640 (327 falhas); 026: 640/640 (0 falhas). Doze famílias de consultas apresentavam pelo menos uma falha na 025. Foram corrigidos: duplicatas em INTERSECT/EXCEPT, BETWEEN com limite NULL e comparação falsa, NOT IN com subconsulta vazia, ordem de NULL para RANK/DENSE_RANK, LAG/LEAD com deslocamento explícito (inclusive zero), frame RANGE padrão para agregações de janela com empates, RIGHT JOIN com lado esquerdo vazio e validação de coluna inexistente no lado estendido por NULL. EXCEPT/INTERSECT ALL e IN com múltiplas colunas são rejeitados, não simulados incorretamente. 39 conjuntos de regressão aprovados; Chromium inline: 25 e 48 linhas de resultado e exportações JSON aprovadas, sem erros de página.
+
+## Intenção investigativa
+Bateria exploratória de oito frases inéditas com rótulos definidos por ChatGPT (não por avaliador independente). Resultado: 5/8; três indeterminadas: “duas vezes”, “registro mais recente”, “não têm cadastro”. Mantidas como lacunas para a fase de tradução; a versão 026 não altera o classificador. A avaliação geral NexSQL x ChatGPT continua qualitativa; o SQLite é oráculo de execução para este recorte, não uma inteligência comparada. A auditoria 014 continua no contrato, mas a 026 não representa uma competição cega de investigação, nem mede usabilidade, causa raiz em banco real, segurança ou velocidade.
+
+## Limitações
+Sem homologação Windows nativo, sem conexão SQL Server/MySQL real, sem teste de equivalência para todos os tipos, collations, funções de janela, frames explícitos, precedência mista de operações de conjunto ou dialetos. O comportamento do simulador é aproximado. As traduções português/SQL e entre dialetos não foram ampliadas. A etapa 027 deve integrar glossário e mapa relacional ao gerador de SELECTs com recusa explícita de ambiguidades.

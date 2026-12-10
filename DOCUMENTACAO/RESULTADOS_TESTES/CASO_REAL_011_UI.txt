@@ -1,0 +1,1 @@
+Interface Chromium: conflito, contraprova automática, confirmação de revisão, gravação, reabertura e invalidação OK.

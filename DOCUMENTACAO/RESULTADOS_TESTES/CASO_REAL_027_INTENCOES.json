@@ -1,0 +1,159 @@
+{
+  "checks": [
+    {
+      "input": "O relatório traz cada empregado duas vezes",
+      "expected": "Duplicidades",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Duplicidades",
+        "candidatos": [
+          {
+            "modo": "Duplicidades",
+            "pontos": 4,
+            "sinais": [
+              "duas vezes"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Alguns empregados não constam na listagem",
+      "expected": "Registros ausentes",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Registros ausentes",
+        "candidatos": [
+          {
+            "modo": "Registros ausentes",
+            "pontos": 5,
+            "sinais": [
+              "nao constam"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Quero saber de onde veio o valor",
+      "expected": "Rastreabilidade",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Rastreabilidade",
+        "candidatos": [
+          {
+            "modo": "Rastreabilidade",
+            "pontos": 4,
+            "sinais": [
+              "de onde veio"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Qual foi o registro mais recente?",
+      "expected": "Temporal",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Temporal",
+        "candidatos": [
+          {
+            "modo": "Temporal",
+            "pontos": 4,
+            "sinais": [
+              "registro mais recente"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Quero adicionar uma coluna sem modificar as linhas",
+      "expected": "Evolução de SELECT",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Evolução de SELECT",
+        "candidatos": [
+          {
+            "modo": "Evolução de SELECT",
+            "pontos": 5,
+            "sinais": [
+              "adicionar uma coluna"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Não quero excluir registros; preciso comparar dois resultados",
+      "expected": "Divergências",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Divergências",
+        "candidatos": [
+          {
+            "modo": "Divergências",
+            "pontos": 7,
+            "sinais": [
+              "comparar",
+              "dois resultados"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Preciso saber quais pagamentos não têm cadastro",
+      "expected": "Registros ausentes",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Registros ausentes",
+        "candidatos": [
+          {
+            "modo": "Registros ausentes",
+            "pontos": 5,
+            "sinais": [
+              "nao tem cadastro"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    },
+    {
+      "input": "Como encontrar o motivo da diferença entre as duas consultas?",
+      "expected": "Divergências",
+      "actual": {
+        "status": "sugestao",
+        "modo": "Divergências",
+        "candidatos": [
+          {
+            "modo": "Divergências",
+            "pontos": 4,
+            "sinais": [
+              "diferenca"
+            ]
+          }
+        ],
+        "explicacao": "Sugestão por padrões linguísticos, não interpretação semântica garantida. Confirme a modalidade."
+      },
+      "state": "passou"
+    }
+  ],
+  "passou": 8,
+  "total": 8
+}

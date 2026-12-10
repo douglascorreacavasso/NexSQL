@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('assert/strict'),{SQLEquivalencia:E}=require('./carregar');let checks=0;
+const cols=[{name:'ID',type:'integer'},{name:'VAL',type:'decimal'},{name:'TXT',type:'text'}], J=(rows,columns=cols)=>JSON.stringify({columns,rows}), opt={sameSnapshot:true,complete:true};
+const compare=(a,b,o=opt)=>E.compare(a,b,o), test=(name,fn)=>{fn();checks++;};
+const a=J([['1','9007199254740993.0001',null],['1','9007199254740993.0001',null],['2','-0.00',''],['3','1.20','NULL']]);
+test('exato e precisão',()=>{let r=compare(a,J([['01','9007199254740993.00010',null],['1','9007199254740993.0001',null],['2','0',''],['3','1.2','NULL']]));assert.equal(r.status,'sample-match');assert.equal(r.rowDiff.removed,0);});
+test('precisão perdida',()=>assert.equal(compare(a,a.replaceAll('9007199254740993.0001','9007199254740993.0002')).rowDiff.removed,2));
+test('null vazio texto',()=>{let r=compare(a,a.replace('null','"NULL"'));assert.equal(r.rowDiff.removed,1);assert.equal(r.columns[2].nullOriginal,2);assert.equal(r.columns[2].nullCandidate,1);});
+test('permutação',()=>{let b=JSON.parse(a);b.rows.reverse();assert.equal(compare(a,JSON.stringify(b)).status,'sample-match');assert.equal(compare(a,JSON.stringify(b),{...opt,requireOrder:true}).status,'different');});
+test('tipo',()=>{let b=JSON.parse(a);b.columns[1].type='float';let r=compare(a,JSON.stringify(b));assert.equal(r.status,'different');assert.equal(r.typeDifferences.length,1);assert.equal(r.rowDiff.removed,0);});
+test('colunas',()=>{let b=JSON.parse(a);b.columns.reverse();b.rows.forEach(r=>r.reverse());let r=compare(a,JSON.stringify(b));assert.equal(r.orderColumns,false);assert.equal(r.rowDiff.removed,0);assert.equal(r.status,'different');b.columns[0].name='OTHER';r=compare(a,JSON.stringify(b));assert.equal(r.rowDiff,null);assert.equal(r.missing[0],'TXT');});
+test('contexto',()=>assert.equal(compare(a,a,{sameSnapshot:true}).status,'inconclusive'));
+test('TSV',()=>{let x='ID\tT\n1\tNULL\n2\t\n';let r=compare(x,x,{...opt,format:'tsv',nullMarker:'NULL'});assert.equal(r.status,'inconclusive');assert.equal(r.columns[1].nullOriginal,1);assert.equal(r.columns[1].emptyOriginal,1);});
+test('estrutura',()=>{for(const v of [J([[1,'0','x']]),J([['1','1.0']]),J([], [cols[0],cols[0]]),'{}',J([['1',1.001,'x']])])assert.throws(()=>compare(v,a));});
+test('não exporta células',()=>assert(!JSON.stringify(compare(a,a)).includes('9007199254740993')));
+test('vazio',()=>assert.equal(compare(J([]),J([])).status,'sample-match'));
+test('caso real anonimizado',()=>{const multiplicidades=[1,1,3,2,1,1,2,3,2,2,3,2];const x=multiplicidades.flatMap((n,i)=>Array.from({length:n},()=>[String(i+1),'0',[1,4].includes(i)?null:'ENVIADO']));const y=multiplicidades.map((n,i)=>[String(i+1),'0',[1,4].includes(i)?null:'ENVIADO']);const r=compare(J(x),J(y));assert.equal(r.originalRows,23);assert.equal(r.candidateRows,12);assert.equal(r.rowDiff.removed,11);assert.equal(r.rowDiff.added,0);});
+let seed=3081;const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
+for(let k=0;k<400;k++){const gen=()=>Array.from({length:rand(24)},()=>[String(rand(5)),String(rand(8)),[null,'','NULL','a','b'][rand(5)]]);let x=gen(),y=k%4===0?x.slice().reverse():gen(),left=y.slice(),removed=0;for(const r of x){let i=left.findIndex(s=>s.every((v,j)=>v===r[j]));if(i<0)removed++;else left.splice(i,1);}let r=compare(J(x),J(y));assert.equal(r.rowDiff.removed,removed);assert.equal(r.rowDiff.added,left.length);assert.equal(r.status,removed||left.length?'different':'sample-match');checks++;}
+console.log(`${checks} cenários aprovados (400 populações com oráculo independente).`);

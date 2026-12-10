@@ -1,0 +1,1 @@
+412 cenários aprovados (400 populações com oráculo independente).

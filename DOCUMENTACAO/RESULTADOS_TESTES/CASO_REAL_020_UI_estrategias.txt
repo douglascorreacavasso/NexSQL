@@ -1,0 +1,1 @@
+Interface Chromium: histórico, ajuste de prioridade, desligamento, gravação e reabertura OK.

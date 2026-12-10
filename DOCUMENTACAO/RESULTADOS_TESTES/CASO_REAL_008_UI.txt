@@ -1,0 +1,1 @@
+Interface Chromium: plano temporal, evidência, gravação, reabertura e atualização sem evidência antiga OK.

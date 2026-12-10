@@ -1,0 +1,1 @@
+Interface Chromium: qualidade parcial, recomendação, bloqueio de validação, gravação e reabertura, fotografia incompatível, correção e validação OK.

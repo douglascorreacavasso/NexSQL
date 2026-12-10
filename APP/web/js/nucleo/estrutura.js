@@ -78,6 +78,10 @@
     const refs = [];
     for (let k = a; k < b; k++) {
       const t = sig[k];
+      // Uma consulta interna tem escopo próprio; será analisada separadamente.
+      if (t.v === '(' && sig[k + 1] && /^(SELECT|WITH)$/.test(sig[k + 1].up)) {
+        const f = fechaParen(sig, k, b); if (f > k) { k = f; continue; }
+      }
       if (!L.ehNome(t) && !(t.tipo === 'chave' && sig[k + 1] && sig[k + 1].v === '.')) continue;
       if (sig[k - 1] && sig[k - 1].v === '.') continue;
       if (sig[k + 1] && sig[k + 1].v === '(') continue; // função
@@ -97,7 +101,11 @@
   }
 
   function temAgregada(sig, a, b) {
-    for (let k = a; k < b; k++) if (AGREGADAS.has(sig[k].up) && sig[k + 1] && sig[k + 1].v === '(') {
+    for (let k = a; k < b; k++) {
+      if (sig[k].v === '(' && sig[k + 1] && /^(SELECT|WITH)$/.test(sig[k + 1].up)) {
+        const f = fechaParen(sig, k, b); if (f > k) { k = f; continue; }
+      }
+      if (!(AGREGADAS.has(sig[k].up) && sig[k + 1] && sig[k + 1].v === '(')) continue;
       // Função de janela (OVER) não conta como agregação do GROUP BY
       const f = fechaParen(sig, k + 1, b);
       if (f > 0 && sig[f + 1] && sig[f + 1].up === 'OVER') { k = f; continue; }

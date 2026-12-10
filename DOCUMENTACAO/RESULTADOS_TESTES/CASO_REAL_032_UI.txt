@@ -1,0 +1,1 @@
+Chromium inline/bridge: prévia, gravação, reaproveitamento, comparação, histórico, desativação, isolamento e ausência de erros OK.

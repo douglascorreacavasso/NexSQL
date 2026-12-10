@@ -1,0 +1,3 @@
+Auditoria 033: 44 linhas, exportação e ausência de erros de página OK.
+Auditoria 026: 48 linhas, exportação JSON e ausência de erros de página OK.
+Chromium: navegação, execução, 25 linhas, exportação JSON e ausência de erros de página OK.

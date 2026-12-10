@@ -40,7 +40,9 @@
   async function investigar() {
     const res = raiz.querySelector('#invResultado'); res.innerHTML = '';
     const prog = raiz.querySelector('#invProg div'), progTxt = raiz.querySelector('#invProgTxt');
-    const sql = raiz.querySelector('#invSQL').value;
+    const prep = SQLFormatador.prepararSelect(raiz.querySelector('#invSQL').value);
+    const sql = prep.sql;
+    if (prep.completado) App.aviso('SELECT inicial inferido para análise; confira a consulta.');
     const cab = raiz.querySelector('#invCab').value;
     if (!texto && !tab) { App.aviso('Cole o resultado primeiro.'); return; }
     const t0 = performance.now();
@@ -134,7 +136,7 @@
             el('div', { class: 'linha', style: 'margin-top:8px' }, el('button', { class: 'bt', onclick: () => inpArq.click() }, '📂 Abrir arquivo'), inpArq,
               el('label', { class: 'nota' }, 'A 1ª linha tem os nomes? ', el('select', { class: 'seletor', id: 'invCab' }, el('option', { value: 'auto' }, 'descobrir'), el('option', { value: 'sim' }, 'sim'), el('option', { value: 'nao' }, 'não'))))),
           el('div', { class: 'cartao' }, el('h3', { style: 'margin-top:0' }, '2. O SELECT que gerou (opcional)'), el('textarea', { class: 'codigo', id: 'invSQL', spellcheck: 'false', placeholder: 'Cole aqui o SELECT. Com ele eu acho a parte que duplicou e confiro os nomes das colunas.' }))),
-        el('div', { class: 'linha' }, el('button', { class: 'bt prim', id: 'btInvestigar', onclick: investigar }, '🕵️ Investigar'), el('button',{class:'bt',onclick:()=>{receber('','limpo');raiz.querySelector('#invSQL').value='';raiz.querySelector('#invResultado').replaceChildren();inpArq.value='';}},'Limpar sessão'), el('div', { style: 'flex:1;min-width:200px' }, el('div', { class: 'barra-prog', id: 'invProg' }, el('div')), el('div', { class: 'nota', id: 'invProgTxt' }))),
+        el('div', { class: 'linha' }, el('button', { class: 'bt prim', id: 'btInvestigar', onclick: investigar }, '🕵️ Investigar'), el('button',{class:'bt',onclick:()=>App.abrir('investigacao_dinamica',{sql:raiz.querySelector('#invSQL').value,texto})},'🧭 Continuar em Casos e memória'), el('button',{class:'bt',onclick:()=>{receber('','limpo');raiz.querySelector('#invSQL').value='';raiz.querySelector('#invResultado').replaceChildren();inpArq.value='';}},'Limpar sessão'), el('div', { style: 'flex:1;min-width:200px' }, el('div', { class: 'barra-prog', id: 'invProg' }, el('div')), el('div', { class: 'nota', id: 'invProgTxt' }))),
         el('div', { id: 'invResultado' }),
         el('div', { class: 'cartao', id: 'invLigar' }, el('h2', { style: 'margin-top:0' }, '🔗 Ligar o SELECT a uma tabela nova'),
           el('p', { class: 'sub' }, 'Usa o SELECT do campo 2. Diga a tabela nova; a ligação eu tiro do esquema, de um exemplo que você colar, ou deduzo pelo nome.'),

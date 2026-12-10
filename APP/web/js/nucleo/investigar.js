@@ -98,11 +98,11 @@
     tab.nomes.forEach((n, j) => {
       const nome = (n || '').toLowerCase();
       const c = tab.colunas[j];
-      const forte = /^(id|codigo|cod|chave|pk|numero|num)$/.test(nome) ? 3 : /^(id_?|cod_?|codigo_?|num_?)|(_?id|_?cod|_?codigo)$/.test(nome) ? 2 : 0;
+      const forte = /^(id|codigo|cod|chave|pk|numero|num)$/.test(nome) ? 3 : /^(id_?|cod_?|codigo_?|num_?)|(_?id|_?cod|_?codigo)$|(?:^|_)id(?:_|$)/.test(nome) ? 2 : 0;
       if (!forte) return;
       cands.push({ j, nome: n, forte, distintos: c.valores.length });
     });
-    cands.sort((a, b) => b.forte - a.forte || (a.j - b.j));
+    cands.sort((a, b) => b.forte - a.forte || b.distintos - a.distintos || (a.j - b.j));
     if (cands.length) return cands[0].j;
     // senão, a coluna com mais valores diferentes entre as 3 primeiras
     let melhor = 0; for (let j = 0; j < Math.min(3, tab.nomes.length); j++) if (tab.colunas[j].valores.length > tab.colunas[melhor].valores.length) melhor = j;
@@ -171,7 +171,10 @@
       const mudas = juncoes.filter(f => !usadas.has((f.alias || f.tabela || '').toLowerCase()) && !temEstrela);
       for (const f of mudas) r.pistas.push(`O JOIN com ${nomeF(f)} não traz nenhuma coluna para o resultado, mas multiplica as linhas quando há mais de um par: é a causa provável das linhas 100% iguais. Se ele só serve de filtro, troque por EXISTS.`);
       if (mudas.length) { const f = mudas[0]; r.correcoes.push({ titulo: `Trocar o JOIN com ${f.tabela} por EXISTS`, sql: trocarPorExists(sql, q, f, est) }); }
-      if (!mudas.length) r.pistas.push('Há linhas 100% iguais. Se o SELECT não junta tabelas, a própria tabela tem registros repetidos (falta chave única?). Para só esconder, DISTINCT; para achar a causa, agrupe com COUNT(*) > 1.');
+      if (!mudas.length) {
+        r.pistas.push('Há linhas 100% iguais nas colunas exibidas, mas isso não prova duplicação física. Compare a cardinalidade da fonte principal e de cada JOIN usando a chave de negócio, antes de usar DISTINCT.');
+        for (const f of q.fontes) r.pistas.push(`Fonte a verificar: ${nomeF(f)}${f.onTexto ? ' — ligação: '+f.onTexto : ''}. A cardinalidade não está comprovada sem os dados ou o esquema.`);
+      }
     }
     if (q.virgulaJoin) r.pistas.push('Há tabelas ligadas por vírgula no FROM: se faltar uma ligação no WHERE, cada linha se combina com todas (produto cartesiano).');
     for (const f of juncoes) if (!f.on && !f.using && f.tipoJuncao !== 'CROSS APPLY' && f.tipoJuncao !== 'OUTER APPLY') r.pistas.push(`O JOIN com ${nomeF(f)} não tem ON: junta tudo com tudo.`);
@@ -297,20 +300,8 @@
         }
       }
     }
-    // 3) pelo nome (cliente_id ↔ clientes.id)
-    if (!on) {
-      const sing = X.singular(nova.split('.').pop());
-      for (const f of q.fontes) {
-        if (!f.tabela) continue;
-        const a = f.alias || f.tabela;
-        const colsUsadas = new Set(q.itens.flatMap(i => i.refs).concat(q.fontes.flatMap(x => x.onRefs || [])).filter(r => r.qual && r.qual.toLowerCase() === a.toLowerCase()).map(r => r.col.toLowerCase()));
-        if (colsUsadas.has(sing + '_id') || colsUsadas.has('id_' + sing) || true) {
-          on = `${apelido}.id = ${a}.${sing}_id`;
-          notas.push(`Não achei a ligação no esquema nem num exemplo: deduzi pelo nome (${a}.${sing}_id → ${nova}.id). CONFIRA os nomes das colunas.`);
-          break;
-        }
-      }
-    }
+    // Sem evidência de ligação, não inventar colunas nem relacionamentos.
+    if (!on) throw new Error('Não há ligação conhecida. Informe o ON explicitamente, um exemplo de JOIN compatível ou o esquema das tabelas.');
     const tipo = (op.tipo || 'LEFT').toUpperCase();
     const ultimaFonte = q.fontes[q.fontes.length - 1];
     if (!ultimaFonte) throw new Error('O SELECT não tem FROM.');

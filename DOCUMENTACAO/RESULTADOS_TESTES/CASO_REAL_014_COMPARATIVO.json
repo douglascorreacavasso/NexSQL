@@ -1,0 +1,823 @@
+{
+  "metodologia": "25 critérios sintéticos, mesmos dados e funções, gabarito definido por ChatGPT; indisponível não equivale a falha de cálculo. Não é benchmark independente de IAs.",
+  "versoes": [
+    {
+      "versao": "014.1",
+      "checks": [
+        {
+          "id": "01",
+          "area": "Dados",
+          "desc": "Contagem e chave candidata",
+          "expected": [
+            23,
+            1
+          ],
+          "state": "passou",
+          "actual": [
+            23,
+            1
+          ]
+        },
+        {
+          "id": "02",
+          "area": "Dados",
+          "desc": "Duplicatas exatas: grupos e excedentes",
+          "expected": [
+            8,
+            11
+          ],
+          "state": "passou",
+          "actual": [
+            8,
+            11
+          ]
+        },
+        {
+          "id": "03",
+          "area": "Dados",
+          "desc": "Duplicatas por chave: grupos, excedentes e maior grupo",
+          "expected": [
+            8,
+            11,
+            3
+          ],
+          "state": "passou",
+          "actual": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "id": "04",
+          "area": "Dados",
+          "desc": "Perfil de status: nulos e zeros",
+          "expected": [
+            2,
+            21
+          ],
+          "state": "passou",
+          "actual": [
+            2,
+            21
+          ]
+        },
+        {
+          "id": "05",
+          "area": "Formatação",
+          "desc": "Padrão corporativo com vírgula à esquerda",
+          "expected": true,
+          "state": "falhou",
+          "actual": false
+        },
+        {
+          "id": "06",
+          "area": "Formatação",
+          "desc": "Idempotência do formatador",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "07",
+          "area": "Estrutura",
+          "desc": "Ausência de falso alerta de alias/agregação no caso",
+          "expected": [],
+          "state": "falhou",
+          "actual": [
+            "agregada_no_where",
+            "ambigua",
+            "apelido_desconhecido"
+          ]
+        },
+        {
+          "id": "08",
+          "area": "Execução",
+          "desc": "Data ODBC no simulador",
+          "expected": 1,
+          "state": "falhou",
+          "actual": "Não entendi \"{\" na linha 1."
+        },
+        {
+          "id": "09",
+          "area": "Investigação",
+          "desc": "Cinco testes iniciais, incluindo empate MAX",
+          "expected": [
+            5,
+            true
+          ],
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLInvestigacao"
+        },
+        {
+          "id": "10",
+          "area": "Investigação",
+          "desc": "Aviso sobre NULL e regra funcional",
+          "expected": true,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLInvestigacao"
+        },
+        {
+          "id": "11",
+          "area": "Linhagem",
+          "desc": "Origem física por subconsulta e CASE",
+          "expected": [
+            "envio",
+            "calculada",
+            2
+          ],
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLInvestigacao, SQLLinhagem"
+        },
+        {
+          "id": "12",
+          "area": "Linhagem",
+          "desc": "Não inferir relação por coluna calculada",
+          "expected": 0,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLLinhagem, SQLInvestigacao"
+        },
+        {
+          "id": "13",
+          "area": "Comparação",
+          "desc": "Mesma quantidade, identidade alterada",
+          "expected": [
+            1,
+            1
+          ],
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLInvestigacao"
+        },
+        {
+          "id": "14",
+          "area": "Cardinalidade",
+          "desc": "2×3 pares e linhas sem par",
+          "expected": [
+            6,
+            8,
+            7,
+            9,
+            "N:N"
+          ],
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLCardinalidade"
+        },
+        {
+          "id": "15",
+          "area": "Temporal",
+          "desc": "Sobreposição e dois vínculos ativos",
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLTemporal"
+        },
+        {
+          "id": "16",
+          "area": "Planejamento",
+          "desc": "Erro de referência não bloqueia outros testes",
+          "expected": "empate2",
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLPlanejador, SQLInvestigacao"
+        },
+        {
+          "id": "17",
+          "area": "Planejamento",
+          "desc": "Dependência ausente impede execução",
+          "expected": 1,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLPlanejador"
+        },
+        {
+          "id": "18",
+          "area": "Autocrítica",
+          "desc": "Inconsistência de fotografia bloqueia validação",
+          "expected": true,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLAutocritica, SQLInvestigacao"
+        },
+        {
+          "id": "19",
+          "area": "Evolução",
+          "desc": "Filtro adicional preserva precedência OR",
+          "expected": true,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLEvolucao"
+        },
+        {
+          "id": "20",
+          "area": "Prevenção",
+          "desc": "LEFT JOIN rejeita extensão nula",
+          "expected": true,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLPreventivo"
+        },
+        {
+          "id": "21",
+          "area": "Prevenção",
+          "desc": "OR IS NULL preserva possibilidade de linha sem par",
+          "expected": false,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLPreventivo"
+        },
+        {
+          "id": "22",
+          "area": "Prevenção",
+          "desc": "Filtro opcional neutraliza comparação NULL",
+          "expected": true,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLPreventivo"
+        },
+        {
+          "id": "23",
+          "area": "Prevenção",
+          "desc": "Não afirmar rejeição por função não interpretada",
+          "expected": false,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLPreventivo"
+        },
+        {
+          "id": "24",
+          "area": "Segurança lógica",
+          "desc": "Não gerar JOIN sem evidência nem confirmação explícita",
+          "expected": true,
+          "state": "falhou",
+          "actual": false
+        },
+        {
+          "id": "25",
+          "area": "Investigação",
+          "desc": "Sem geração diagnóstica de escrita",
+          "expected": 0,
+          "state": "indisponivel",
+          "actual": "Módulo ausente: SQLInvestigacao"
+        }
+      ],
+      "totais": {
+        "passou": 5,
+        "falhou": 4,
+        "indisponivel": 16
+      },
+      "versao_avaliada": "Original",
+      "sha256_zip_origem": "21548f9515806a5414a9f64b913c02692e73e6ae80b6d435b5f120c6e643b730"
+    },
+    {
+      "versao": "014.1",
+      "checks": [
+        {
+          "id": "01",
+          "area": "Dados",
+          "desc": "Contagem e chave candidata",
+          "expected": [
+            23,
+            1
+          ],
+          "state": "passou",
+          "actual": [
+            23,
+            1
+          ]
+        },
+        {
+          "id": "02",
+          "area": "Dados",
+          "desc": "Duplicatas exatas: grupos e excedentes",
+          "expected": [
+            8,
+            11
+          ],
+          "state": "passou",
+          "actual": [
+            8,
+            11
+          ]
+        },
+        {
+          "id": "03",
+          "area": "Dados",
+          "desc": "Duplicatas por chave: grupos, excedentes e maior grupo",
+          "expected": [
+            8,
+            11,
+            3
+          ],
+          "state": "passou",
+          "actual": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "id": "04",
+          "area": "Dados",
+          "desc": "Perfil de status: nulos e zeros",
+          "expected": [
+            2,
+            21
+          ],
+          "state": "passou",
+          "actual": [
+            2,
+            21
+          ]
+        },
+        {
+          "id": "05",
+          "area": "Formatação",
+          "desc": "Padrão corporativo com vírgula à esquerda",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "06",
+          "area": "Formatação",
+          "desc": "Idempotência do formatador",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "07",
+          "area": "Estrutura",
+          "desc": "Ausência de falso alerta de alias/agregação no caso",
+          "expected": [],
+          "state": "passou",
+          "actual": []
+        },
+        {
+          "id": "08",
+          "area": "Execução",
+          "desc": "Data ODBC no simulador",
+          "expected": 1,
+          "state": "passou",
+          "actual": 1
+        },
+        {
+          "id": "09",
+          "area": "Investigação",
+          "desc": "Cinco testes iniciais, incluindo empate MAX",
+          "expected": [
+            5,
+            true
+          ],
+          "state": "passou",
+          "actual": [
+            5,
+            true
+          ]
+        },
+        {
+          "id": "10",
+          "area": "Investigação",
+          "desc": "Aviso sobre NULL e regra funcional",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "11",
+          "area": "Linhagem",
+          "desc": "Origem física por subconsulta e CASE",
+          "expected": [
+            "envio",
+            "calculada",
+            2
+          ],
+          "state": "passou",
+          "actual": [
+            "envio",
+            "calculada",
+            2
+          ]
+        },
+        {
+          "id": "12",
+          "area": "Linhagem",
+          "desc": "Não inferir relação por coluna calculada",
+          "expected": 0,
+          "state": "passou",
+          "actual": 0
+        },
+        {
+          "id": "13",
+          "area": "Comparação",
+          "desc": "Mesma quantidade, identidade alterada",
+          "expected": [
+            1,
+            1
+          ],
+          "state": "passou",
+          "actual": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "14",
+          "area": "Cardinalidade",
+          "desc": "2×3 pares e linhas sem par",
+          "expected": [
+            6,
+            8,
+            7,
+            9,
+            "N:N"
+          ],
+          "state": "passou",
+          "actual": [
+            6,
+            8,
+            7,
+            9,
+            "N:N"
+          ]
+        },
+        {
+          "id": "15",
+          "area": "Temporal",
+          "desc": "Sobreposição e dois vínculos ativos",
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "state": "passou",
+          "actual": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "16",
+          "area": "Planejamento",
+          "desc": "Erro de referência não bloqueia outros testes",
+          "expected": "empate2",
+          "state": "passou",
+          "actual": "empate2"
+        },
+        {
+          "id": "17",
+          "area": "Planejamento",
+          "desc": "Dependência ausente impede execução",
+          "expected": 1,
+          "state": "passou",
+          "actual": 1
+        },
+        {
+          "id": "18",
+          "area": "Autocrítica",
+          "desc": "Inconsistência de fotografia bloqueia validação",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "19",
+          "area": "Evolução",
+          "desc": "Filtro adicional preserva precedência OR",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "20",
+          "area": "Prevenção",
+          "desc": "LEFT JOIN rejeita extensão nula",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "21",
+          "area": "Prevenção",
+          "desc": "OR IS NULL preserva possibilidade de linha sem par",
+          "expected": false,
+          "state": "passou",
+          "actual": false
+        },
+        {
+          "id": "22",
+          "area": "Prevenção",
+          "desc": "Filtro opcional neutraliza comparação NULL",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "23",
+          "area": "Prevenção",
+          "desc": "Não afirmar rejeição por função não interpretada",
+          "expected": false,
+          "state": "passou",
+          "actual": false
+        },
+        {
+          "id": "24",
+          "area": "Segurança lógica",
+          "desc": "Não gerar JOIN sem evidência nem confirmação explícita",
+          "expected": true,
+          "state": "falhou",
+          "actual": false
+        },
+        {
+          "id": "25",
+          "area": "Investigação",
+          "desc": "Sem geração diagnóstica de escrita",
+          "expected": 0,
+          "state": "passou",
+          "actual": 0
+        }
+      ],
+      "totais": {
+        "passou": 24,
+        "falhou": 1,
+        "indisponivel": 0
+      },
+      "versao_avaliada": "013",
+      "sha256_zip_origem": "fa133f50e11b860b6b2e4f9e2471d2ea910135157398dfa966135b80517fe6fa"
+    },
+    {
+      "versao": "014.1",
+      "checks": [
+        {
+          "id": "01",
+          "area": "Dados",
+          "desc": "Contagem e chave candidata",
+          "expected": [
+            23,
+            1
+          ],
+          "state": "passou",
+          "actual": [
+            23,
+            1
+          ]
+        },
+        {
+          "id": "02",
+          "area": "Dados",
+          "desc": "Duplicatas exatas: grupos e excedentes",
+          "expected": [
+            8,
+            11
+          ],
+          "state": "passou",
+          "actual": [
+            8,
+            11
+          ]
+        },
+        {
+          "id": "03",
+          "area": "Dados",
+          "desc": "Duplicatas por chave: grupos, excedentes e maior grupo",
+          "expected": [
+            8,
+            11,
+            3
+          ],
+          "state": "passou",
+          "actual": [
+            8,
+            11,
+            3
+          ]
+        },
+        {
+          "id": "04",
+          "area": "Dados",
+          "desc": "Perfil de status: nulos e zeros",
+          "expected": [
+            2,
+            21
+          ],
+          "state": "passou",
+          "actual": [
+            2,
+            21
+          ]
+        },
+        {
+          "id": "05",
+          "area": "Formatação",
+          "desc": "Padrão corporativo com vírgula à esquerda",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "06",
+          "area": "Formatação",
+          "desc": "Idempotência do formatador",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "07",
+          "area": "Estrutura",
+          "desc": "Ausência de falso alerta de alias/agregação no caso",
+          "expected": [],
+          "state": "passou",
+          "actual": []
+        },
+        {
+          "id": "08",
+          "area": "Execução",
+          "desc": "Data ODBC no simulador",
+          "expected": 1,
+          "state": "passou",
+          "actual": 1
+        },
+        {
+          "id": "09",
+          "area": "Investigação",
+          "desc": "Cinco testes iniciais, incluindo empate MAX",
+          "expected": [
+            5,
+            true
+          ],
+          "state": "passou",
+          "actual": [
+            5,
+            true
+          ]
+        },
+        {
+          "id": "10",
+          "area": "Investigação",
+          "desc": "Aviso sobre NULL e regra funcional",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "11",
+          "area": "Linhagem",
+          "desc": "Origem física por subconsulta e CASE",
+          "expected": [
+            "envio",
+            "calculada",
+            2
+          ],
+          "state": "passou",
+          "actual": [
+            "envio",
+            "calculada",
+            2
+          ]
+        },
+        {
+          "id": "12",
+          "area": "Linhagem",
+          "desc": "Não inferir relação por coluna calculada",
+          "expected": 0,
+          "state": "passou",
+          "actual": 0
+        },
+        {
+          "id": "13",
+          "area": "Comparação",
+          "desc": "Mesma quantidade, identidade alterada",
+          "expected": [
+            1,
+            1
+          ],
+          "state": "passou",
+          "actual": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "14",
+          "area": "Cardinalidade",
+          "desc": "2×3 pares e linhas sem par",
+          "expected": [
+            6,
+            8,
+            7,
+            9,
+            "N:N"
+          ],
+          "state": "passou",
+          "actual": [
+            6,
+            8,
+            7,
+            9,
+            "N:N"
+          ]
+        },
+        {
+          "id": "15",
+          "area": "Temporal",
+          "desc": "Sobreposição e dois vínculos ativos",
+          "expected": [
+            1,
+            1,
+            2
+          ],
+          "state": "passou",
+          "actual": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "16",
+          "area": "Planejamento",
+          "desc": "Erro de referência não bloqueia outros testes",
+          "expected": "empate2",
+          "state": "passou",
+          "actual": "empate2"
+        },
+        {
+          "id": "17",
+          "area": "Planejamento",
+          "desc": "Dependência ausente impede execução",
+          "expected": 1,
+          "state": "passou",
+          "actual": 1
+        },
+        {
+          "id": "18",
+          "area": "Autocrítica",
+          "desc": "Inconsistência de fotografia bloqueia validação",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "19",
+          "area": "Evolução",
+          "desc": "Filtro adicional preserva precedência OR",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "20",
+          "area": "Prevenção",
+          "desc": "LEFT JOIN rejeita extensão nula",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "21",
+          "area": "Prevenção",
+          "desc": "OR IS NULL preserva possibilidade de linha sem par",
+          "expected": false,
+          "state": "passou",
+          "actual": false
+        },
+        {
+          "id": "22",
+          "area": "Prevenção",
+          "desc": "Filtro opcional neutraliza comparação NULL",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "23",
+          "area": "Prevenção",
+          "desc": "Não afirmar rejeição por função não interpretada",
+          "expected": false,
+          "state": "passou",
+          "actual": false
+        },
+        {
+          "id": "24",
+          "area": "Segurança lógica",
+          "desc": "Não gerar JOIN sem evidência nem confirmação explícita",
+          "expected": true,
+          "state": "passou",
+          "actual": true
+        },
+        {
+          "id": "25",
+          "area": "Investigação",
+          "desc": "Sem geração diagnóstica de escrita",
+          "expected": 0,
+          "state": "passou",
+          "actual": 0
+        }
+      ],
+      "totais": {
+        "passou": 25,
+        "falhou": 0,
+        "indisponivel": 0
+      },
+      "versao_avaliada": "014",
+      "sha256_zip_origem": null
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Caso Real 030 — validação de equivalência das traduções
+
+## Uso
+Abra Validação de traduções, diretamente ou pelo botão no conversor de dialetos. O tradutor contextual também encaminha o candidato (a referência deve ser fornecida manualmente). Execute ambas as consultas externamente, com autorização e mesma fotografia, parâmetros, população e exportação completa. Cole os resultados. SQLs são referências visuais opcionais, não executadas nem vinculadas criptograficamente aos resultados. A edição invalida o relatório. Marque se a ordem das linhas precisa ser igual. Exporte relatório JSON não criptografado, com nomes de colunas e contagens, sem valores das células.
+
+## Formatos
+JSON: `{"columns":[{"name":"ID","type":"integer"},{"name":"VALOR","type":"decimal"},{"name":"STATUS","type":"text"}],"rows":[["1","9007199254740993.0001",null],["2","0",""]]}`. Tipos aceitos: text, integer, decimal, float, boolean, date, timestamp, unknown. Todos os números devem ser strings decimais sem expoente, até 256 caracteres; booleanos são true/false; null JSON é distinto de texto "NULL" e vazio. Datas/timestamps são comparados por representação, com verificação de formato, não validade calendárica ou normalização de fuso. Os tipos são famílias declaradas, não metadados físicos de tamanho, escala e precisão. Float é a representação decimal exportada, não os bits do banco. TSV simples com cabeçalho e marcador opcional de NULL: não suporta aspas e quebras internas, não comprova tipos e uma linha final vazia de uma coluna pode ser indistinguível do terminador. Marcador NULL deve ser exclusivo; JSON é recomendado.
+
+## Comparação
+- Nomes de colunas exatos e únicos; nomes ausentes/adicionados, ordem e famílias de tipos. Colunas reordenadas são alinhadas por nome para comparar conteúdo, mas a alteração estrutural é sinalizada.
+- Multiconjunto de linhas completas, com contagem de ocorrências removidas e acrescentadas; ordem opcional. Comparação marginal por coluna, NULL e vazios. A comparação marginal não atribui divergências a chaves específicas.
+- Números normalizados por operações de strings (zeros à esquerda e finais, sinal de zero), sem perda de precisão por conversão para Number. Sem tolerância automática, conversão de fuso, collation ou coerção de textos.
+- Resultado different quando diferenças são observadas; sample-match somente quando dados tipados coincidem e fotografia/completude declaradas; inconclusive nos demais casos sem diferença. Correspondência não prova equivalência geral ou regra funcional. Dados incomparáveis podem produzir diferenças sem demonstrar erro da tradução.
+- Limites por entrada: 10 MB, 200 mil linhas, 200 colunas, 2 milhões de células. Processamento local síncrono; resultados brutos permanecem na sessão da interface, não são enviados ao backend nem armazenados automaticamente no cofre. Relatório não criptografado.
+
+## Testes
+412 cenários de núcleo aprovados, incluindo 400 populações confrontadas com um verificador independente por remoção de ocorrências, casos de precisão, NULL/vazio, ordem, tipos, estrutura e caso real anonimizado (23 para 12 linhas, 11 ocorrências removidas). Chromium inline aprovado para integração a partir do conversor, comparação, ordem, invalidação, exportação e rejeição. Contrato geral 44/44 aprovado antes da adição do atalho no tradutor contextual, de uma nota explicativa e do caso anonimizado; o núcleo e a interface do conversor foram retestados após esses ajustes e passaram. A segunda execução integral excedeu o limite de tempo; o atalho contextual foi verificado sintaticamente, não por cliques. Sem execução em bancos reais, Windows nativo ou teste visual HTTP. A etapa não comprova equivalência universal, nem substitui análise de regras de negócio, filtros e agregações.
+
+Próxima etapa 031: dicionário evolutivo aplicado às traduções.

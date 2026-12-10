@@ -1,0 +1,16 @@
+# Caso Real 022 — qualidade das evidências e decisão
+
+## Utilização
+Em **Casos e memória**, abra o cliente e ambiente e monte o plano. Cada teste agora permite declarar a qualidade da nova exportação antes de registrar o resultado: não conferida (padrão), mesma fotografia e completa, parcial, ou outra fotografia. A declaração não verifica o banco: confirme filtros, parâmetros, instante e completude no ambiente autorizado. O painel **Qualidade das evidências — decisão** recalcula estados por teste e por ramo e recomenda qual evidência repetir, ou prosseguir pela agenda. O atalho abre o teste correspondente. Pode exportar o diagnóstico em JSON sem linhas individuais; títulos podem conter identificadores informados pelo usuário. Grave a revisão para preservar as declarações e o diagnóstico. Caso incompleto pode ser gravado como inconclusivo; correções geram nova revisão.
+
+## Regras
+- Pendente: não há resultado. Erro: inconclusivo, não refuta hipótese. Resultado sem declaração: não conferido (incluindo casos legados). Declaração de completude na mesma fotografia: conferido documentalmente, não prova causal.
+- Exportação parcial: incompleta. Outra fotografia ou data declarada incompatível: desatualizada. Estados/contagens incoerentes ou registros ativos duplicados: contraditória. Dependências comprometidas propagam bloqueio às evidências recebidas que dependem delas. A autocrítica continua verificando consistência quantitativa global.
+- A recomendação prioriza reparo de evidência inválida disponível antes da agenda existente; inconsistência global pede autocrítica; evidência não conferida pode exigir confirmação ou repetição. Não há soma de cobertura nem cálculo de probabilidade de causa. A agenda e a geração legada de testes não foram substituídas; resultados parciais ainda podem ser usados exploratoriamente e seus derivados ficam marcados como inválidos no painel.
+- A validação na interface bloqueia evidências explicitamente parciais, desatualizadas, contraditórias e dependências inválidas. O fluxo anterior de conclusão, contraprovas e confirmação de revisão permanece obrigatório. Para compatibilidade, ausência de declaração não constitui bloqueio novo por si só. Alterar evidência invalida derivados pelo mecanismo anterior. Registro de evidências exige que SQL, objetivo, modo e fotografia não tenham sido editados sem remontar o plano.
+- A persistência utiliza JSON na revisão SQLite existente, respeitando cliente/ambiente e consentimento. A avaliação é recalculada ao abrir e ao gravar. O bloqueio adicional não é imposto na API local. Não há certificação externa da origem nem verificação automática do instante da execução. Não há criptografia própria. Tradução português→SQL e entre dialetos inalteradas.
+
+## Testes executados
+- `node testes/t_qualidade.js`: verificações direcionadas e 64 combinações/permutacões de declarações de três testes, propagação de dependências, conflitos, data incompatível, legado e autocrítica.
+- `python contrato.py`: 34/34 conjuntos aprovados.
+- `python testes/test_ui_qualidade.py`: Chromium com assets inline e dispatch local; SQLite real temporário. Declaração parcial, recomendação, bloqueio de validação, gravação inconclusiva, reabertura, outra fotografia, correção e validação aprovadas. Não é homologação Windows ou banco de produção.

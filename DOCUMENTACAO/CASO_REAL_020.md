@@ -1,0 +1,22 @@
+# Caso Real 020 — criação de receitas investigativas reutilizáveis
+
+## Utilização
+Em **Casos e memória**, termine uma investigação, revise as contraprovas, marque-a como validada e grave a revisão. Na seção **Receitas investigativas aprendidas**, clique **Extrair receita da revisão gravada**. Examine a prévia, grave a proposta e clique **Aprovar receita**, confirmando a decisão. Para consultar ou retirar receitas, utilize **Consultar receitas do ambiente**. A aprovação não executa SQL, modifica código, nem certifica a causa investigada. Em outro caso com mesmas fontes físicas e modalidade, o motor pode indicar uma próxima etapa existente na agenda; o atalho leva ao teste atual. Desligar a influência histórica oculta a recomendação.
+
+## Implementação
+- Uma receita declarativa é extraída da última revisão gravada, validada, com conclusão, confirmação de autocrítica e sem bloqueio indicado. Exige evidências completas, únicas, sem erros, e dependências existentes e acíclicas. A ordem é topológica; desempate pelo horário registrado da evidência e ID do teste. Não é uma gravação exata de todos os cliques da sessão.
+- Cada passo conserva número, família, dependências por número e classificação histórica. As famílias com erros das até 20 revisões anteriores compatíveis também são registradas, como dificuldades de execução; o erro não refuta hipóteses. Não são copiados SQL, linhas, notas, valores, títulos ou conclusões. Nomes de fontes físicas e referências de casos continuam sendo dados potencialmente confidenciais.
+- SQLite local guarda proposta, aprovação e retirada em revisões imutáveis. A última versão de origem precisa continuar sendo a mesma; se ela mudar ou for excluída, a receita deixa de ser aplicável e aparece como desatualizada. Retirada é desativação, não apagamento físico. Uma nova revisão da origem pode gerar nova proposta; não se reativa uma receita retirada. Não há migração obrigatória dos casos antigos.
+- Recomendação restrita ao mesmo cliente e ambiente, modalidade e conjunto de fontes físicas, sem fotografias de origem futuras nem reutilização no próprio caso de origem. Até 20 receitas compatíveis. Uma etapa só é recomendada quando existe uma única correspondência de família em ambos os planos, as dependências coincidem e a agenda marca o teste como pronto. Famílias manual/outro, repetições ambíguas, erro ou dependência não resolvida interrompem a recomendação. Não copia SQL, não cria testes automaticamente e não muda as prioridades da agenda. O fluxo tradicional permanece disponível.
+- Critérios de reaplicação são orientações explícitas; chaves, filtros, parâmetros e semântica de negócio devem ser revistos. A confirmação humana ainda é necessária; a validação não é uma prova causal independente. A API confere a estrutura dos dados gravados, mas não reproduz integralmente a autocrítica JavaScript nem autentica externamente o analista.
+
+## Testes efetivos
+- `python -m unittest discover -s testes -p test_receitas_investigativas.py`: 5 testes, incluindo 8 subcasos de recusa (aberto, não revisado, bloqueado, evidência ausente, duplicada, erro, ciclo e dependência ausente).
+- `node testes/t_receitas_investigativas.js`: 8 verificações de recomendação e 100 permutações da agenda.
+- `python contrato.py`: 32/32 conjuntos aprovados.
+- `python testes/test_ui_receitas_investigativas.py`: Chromium com dispatch local simulado no navegador e backend SQLite efetivo; revisão validada, prévia, proposta, aprovação, reaplicação, desativação e retirada.
+
+- Reteste das interfaces anteriores de autocrítica e estratégias: uma condição de corrida foi encontrada após gravação (mensagem antes da conclusão da atualização). Corrigida a ordem; ambos os testes e o novo fluxo passaram novamente.
+
+## Limites
+Receitas de até 64 testes e 200 fontes. O aprendizado é procedural, não cria novas fórmulas SQL nem infere estratégias inéditas fora do catálogo de famílias. Famílias repetidas não têm mapeamento automático; exigir equivalência estrutural mais detalhada é trabalho futuro. Revisões de origem alteradas invalidam a recomendação na próxima consulta ao histórico; sessões abertas em paralelo devem atualizar estratégias. A memória SQLite permanece sem criptografia própria. Tradutores português→SQL e entre dialetos permanecem inalterados. Não houve homologação no Windows nativo nem no banco de produção. O primeiro caso real ainda não tem resultados intermediários suficientes para comprovar a causa das duplicidades.

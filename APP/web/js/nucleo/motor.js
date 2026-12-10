@@ -37,6 +37,7 @@
     let q = this.select();
     while (/^(UNION|EXCEPT|INTERSECT)$/.test(this.up())) {
       const op = this.anda().up; const all = !!this.aceita('ALL');
+      if (all && op !== 'UNION') erro(op + ' ALL não é suportado no treino.');
       const d = this.select();
       q = { tipo: 'uniao', op, all, a: q, b: d };
     }
@@ -139,6 +140,7 @@
   P.unario = function () { if (this.ver() && this.ver().v === '-') { this.anda(); return { op: 'NEG', a: this.unario() }; } if (this.ver() && this.ver().v === '+') { this.anda(); } return this.prim(); };
   P.prim = function () {
     const t = this.ver(); if (!t) erro('A consulta terminou no meio de uma expressão.');
+    if (t.tipo === 'odbc') { this.anda(); return { val: t.literal.slice(1,-1).replace(/''/g, "'") }; }
     if (t.tipo === 'numero') { this.anda(); return { val: +t.v }; }
     if (t.tipo === 'texto') { this.anda(); return { val: t.v.replace(/^N?'/, '').replace(/'$/, '').replace(/''/g, "'") }; }
     if (t.tipo === 'aspas') { this.anda(); return { val: t.nome }; } // MySQL: "texto"
@@ -251,7 +253,7 @@
       if (n.qual) {
         const f = l.fontes[n.qual.toLowerCase()];
         if (f !== undefined) {
-          if (f === null) return null;
+          if (f === null) { if (!l.esquemas[n.qual.toLowerCase()]?.includes(col)) erro(`A tabela "${n.qual}" não tem a coluna "${n.col}".`); return null; }
           if (!(col in f)) erro(`A tabela "${n.qual}" não tem a coluna "${n.col}".`);
           return f[col];
         }
@@ -282,11 +284,11 @@
       case 'ISNULL': return ehNulo(aval(n.a, linha, ctx));
       case 'NOTNULL': return !ehNulo(aval(n.a, linha, ctx));
       case 'IN': { const v = aval(n.a, linha, ctx); if (ehNulo(v)) return null; let nulo = false; for (const x of n.l) { const w = aval(x, linha, ctx); if (ehNulo(w)) nulo = true; else if (comparar(v, w) === 0) return true; } return nulo ? null : false; }
-      case 'INSUB': { const v = aval(n.a, linha, ctx); if (ehNulo(v)) return null; const r = rodarQ(n.sub, ctx, linha); let nulo = false; for (const row of r.linhas) { if (ehNulo(row[0])) nulo = true; else if (comparar(v, row[0]) === 0) return true; } return nulo ? null : false; }
+      case 'INSUB': { const v = aval(n.a, linha, ctx); const r = rodarQ(n.sub, ctx, linha); if (r.colunas.length !== 1) erro('IN exige uma única coluna.'); if (!r.linhas.length) return false; if (ehNulo(v)) return null; let nulo = false; for (const row of r.linhas) { if (ehNulo(row[0])) nulo = true; else if (comparar(v, row[0]) === 0) return true; } return nulo ? null : false; }
       case 'EXISTS': return rodarQ(n.sub, ctx, linha).linhas.length > 0;
       case 'ESCALAR': { const r = rodarQ(n.sub, ctx, linha); if (r.linhas.length > 1) erro('A subconsulta usada como valor devolveu mais de uma linha.'); return r.linhas.length ? r.linhas[0][0] : null; }
       case 'LIKE': return like(aval(n.a, linha, ctx), aval(n.b, linha, ctx));
-      case 'BETWEEN': { const v = aval(n.a, linha, ctx), lo = aval(n.lo, linha, ctx), hi = aval(n.hi, linha, ctx); const a = comparar(v, lo), b = comparar(v, hi); if (a === null || b === null) return null; return a >= 0 && b <= 0; }
+      case 'BETWEEN': { const v = aval(n.a, linha, ctx), lo = aval(n.lo, linha, ctx), hi = aval(n.hi, linha, ctx); const a = comparar(v, lo), b = comparar(v, hi); if ((a !== null && a < 0) || (b !== null && b > 0)) return false; if (a === null || b === null) return null; return true; }
       case '+': { const a = aval(n.a, linha, ctx), b = aval(n.b, linha, ctx); if (ehNulo(a) || ehNulo(b)) return null; if (typeof num(a) === 'number' && typeof num(b) === 'number') return num(a) + num(b); return String(a) + String(b); }
       case '||': { const a = aval(n.a, linha, ctx), b = aval(n.b, linha, ctx); if (ehNulo(a) || ehNulo(b)) return null; return String(a) + String(b); }
       case '-': case '*': case '/': case '%': case 'DIV': {
@@ -402,7 +404,7 @@
       const chave = l => JSON.stringify(l.map(v => typeof v === 'string' ? v.toLowerCase() : v));
       let linhas;
       if (q.op === 'UNION') { linhas = a.linhas.concat(b.linhas); if (!q.all) { const s = new Set(); linhas = linhas.filter(l => { const k = chave(l); if (s.has(k)) return false; s.add(k); return true; }); } }
-      else { const bs = new Set(b.linhas.map(chave)); linhas = a.linhas.filter(l => q.op === 'EXCEPT' ? !bs.has(chave(l)) : bs.has(chave(l))); }
+      else { const bs = new Set(b.linhas.map(chave)), seen = new Set(); linhas = a.linhas.filter(l => {const k = chave(l); if (seen.has(k)) return false; const keep = q.op === 'EXCEPT' ? !bs.has(k) : bs.has(k); if (keep) seen.add(k); return keep;}); }
       const r = { colunas: a.colunas, linhas, ordenado: !!q.ordem };
       if (q.ordem) { const idx = q.ordem.map(o => { const c = o.e.col ? a.colunas.findIndex(x => x.toLowerCase() === o.e.col.toLowerCase()) : (o.e.val - 1); if (c < 0) erro('No ORDER BY depois de UNION use o nome de uma coluna do resultado.'); return { c, desc: o.desc }; }); r.linhas.sort((x, y) => { for (const o of idx) { const c = comparar(x[o.c], y[o.c]); const v = c === null ? (ehNulo(x[o.c]) ? -1 : 1) * (ehNulo(x[o.c]) && ehNulo(y[o.c]) ? 0 : 1) : c; if (v) return o.desc ? -v : v; } return 0; }); }
       if (q.offset) r.linhas = r.linhas.slice(q.offset);
@@ -425,7 +427,7 @@
         const casaOn = (l) => { if (!f.on) return true; const v = aval(f.on, l, ctx); return v === true || (v && v !== null); };
         if (f.tipo === 'RIGHT') {
           const usadas = new Set();
-          for (const o of dados.linhas) { let achou = false; for (const l of linhas) { const c = { ...l, fontes: { ...l.fontes, [ap]: o } }; if (casaOn(c)) { nova.push(c); achou = true; } } if (!achou) { const vazio = Object.fromEntries(Object.keys(linhas[0] ? linhas[0].fontes : {}).map(k => [k, null])); nova.push({ fontes: { ...vazio, [ap]: o }, ordemFontes: ordem, esquemas, pai }); } }
+          for (const o of dados.linhas) { let achou = false; for (const l of linhas) { const c = { ...l, fontes: { ...l.fontes, [ap]: o } }; if (casaOn(c)) { nova.push(c); achou = true; } } if (!achou) { const vazio = Object.fromEntries(ordem.slice(0, -1).map(k => [k, null])); nova.push({ fontes: { ...vazio, [ap]: o }, ordemFontes: ordem, esquemas, pai }); } }
         } else {
           for (const l of linhas) {
             let achou = false;
@@ -519,7 +521,7 @@
     for (const g of parts.values()) {
       const chaves = g.map(l => w.janela.ordem.map(o => aval(o.e, l, ctx)));
       const idx = g.map((_, i) => i);
-      const cmp = (i, j) => { for (let k = 0; k < w.janela.ordem.length; k++) { let c = comparar(chaves[i][k], chaves[j][k]); if (c === null) c = 0; if (c) return w.janela.ordem[k].desc ? -c : c; } return 0; };
+      const cmp = (i, j) => { for (let k = 0; k < w.janela.ordem.length; k++) { let c = comparar(chaves[i][k], chaves[j][k]); if (c === null) c = ehNulo(chaves[i][k]) && ehNulo(chaves[j][k]) ? 0 : ehNulo(chaves[i][k]) ? -1 : 1; if (c) return w.janela.ordem[k].desc ? -c : c; } return 0; };
       idx.sort((i, j) => cmp(i, j) || i - j);
       let rank = 0, dense = 0;
       idx.forEach((i, pos) => {
@@ -528,10 +530,11 @@
         if (w.fn === 'ROW_NUMBER') l.w[w.idJanela] = pos + 1;
         else if (w.fn === 'RANK') l.w[w.idJanela] = rank;
         else if (w.fn === 'DENSE_RANK') l.w[w.idJanela] = dense;
-        else if (w.fn === 'LAG' || w.fn === 'LEAD') { const o = idx[pos + (w.fn === 'LAG' ? -1 : 1)]; l.w[w.idJanela] = o === undefined ? (w.args[2] ? aval(w.args[2], l, ctx) : null) : aval(w.args[0], g[o], ctx); }
+        else if (w.fn === 'LAG' || w.fn === 'LEAD') { const off = w.args[1] ? aval(w.args[1], l, ctx) : 1; if (!Number.isSafeInteger(off) || off < 0) erro('LAG/LEAD requer deslocamento inteiro não negativo no treino.'); const o = idx[pos + (w.fn === 'LAG' ? -off : off)]; l.w[w.idJanela] = o === undefined ? (w.args[2] ? aval(w.args[2], l, ctx) : null) : aval(w.args[0], g[o], ctx); }
         else if (AGREG.has(w.fn)) {
-          // com ORDER BY: acumulado até a linha; sem: o grupo todo
-          const ate = w.janela.ordem.length ? idx.slice(0, pos + 1).filter(j => true).map(j => g[j]) : g;
+          // Sem frame explícito: RANGE UNBOUNDED PRECEDING até o último par da linha atual.
+          let end = pos + 1; while (end < idx.length && cmp(i, idx[end]) === 0) end++;
+          const ate = w.janela.ordem.length ? idx.slice(0, end).map(j => g[j]) : g;
           const tmp = { ...w, janela: null };
           l.w[w.idJanela] = funcao(tmp, { ...l, grupo: ate }, ctx);
         } else erro(`${w.fn}() OVER(...) não existe no treino.`);

@@ -11,6 +11,7 @@
 
   function formatar(sql, op) {
     op = Object.assign({ recuo: '    ', maiusculas: true }, op || {});
+    if (op.estilo === 'alinhado') return alinhado(sql, op);
     const R = op.recuo;
     const toks = L.tokenizar(sql);
     const sig = toks.filter(t => t.tipo !== 'ws');
@@ -31,6 +32,7 @@
     };
     const linhaEmBranco = () => { novaLinha(recAtual); if (linhas.length && linhas[linhas.length - 1] !== '') linhas.push(''); };
     const texto = (t) => {
+      if (t.tipo === 'odbc') return '{' + (op.maiusculas ? t.marcador.toUpperCase() : t.marcador) + ' ' + t.literal + '}';
       if (t.tipo === 'chave' && op.maiusculas) return t.up;
       if (t.tipo === 'tipo' && op.maiusculas) return t.up;
       if (t.tipo === 'nome' && op.maiusculas && FUNCOES.has(t.up) && t._func) return t.up;
@@ -203,6 +205,85 @@
     return saida.join('\n');
   }
 
+  // Perfil corporativo: vírgula inicial, cláusulas alinhadas, ON separado,
+  // CASE curto e grupos de predicados legíveis. Não reescreve expressões.
+  function alinhado(sql, op) {
+    const ts = L.tokenizar(sql).filter(t => t.tipo !== 'ws');
+    const normal = t => t.tipo === 'odbc' ? ['odbc', t.marcador.toUpperCase(), t.literal] :
+      [t.tipo, t.tipo === 'chave' || t.tipo === 'tipo' || (t.tipo === 'nome' && FUNCOES.has(t.up)) ? t.up : t.v];
+    const fallback = () => formatar(sql, Object.assign({}, op, { estilo: 'convencional' }));
+    // Escopo inicial deliberadamente limitado a SELECT único, sem comentários.
+    // Não deslocar comentários, lotes ou DDL para posições ambíguas.
+    if (!ts.length || ts[0].up !== 'SELECT' || ts.some((t,i) => t.tipo === 'comentario' || t.aberto || (t.v === ';' && i !== ts.length - 1))) return fallback();
+    let depth = 0;
+    for (const t of ts) { if (t.v === '(') depth++; if (t.v === ')' && --depth < 0) return sql; }
+    if (depth !== 0) return sql;
+    const lines = []; let line = '', pad = 0, prev = null;
+    const scopes = [{ kind:'query', base:0, clause:'', cases:0, between:false }];
+    const root = () => scopes[scopes.length-1];
+    const nl = n => { if (line.trim()) lines.push(' '.repeat(pad) + line.trimEnd()); line=''; pad=Math.max(0,n); prev=null; };
+    const value = (t,next) => t.tipo === 'odbc' ? '{' + (op.maiusculas ? t.marcador.toUpperCase() : t.marcador) + ' ' + t.literal + '}' :
+      op.maiusculas && (t.tipo === 'chave' || t.tipo === 'tipo' || (t.tipo === 'nome' && FUNCOES.has(t.up) && next && next.v === '(')) ? t.up : t.v;
+    const add = (t,next) => {
+      let space = !!line;
+      if (prev && (prev.v === '(' || prev.v === '.' || /^(\.|,|\)|;)$/.test(t.v) || t.v === '::' || prev.v === '::')) space=false;
+      if (prev && t.v === '(' && (L.ehNome(prev) || FUNCOES.has(prev.up) || /^(JOIN|AND|OR)$/.test(prev.up) || prev.v === '=')) space=false;
+      if (t.tipo === 'op' && /^(=|<>|!=|<=|>=|<|>)$/.test(t.v)) space=false;
+      line += (space?' ':'') + value(t,next); prev=t;
+    };
+    const offsets = {SELECT:2,FROM:4,WHERE:3,HAVING:2,LIMIT:3,OFFSET:2,ON:6,ORDER:0,GROUP:0};
+    for (let i=0;i<ts.length;i++) {
+      const t=ts[i], next=ts[i+1], u=t.up, f=root();
+      if (t.v === '(') {
+        add(t,next);
+        const query=next && /^(SELECT|WITH)$/.test(next.up);
+        const bool=!query && prev && (f.clause==='where'||f.clause==='on'||f.kind==='bool') && i>0 && /^(AND|OR|WHERE|ON|NOT)$/.test(ts[i-1].up);
+        const base=f.base;
+        scopes.push({kind:query?'query':bool?'bool':'inline',base:query?base+8:bool?(f.kind==='query'?f.base+10:f.base+4):base,clause:'',cases:0,between:false});
+        continue;
+      }
+      if (t.v === ')') { if(scopes.length>1) scopes.pop(); add(t,next); continue; }
+      if (u==='CASE') f.cases++; if (u==='END' && f.cases) f.cases--;
+      if (u==='BETWEEN') f.between=true;
+      if (u==='AND' && f.between) { f.between=false; add(t,next); continue; }
+      if (!f.cases && f.kind==='query') {
+        if (Object.prototype.hasOwnProperty.call(offsets,u) && (u!=='ON'||f.clause==='from'||f.clause==='on') && (!['GROUP','ORDER'].includes(u)||next?.up==='BY')) {
+          nl(f.base+offsets[u]); f.clause=u.toLowerCase(); add(t,next); continue;
+        }
+        if (JUNTA.has(u) && (u==='JOIN'||next && /^(JOIN|OUTER)$/.test(next.up)) && !(prev && JUNTA.has(prev.up))) {
+          nl(f.base+(u==='INNER'?3:u==='LEFT'||u==='FULL'?4:u==='RIGHT'||u==='CROSS'?3:5)); f.clause='from'; add(t,next); continue;
+        }
+        if (t.v===',' && f.clause==='select') { nl(f.base+7); add(t,next); continue; }
+        if (/^(UNION|EXCEPT|INTERSECT|MINUS)$/.test(u)) { nl(f.base); add(t,next); f.clause=''; continue; }
+        if (/^(AND|OR)$/.test(u) && /^(where|having|on)$/.test(f.clause)) {
+          // AND que inicia grupo mantém o padrão compacto do exemplo.
+          if (!(u==='AND' && next?.v==='(')) nl(f.base+5);
+          add(t,next); continue;
+        }
+      }
+      if (!f.cases && f.kind==='bool' && /^(AND|OR)$/.test(u)) nl(f.base+4);
+      add(t,next);
+    }
+    nl(0);
+    const out=lines.join('\n');
+    // Se a reemissão fundir ou dividir tokens (ex.: --, números), manter o original.
+    const after=L.tokenizar(out).filter(t=>t.tipo!=='ws');
+    if (JSON.stringify(ts.map(normal))!==JSON.stringify(after.map(normal))) return sql;
+    return out;
+  }
+
+  function prepararSelect(sql) {
+    const ts=L.significativos(L.tokenizar(sql));
+    if (ts.length<5 || !L.ehNome(ts[0]) || ts[1].v!=='.' || !L.ehNome(ts[2])) return {sql,completado:false};
+    let depth=0;
+    for (let i=3;i<ts.length;i++) {
+      const t=ts[i]; if(t.v==='(') depth++; else if(t.v===')') depth--;
+      else if(depth===0 && t.up==='FROM') return {sql:'SELECT '+sql,completado:true};
+      else if(depth===0 && /^(SELECT|UPDATE|DELETE|INSERT|CREATE|ALTER|DROP|SET|EXEC)$/.test(t.up)) break;
+    }
+    return {sql,completado:false};
+  }
+
   function contarItens(sig, k) {
     let p = 0, n = 1, caso = 0;
     for (let j = k; j < sig.length; j++) {
@@ -216,5 +297,5 @@
     return n;
   }
 
-  G.SQLFormatador = { formatar, FUNCOES };
+  G.SQLFormatador = { formatar, prepararSelect, FUNCOES };
 })(typeof window !== 'undefined' ? window : globalThis);

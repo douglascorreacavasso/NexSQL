@@ -33,6 +33,17 @@ def ensure_optional(python: pathlib.Path) -> None:
         raise RuntimeError("Não foi possível instalar a interface local do NexSQL. Verifique internet e tente novamente.")
 
 
+def ensure_crypto(python: pathlib.Path) -> None:
+    try:
+        subprocess.run([str(python), "-c", "from cryptography.hazmat.primitives.ciphers.aead import AESGCM"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.CalledProcessError:
+        try:
+            log("Instalando dependência opcional de criptografia do cofre...")
+            subprocess.run([str(python), "-m", "pip", "install", "--disable-pip-version-check", "cryptography==46.0.4"], check=True, timeout=180)
+        except Exception:
+            log("Aviso: criptografia indisponível. O cofre permanecerá inacessível até instalar a dependência; não há abertura automática em texto claro.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--testar", action="store_true")
@@ -63,6 +74,7 @@ def main() -> int:
             log("Dados anteriores copiados, original preservado.")
         subprocess.run([str(python), "-c", "import servidor,sqlite3; assert sqlite3.connect(':memory:').execute('select 1').fetchone()==(1,)"], cwd=APP, env=env, check=True)
         log("Python e núcleo validados.")
+        ensure_crypto(python)
         if args.testar:
             return subprocess.call([str(python), "contrato.py"], cwd=APP, env=env)
         if args.instalar:

@@ -1,0 +1,6 @@
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.135s
+
+OK
+120 execuções SQLite com gabarito Python; paginação e NULL sobre colunas inteiras.
