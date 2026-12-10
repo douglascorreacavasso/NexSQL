@@ -20,6 +20,8 @@ def validar():
     jobs.append([sys.executable,'-m','unittest','discover','-s','testes','-p','test_tradutor_contextual.py'])
     if shutil.which('node'):jobs.append(['node','testes/t_pseudonimos.js'])
     if shutil.which('node'):jobs.extend([['node','testes/t_aula.js'],['node','testes/t_novos.js'],['node','testes/t_caso_corporativo.js'],['node','testes/t_investigacao_dinamica.js'],['node','testes/t_fotografias.js'],['node','testes/t_grafo.js'],['node','testes/t_linhagem.js'],['node','testes/t_cardinalidade.js'],['node','testes/t_temporal.js'],['node','testes/t_planejador.js'],['node','testes/t_autocritica.js'],['node','testes/t_evolucao.js'],['node','testes/t_preventivo.js'],['node','testes/t_auditoria.js'],['node','testes/t_intencao.js'],['node','testes/t_negocio.js'],['node','testes/t_causa_raiz.js'],['node','testes/t_filtros.js'],['node','testes/t_complexos.js'],['node','testes/t_receitas_investigativas.js'],['node','testes/t_hipoteses.js'],['node','testes/t_qualidade.js'],['node','testes/t_cooperacao.js']])
+    if shutil.which('node'):jobs.append(['node','testes/t_investigacao_direta.js'])
+    if shutil.which('node'):jobs.append(['node','testes/t_analise_rapida.js'])
     if shutil.which('node'):jobs.append(['node','testes/t_auditoria026.js'])
     if shutil.which('node'):jobs.append(['node','testes/t_traducao_pt.js'])
     jobs.append([sys.executable,'-m','unittest','discover','-s','testes','-p','test_traducao_pt.py'])

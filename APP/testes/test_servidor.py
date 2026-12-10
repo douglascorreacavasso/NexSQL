@@ -82,7 +82,7 @@ class Tests(unittest.TestCase):
    url=p.stdout.readline().strip();port=int(url.split(':')[-1].strip('/'));c=http.client.HTTPConnection('127.0.0.1',port,timeout=3)
    c.request('GET','/api/token');r=c.getresponse();token=json.loads(r.read())['token'];self.assertEqual(r.status,200)
    c.request('POST','/api/query',json.dumps({'sql':'SELECT 1'}),{'Content-Type':'application/json'});r=c.getresponse();self.assertEqual(r.status,403);r.read()
-   c.request('POST','/api/query',json.dumps({'sql':'SELECT 1'}),{'Content-Type':'application/json','X-SQLP-Token':token});r=c.getresponse();self.assertEqual(r.status,200);self.assertEqual(json.loads(r.read())['rows'],[[1]])
+   c.request('POST','/api/query',json.dumps({'sql':'SELECT 1'}),{'Content-Type':'application/json','X-SQLP-Token':token});r=c.getresponse();self.assertEqual(r.status,400);self.assertIn('Modo manual',json.loads(r.read())['error'])
    c.request('POST','/api/query',json.dumps({'sql':'SELECT 1'}),{'Content-Type':'application/json','X-SQLP-Token':token,'Origin':'https://outside.invalid'});r=c.getresponse();self.assertEqual(r.status,403);r.read();c.close()
   finally:p.terminate();p.communicate(timeout=5)
 def tearDownModule():

@@ -3,6 +3,7 @@
 'use strict';
 (function (G) {
   const telas = [];
+  const bloqueadas = new Set(['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao','alterar','backups','versoes','auditoria','migracao','privacidade','aula','replica']);
   const guardar = (k, v) => { if (['ultimaEntrada','esquemaTexto','posEsquema'].includes(k)) return; try { localStorage.setItem('sqlp_' + k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento: segue sem lembrar */ } };
   const ler = (k, padrao) => { if (['ultimaEntrada','esquemaTexto','posEsquema'].includes(k)) return padrao; try { const v = localStorage.getItem('sqlp_' + k); return v === null ? padrao : JSON.parse(v); } catch (e) { return padrao; } };
 
@@ -10,7 +11,7 @@
     estado: { dialeto: 'auto', esquema: null, esquemaTexto: '' },
     guardar, ler,
     registrar(t) { telas.push(t); },
-    telas,
+    telas, bloqueadas,
     el(tag, attrs, ...filhos) {
       const e = document.createElement(tag);
       for (const [k, v] of Object.entries(attrs || {})) {
@@ -70,6 +71,8 @@
       return App.el('div', { class: 'tabela-rolo' }, t);
     },
     abrir(id, extra) {
+      if(bloqueadas.has(id)){App.aviso("Modo manual: gere o SQL e execute no seu sistema.");id="investigacao_direta";}
+      if(!telas.some(t=>t.id===id))return;
       for (const t of telas) {
         t._el.classList.toggle('ativa', t.id === id);
         t._bt.classList.toggle('ativa', t.id === id);
@@ -77,7 +80,7 @@
       const t = telas.find(x => x.id === id);
       if (t && t.aoAbrir) t.aoAbrir(extra);
       App.atual = id; guardar('tela', id);
-      const mode=document.getElementById('modo-atual');if(mode){const m=['mysql','sqlserver'].includes(id)?'BANCO REAL • leitura estruturada experimental':['arquivo','massivo'].includes(id)?'ARQUIVO • cópia em memória':id==='alterar'?'MODO ALTERAR • somente laboratório': ['consulta','comparar','busca','backups','aula','padroes','versoes'].includes(id)?'TESTE • dados sintéticos':'OFFLINE • análise e criação';mode.textContent=m;mode.dataset.mode=id;}
+      const mode=document.getElementById('modo-atual');if(mode){const m='MODO MANUAL · análise e geração · nenhuma execução de SQL';mode.textContent=m;mode.dataset.mode=id;}
       if(window.innerWidth<900){document.body.classList.add('nav-closed');document.getElementById('btNav').setAttribute('aria-expanded','false');}
       window.scrollTo(0, 0);
     },
@@ -90,17 +93,21 @@
     },
     iniciar() {
       const abas = document.getElementById('abas'), conteudo = document.getElementById('conteudo');
-      const sections=[['Análise e criação',['inicio','esquema','replica','clone','novo','investigar','investigacao_dinamica','negocio','glossario','tradutor_contextual','traducao_pt','dialetos','equivalencia','causa_raiz','complexos','planilha','json','massivo','auditoria','migracao']],['Consultas e dados',['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao']],['Controle e aprendizado',['alterar','backups','versoes','aula','grafo','receitas','auditoria_motores','cofre','config','ajuda','privacidade']]];
+      const sections=[['Análise e criação',['investigacao_direta','inicio','esquema','replica','clone','novo','investigar','investigacao_dinamica','negocio','glossario','tradutor_contextual','traducao_pt','dialetos','equivalencia','causa_raiz','complexos','planilha','json','massivo','auditoria','migracao']],['Consultas e dados',['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao']],['Controle e aprendizado',['alterar','backups','versoes','aula','grafo','receitas','auditoria_motores','cofre','config','ajuda','privacidade']]];
       const slots=new Map();for(const [label,ids] of sections){const group=App.el('div',{class:'nav-group'},App.el('div',{class:'nav-label'},label));abas.append(group);for(const id of ids)slots.set(id,group);}
       for (const t of telas) {
         t._el = App.el('section', { class: 'tela', id: 'tela-' + t.id });
         t._bt = App.el('button', { 'data-aba': t.id, onclick: () => App.abrir(t.id) }, `${t.icone} ${t.nome}`);
-        (slots.get(t.id)||abas).append(t._bt); conteudo.append(t._el);
+        if(!bloqueadas.has(t.id))(slots.get(t.id)||abas).append(t._bt); conteudo.append(t._el);
+        if(bloqueadas.has(t.id)){t._el.append(App.el('p',{},'Recurso legado indisponível no modo manual.'));continue;}
         try { t.montar(t._el); } catch (e) { t._el.append(App.el('div', { class: 'cartao' }, `Esta tela não abriu: ${e.message}`)); console.error(e); }
       }
+      const quick=abas.querySelector('[data-aba=investigacao_direta]');if(quick)quick.parentElement.insertBefore(quick,quick.parentElement.querySelector('button'));
+      for(const group of abas.querySelectorAll('.nav-group'))if(!group.querySelector('button'))group.remove();
       // Remove antigas entradas sensíveis gravadas pela V1.
       try { for (const k of ['ultimaEntrada','esquemaTexto','posEsquema']) localStorage.removeItem('sqlp_'+k); } catch(e) {}
       document.getElementById('btNav').addEventListener('click',()=>{const closed=document.body.classList.toggle('nav-closed');document.getElementById('btNav').setAttribute('aria-expanded',String(!closed));});
+      const top=document.getElementById('topo');if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>document.documentElement.style.setProperty('--nex-header-height',top.offsetHeight+'px')).observe(top);
       // estado salvo
       App.estado.dialeto = ler('dialeto', 'auto');
       const sel = document.getElementById('selDialeto'); sel.value = App.estado.dialeto;
@@ -117,7 +124,7 @@
         App.aviso(`Visual: ${ordem[i][0]}, texto ${ordem[i][1]}`);
       });
       document.addEventListener('keydown', e => { if (e.key === 'F1') { e.preventDefault(); if (G.Tour) G.Tour.iniciar('principal'); } });
-      App.abrir(ler('tela', 'inicio') && telas.some(t => t.id === ler('tela', 'inicio')) ? ler('tela', 'inicio') : 'inicio');
+      App.abrir('investigacao_direta');
       // Tutorial é iniciado somente pelo usuário (F1 ou botão).
     },
   };

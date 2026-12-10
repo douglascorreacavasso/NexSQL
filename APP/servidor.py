@@ -135,6 +135,18 @@ def graph(action=None,rule=None):
    g.execute('INSERT OR IGNORE INTO feedback(rule) VALUES(?)',(rule,));g.execute(f'UPDATE feedback SET {action}={action}+1 WHERE rule=?',(rule,))
   data={r[0]:r[1:] for r in g.execute('SELECT * FROM feedback')}
  return {'schema':'sqlp.feedback.v1 (não GEP oficial)','nodes':[{'id':'SQLP','type':'program'}]+[{'id':k,'type':'rule','label':v} for k,v in RULES.items()],'edges':[{'source':'SQLP','target':k,'relation':'feedback','positive':data.get(k,(0,0))[0],'negative':data.get(k,(0,0))[1],'weight':(data.get(k,(0,0))[0]+1)/(sum(data.get(k,(0,0)))+2),'source_type':'feedback_local','observations':sum(data.get(k,(0,0)))} for k in RULES]}
+# V37: the distributed HTTP interface only offers text/data processing.
+# Legacy laboratory functions remain in source for development, not callable from the app.
+MANUAL_ROUTES=frozenset({
+ '/api/investigation/memory','/api/investigation/security','/api/clone/infer',
+ '/api/clone/ocr','/api/recipes','/api/stream/sample','/api/design',
+ '/api/json/table','/api/json/repair','/api/json/rebuild','/api/export/xlsx','/api/graph',
+})
+def manual_dispatch(route,p):
+ if route not in MANUAL_ROUTES:
+  raise ValueError('Modo manual: NexSQL não executa consultas nem conecta ao banco. Copie o SQL, execute no seu sistema e cole o retorno.')
+ return dispatch(route,p)
+
 def dispatch(route,p):
  if route=='/api/investigation/memory':return cofre.memory(DATA/'investigacoes.sqlite',p)
  if route=='/api/investigation/security':return cofre.operate(DATA/'investigacoes.sqlite',p)
@@ -317,7 +329,7 @@ class Handler(SimpleHTTPRequestHandler):
      self.connection.settimeout(30);q=parse_qs(urlsplit(self.path).query);self.send_json(200,avancado.scan(self.rfile,n,strict_json,offset=int(q.get('offset',['0'])[0]),page_size=int(q.get('size',['5'])[0])));return
     finally:STREAM_LOCK.release()
    if not 0<n<=MAX:raise ValueError('Limite de 16 MB por requisição')
-   p=json.loads(self.rfile.read(n));r=dispatch(urlsplit(self.path).path,p);self.send_json(200,r)
+   p=json.loads(self.rfile.read(n));r=manual_dispatch(urlsplit(self.path).path,p);self.send_json(200,r)
   except (ValueError,KeyError,TypeError,sqlite3.Error,RecursionError,OverflowError) as e:self.send_json(400,{'error':str(e)})
   except Exception:self.send_json(500,{'error':'Falha interna; operação interrompida.'})
  def do_HEAD(self):

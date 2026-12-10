@@ -29,7 +29,7 @@
           el('h1', {}, 'Cole o SQL ou diga o que precisa'),
           el('p', { class: 'sub' }, 'Um clique: arruma a formatação, aponta os erros, sugere melhorias e comenta o que cada parte faz. Depois é só copiar.'),
           ta,
-          el('div', { class: 'botoes-grandes' }, btIr, btOp, btLimpar, el('span', { class: 'nota' }, 'Ctrl+Enter também funciona')),
+          el('div', { class: 'botoes-grandes' }, btIr, el('button',{class:'bt',onclick:()=>{App.abrir('investigacao_direta');const q=document.getElementById('nq-sql');if(q){q.value=ta.value;q.focus();}}},'🔎 Investigar SELECT'), btOp, btLimpar, el('span', { class: 'nota' }, 'Ctrl+Enter também funciona')),
           painelOp, exemplos),
         saida);
 

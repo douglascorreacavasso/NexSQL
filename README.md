@@ -1,4 +1,31 @@
-# NexSQL
+# NexSQL V37 — Desktop, modo manual
+
+**Cole o SELECT, clique em Analisar e acrescente o retorno somente quando necessário.** Aplicativo local Windows, sem execução de consultas pelo usuário dentro do programa e sem conexão ao banco de dados externo. O NexSQL gera SQL e interpreta os retornos que você executou e exportou no seu ambiente autorizado.
+
+![Tela atual da análise rápida](DOCUMENTACAO/PRINTS/01_analise_rapida.webp)
+
+## Começar
+1. Extraia o ZIP inteiro e execute `INICIAR.bat` (Windows 10/11).
+2. O inicializador verifica Python 3.11+, cria/reutiliza o ambiente local e instala pywebview quando necessário. Abre a janela própria NexSQL; o primeiro preparo pode exigir internet.
+3. A tela **Análise rápida** abre automaticamente. Cole o SQL (ou `Querry = Querry + ...`) e clique **Analisar** / Ctrl+Enter. Não exige cliente, ambiente, datas ou objetivo.
+4. Opcional: cole o retorno ou importe TXT/TSV/CSV, informe o erro ou a quantidade esperada, gere SELECTs por tabela e copie para executar externamente. Depois cole o novo retorno.
+5. Quando necessário, abra **Investigação avançada** para três listas e cruzamento, ou **Casos e memória** para manter histórico separado por cliente/ambiente. A correção é candidata; revise antes de executar.
+
+## Modo manual V37
+- 18 telas legadas dependentes de execução ou conexão ficam indisponíveis; seus fontes e documentação histórica permanecem no projeto. A interface HTTP usa uma lista de rotas permitidas e recusa consulta, conexão, alteração e execução de laboratório. O armazenamento interno do programa continua usando SQLite para suas próprias funções; não executa o SQL colado pelo usuário. O código de testes legados, fora da interface, permanece para manutenção com dados sintéticos.
+- Resultados vazios, status zero, duplicações integrais e por pessoa são distintos. As tabelas para amostragem são selecionáveis; os exemplos são editáveis, não um diagnóstico definitivo de cobertura.
+- 24 telas acessíveis, 31 capturas atuais, tema claro/escuro, topo fixo na rolagem, menu recolhível. Consulte [manual e relatório V37](DOCUMENTACAO/V37_MODO_MANUAL.md) e [galeria de prints](DOCUMENTACAO/PRINTS/README.md).
+- Verificação de interface: 1440×900 e 1024×768; 13 rotas bloqueadas; sem erros JS observados. Navegação localhost no Chromium bloqueada pelo ambiente de teste; captura com os mesmos HTML/CSS/JS incorporados e HTTP testado separadamente. Instalador/WebView2 Windows real não homologado aqui.
+
+## GitHub
+Envie o conteúdo da raiz deste ZIP (sem criar uma pasta adicional) ao repositório. O `index.html` da raiz é uma página de apresentação/download, não uma versão móvel ou web do aplicativo. Habilite Pages na branch desejada, pasta `/ (root)`. O arquivo `downloads/NexSQL_Windows.zip` contém o código e inicializador da versão V37. Não publique `APP/dados`, logs privados, credenciais ou exportações de clientes. O workflow em `.github/workflows/validar.yml` é para manutenção; não foi executado no GitHub nesta entrega.
+
+---
+
+## Histórico das versões anteriores
+Os registros abaixo descrevem versões anteriores, inclusive módulos de laboratório que foram desativados na distribuição V37. As instruções de execução e conexão antigas não se aplicam ao modo manual atual.
+
+### Base histórica
 
 Aplicativo local para Windows baseado no projeto **SQL Perspectiva**.
 
@@ -123,3 +150,15 @@ Novo painel de auditoria 033, 19 divergências corrigidas em 44 critérios (25/4
 
 ### Evolução 034 — consultas avançadas em português
 O tradutor contextual passa a suportar sintaxe explícita de DISTINCT, alternativas OR agrupadas, top N ordenado, EXISTS/NOT EXISTS por vínculo conhecido, HAVING, contagem de grupos, últimos registros com empates, total acumulado diário e comparação de períodos ISO. Exibe a intenção estruturada parcial e mantém bloqueio de ambiguidades. Consulte `DOCUMENTACAO/CASO_REAL_034.md`. Regressão 49/49; 360 comparações SQLite; 12 pedidos na interface Chromium. Não equivale a linguagem livre irrestrita nem homologação em banco real.
+
+## V35 — Investigação direta (10/12/2026)
+
+Nova tela **Análise e criação → Investigação direta**. Preserva o modo dinâmico e os outros módulos. Abra cliente/ambiente, cole SQL ou concatenação `Querry`, confirme objetivo atual/esperado, selecione tabelas e gere três SELECTs (período, status, cargo). Cole ou importe retornos TSV/CSV, cruze pela chave explícita, revise SQL candidato e adapte ao formato original. O modo CJF usa esquema conhecido e exige conferência; para outros esquemas, as amostras são editáveis, com aliases canônicos, correção localizada de MAX com chaves informadas e revisão manual para situações não reconhecidas. Nenhum comando é enviado ao banco. Não traduz status por suposição; zero é valor, não ausência. O histórico deste modo grava configuração e contagens somente com consentimento, isoladas por cliente/ambiente. Atribuições `SELECT @P = ...` não são resultsets no T-SQL nativo: valide o executor da aplicação.
+
+Testes: `node APP/testes/t_investigacao_direta.js`; `python APP/testes/test_ui_investigacao_direta.py` (Playwright + Chromium). O retorno real foi testado externamente, sem dados pessoais incluídos no ZIP. Consulte `DOCUMENTACAO/CASO_REAL_035.md`.
+
+## V36 — Análise rápida e progressiva
+
+Na tela **Investigação direta**, basta colar um SELECT (ou código concatenado) e clicar **Analisar**. A entrada não exige cliente, ambiente, objetivo, datas ou tabelas adicionais. Abra apenas as opções desejadas: resultado, mensagem de erro, quantidade esperada ou hipótese. O motor distingue linhas de pessoas distintas, identifica repetições e distribui status, inclusive zero e NULL. A investigação avançada V35 permanece recolhida; pode receber o SQL e o objetivo da análise rápida. Correções localizadas e amostras de tabelas são candidatas, não homologação. Não são executadas consultas nem gravados dados brutos pelo modo rápido.
+
+Testes: `node APP/testes/t_analise_rapida.js`; `python APP/testes/test_ui_analise_rapida.py`; regressão dirigida V35 em Node/Chromium. O retorno externo real, não incluído no pacote, apresentou 120 linhas e 12 pessoas distintas, diferença +1 frente à expectativa de 11. Não foi executado SQL Server real ou instalador Windows nesta rodada.

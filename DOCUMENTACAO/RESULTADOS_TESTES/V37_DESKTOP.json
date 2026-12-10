@@ -1,0 +1,15 @@
+{
+  "routes_blocked": 13,
+  "screens": 24,
+  "desktop_sizes": [
+    1440,
+    1024
+  ],
+  "js_errors": [],
+  "overflow": [],
+  "http_errors": [],
+  "screenshots": 31,
+  "sql_execution": false,
+  "transport": "inline (Chromium bloqueou navegação localhost; HTTP verificado separadamente)",
+  "utf16_import": "passou"
+}

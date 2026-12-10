@@ -17,3 +17,6 @@ Subtítulo técnico: **SQL Perspectiva**.
 
 ## Validação desta entrega
 A instalação e o ícone da barra de tarefas precisam de confirmação em Windows real. A compilação em DISTRIBUICAO é experimental; o ZIP inclui código e inicializador, não um EXE compilado. A janela usa WebView2; o servidor interno é encerrado quando a janela fecha.
+
+## V37 — modo manual
+A tela Análise rápida abre no início. O servidor local é somente o suporte da interface e da memória: as rotas de execução de SQL e conexão externa estão bloqueadas. A versão de download contém fonte e inicializador, não executável assinado. Dados existentes permanecem no diretório local; a atualização não os exclui.
