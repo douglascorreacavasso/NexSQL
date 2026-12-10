@@ -1,5 +1,5 @@
 {
-  "version": "37",
+  "version": "38",
   "files": [
     {
       "path": ".gitattributes",
@@ -8,8 +8,8 @@
     },
     {
       "path": ".github/workflows/validar.yml",
-      "size": 1038,
-      "sha256": "fe2d6d65c19ff9d6eef016e01c55ef391c6d4432eb503395136c51b8cd7c30f1"
+      "size": 1111,
+      "sha256": "82bc8ad31d9f330ddf098ebfa3a6755cdd80150c370d6a77682bd0156480cadc"
     },
     {
       "path": ".gitignore",
@@ -33,8 +33,8 @@
     },
     {
       "path": "APP/contrato.py",
-      "size": 4253,
-      "sha256": "be5b2616accc89d697960ab30eaed0aa3936539d1ed891a4258e5392d8931009"
+      "size": 4329,
+      "sha256": "1d4e9f3b5c972cd3503c47a357974b303f275c27e62d189ffd99eee0c9b12829"
     },
     {
       "path": "APP/correcoes_traducao.py",
@@ -153,8 +153,8 @@
     },
     {
       "path": "APP/testes/carregar.js",
-      "size": 936,
-      "sha256": "2af1b0f801a1eedb21fa0116877a8b0fe95b837a3631e14e83040c88b6d09dbe"
+      "size": 950,
+      "sha256": "7caff026c9c70f8147c0f018f37b9e5b61adbc1108db895520b8feaba76c6044"
     },
     {
       "path": "APP/testes/ciclos_v4.py",
@@ -305,6 +305,11 @@
       "path": "APP/testes/t_novos.js",
       "size": 1384,
       "sha256": "713e59aeaccf8a6706e40469b48fac5709817d15b90eed7a0a1e9b9c4e62ab99"
+    },
+    {
+      "path": "APP/testes/t_organizador.js",
+      "size": 4041,
+      "sha256": "ee3f72f58c42dfbbfecb1ddd978e9edb0a087ceea33eb35616fbda71eb15c93e"
     },
     {
       "path": "APP/testes/t_planejador.js",
@@ -632,6 +637,11 @@
       "sha256": "2f4caa71bb2877815cc9c121bd2e27c10d93aee75ae88ace6e5eafd967fb1a0a"
     },
     {
+      "path": "APP/testes/test_ui_v38.py",
+      "size": 9304,
+      "sha256": "4dce7c4dff6f6b22e77394fcd8e6f1976df3449b01e8286adbe2ff324fced0d0"
+    },
+    {
       "path": "APP/testes/test_v4.py",
       "size": 3895,
       "sha256": "56631c32c05dc8e5e1efe87aceeef5605d7367d94ce1eb96798705462e45d6b2"
@@ -653,8 +663,8 @@
     },
     {
       "path": "APP/web/css/estilo.css",
-      "size": 24980,
-      "sha256": "efbfe2c0441b2cd9dad4bba3602217d881dd4f789451d383db56833eb1548058"
+      "size": 25332,
+      "sha256": "495e14a62c118ed3a6110fbbdddcd3c269290c8f91e09c5739dfc8187dc8058a"
     },
     {
       "path": "APP/web/icone.png",
@@ -663,8 +673,8 @@
     },
     {
       "path": "APP/web/index.html",
-      "size": 5143,
-      "sha256": "c21318d14b34e6b2f1298e65fa306a33429116b6aab4d65955d8b071db1a7f30"
+      "size": 5192,
+      "sha256": "971b7685552cead881ddade6adb02c80536635a6a11671844f579b79e779f295"
     },
     {
       "path": "APP/web/js/app.js",
@@ -688,8 +698,8 @@
     },
     {
       "path": "APP/web/js/modulos/analise_rapida.js",
-      "size": 11692,
-      "sha256": "88fafc9bd206c0b5b1feb797673cd6beb66af88e4fc586e7fa1ffb0247349ac2"
+      "size": 14382,
+      "sha256": "6945ef26d063b87adb4e7d3d9941915f00e7a2787175882e02eafc0d78528115"
     },
     {
       "path": "APP/web/js/modulos/auditoria_motores.js",
@@ -758,8 +768,8 @@
     },
     {
       "path": "APP/web/js/modulos/inicio.js",
-      "size": 15057,
-      "sha256": "74ee058564d79cc7d2cec2080a5557c2bb26621a155e4d700d4470a0424a783f"
+      "size": 15421,
+      "sha256": "a8b56e27a0e812fc268215257db79e35f3de596712a02904aa567d14075ac3ea"
     },
     {
       "path": "APP/web/js/modulos/investigacao_dinamica.js",
@@ -798,8 +808,8 @@
     },
     {
       "path": "APP/web/js/nucleo/analise_rapida.js",
-      "size": 8626,
-      "sha256": "d010a5beb6ddce5b8259be607e37682e7bacf33f7e4bdffe3b7751b41e642074"
+      "size": 8597,
+      "sha256": "b8d1aa5ced407e683407c9c60c351f436db03e1491a6cc6744ca8bf239ad9d84"
     },
     {
       "path": "APP/web/js/nucleo/auditoria.js",
@@ -903,8 +913,8 @@
     },
     {
       "path": "APP/web/js/nucleo/investigacao_direta.js",
-      "size": 18496,
-      "sha256": "abef4097d6dfce260ffb0067b728c7dbfe73db4d4c931e62e5d3feb1b0d6f6e0"
+      "size": 20692,
+      "sha256": "60fe152a452567447d9b03247f3c44240b40602a8cc7f9487200ce8716758509"
     },
     {
       "path": "APP/web/js/nucleo/investigar.js",
@@ -930,6 +940,11 @@
       "path": "APP/web/js/nucleo/negocio.js",
       "size": 3019,
       "sha256": "e059fc4fc9fcc36b48e04a5bad45007839e45cd818f0f615c1c4f0926b1d37cf"
+    },
+    {
+      "path": "APP/web/js/nucleo/organizador.js",
+      "size": 6260,
+      "sha256": "0f0ec7a441b5b4711ebb9affdb997e593a4e06f2fd44c1a415380e606c6055ac"
     },
     {
       "path": "APP/web/js/nucleo/planejador.js",
@@ -1243,8 +1258,8 @@
     },
     {
       "path": "DOCUMENTACAO/INSTALACAO_EXECUCAO.md",
-      "size": 1258,
-      "sha256": "80c6047e4cb511430b4430ef49ec355490386d2484be3685d75469c7b3f49936"
+      "size": 1536,
+      "sha256": "1202e4238f33dd175d36ec7b0d1f1b9ee16293abc68559bee2283fb5e8d082b0"
     },
     {
       "path": "DOCUMENTACAO/INTERFACE.md",
@@ -1268,8 +1283,8 @@
     },
     {
       "path": "DOCUMENTACAO/PRINTS/01_analise_rapida.webp",
-      "size": 66558,
-      "sha256": "20ddb782f58ff451d296654ff2d61a7738d66487701cb2fbaabcb92a8b9ed1bc"
+      "size": 68868,
+      "sha256": "3bdc246741997334e98664958305e4991eb1cccd021dd7c5030107550ce055e6"
     },
     {
       "path": "DOCUMENTACAO/PRINTS/02_resultado_colado.webp",
@@ -1298,13 +1313,23 @@
     },
     {
       "path": "DOCUMENTACAO/PRINTS/07_tema_claro.webp",
-      "size": 70492,
-      "sha256": "18ca6a7b506e11cd42d7f44dec8dc44483177e374b707ebcee8ed4597f53a473"
+      "size": 73050,
+      "sha256": "3aaa521f131660003dabcff679acbf7b126bec1b3f586effd8cf512a0f658df6"
+    },
+    {
+      "path": "DOCUMENTACAO/PRINTS/08_organizar_select.webp",
+      "size": 66934,
+      "sha256": "a5c03f6156308cd7fe0d306b1d684883f14d76828c31731ee46373e01ea1c94b"
+    },
+    {
+      "path": "DOCUMENTACAO/PRINTS/09_organizar_querry.webp",
+      "size": 70744,
+      "sha256": "6c67a2c5c9d7faa9b1c997cde45aa98519231566b6d0280a46a6cc966992d352"
     },
     {
       "path": "DOCUMENTACAO/PRINTS/README.md",
-      "size": 1708,
-      "sha256": "40d610f78dfa67675d93cefd165046a8c24284283d5dcd28f855eda81911da0a"
+      "size": 1875,
+      "sha256": "1ccf53953af8941d4c4ac41af5aecb455f66adfe4b9d3415dbf6756e80da67c6"
     },
     {
       "path": "DOCUMENTACAO/PRINTS/tela_ajuda.webp",
@@ -1368,8 +1393,8 @@
     },
     {
       "path": "DOCUMENTACAO/PRINTS/tela_inicio.webp",
-      "size": 67834,
-      "sha256": "da9df9bd1e58fff3763e1a601312e564c1cf9f9e1c5c32b3854f534f5c1b61b2"
+      "size": 61024,
+      "sha256": "f5e73a147ffeb7d3f6a77063662099f93b90ff7884a9d1f0362a42a6a6840315"
     },
     {
       "path": "DOCUMENTACAO/PRINTS/tela_investigacao_dinamica.webp",
@@ -1378,8 +1403,8 @@
     },
     {
       "path": "DOCUMENTACAO/PRINTS/tela_investigacao_direta.webp",
-      "size": 66334,
-      "sha256": "ff94ea33e35aa635d2b24e8fb6c9a46bfec9771ae434e3e58f2e5c2939695ee3"
+      "size": 68804,
+      "sha256": "f484db1bf67c0cdbaabd5e7214911306378dae6f34edad1f0a8aaed71ddc8845"
     },
     {
       "path": "DOCUMENTACAO/PRINTS/tela_investigar.webp",
@@ -1897,6 +1922,16 @@
       "sha256": "202100f125f0817404cd6e152a96d1fd66ebf2d2010640df328ba6f98901707b"
     },
     {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V38_DESKTOP.json",
+      "size": 260,
+      "sha256": "e2d40faab6998e2ec0cf73728daedb59421b1156ae7c2b2045c2af20b49bc871"
+    },
+    {
+      "path": "DOCUMENTACAO/RESULTADOS_TESTES/V38_ORGANIZADOR.json",
+      "size": 78,
+      "sha256": "f7ab4a06308355b1b9c8948bf8637463e25477fcd937093a2dd91e419784d66f"
+    },
+    {
       "path": "DOCUMENTACAO/RESULTADOS_TESTES/V3_AVANCADO.txt",
       "size": 111,
       "sha256": "60d2862692122c392c5bc64a08be32fe44a96a561b33aa56073c12baf42abc02"
@@ -1952,14 +1987,19 @@
       "sha256": "e2f36ef7e307b09dd0e126cac400eedbb923717b4e58815bb7051c61a7af0799"
     },
     {
+      "path": "DOCUMENTACAO/V38_ORGANIZAR_SELECT.md",
+      "size": 3269,
+      "sha256": "340bbd7f039c48c1144663a8515eccf7f03b0fb91d68103bd2a5aaffafc41fb8"
+    },
+    {
       "path": "INICIAR.bat",
       "size": 2161,
       "sha256": "a5e130c6a76a748d09ef0d5544628756bae87b67ce6c1cd3e2f59beb7d8d9e18"
     },
     {
       "path": "README.md",
-      "size": 24639,
-      "sha256": "f17caa292223c3cb7210f7900546cb14b412c6ad5f194e7c6a1e46cc394e32ca"
+      "size": 25408,
+      "sha256": "0ea72febbf02986f8de4d6216e46e1c6ff58110d8b425b54964397573d48017f"
     },
     {
       "path": "assets/NexSQL.ico",
@@ -1982,9 +2022,14 @@
       "sha256": "1578abf92acb6790c26d34d2d2f65972b9a7497e62a22bc1d6b89dde12e204d6"
     },
     {
+      "path": "downloads/NexSQL_Windows.zip",
+      "size": 4203627,
+      "sha256": "1f81411f0e1980a70bfcef80335cc39fb4161110c9f686aea2675554efa7c805"
+    },
+    {
       "path": "index.html",
-      "size": 2823,
-      "sha256": "cc4a77659d63c9ba5caedeec377266d0d27665babbb14e1b34351dbcb9a7aa4c"
+      "size": 3028,
+      "sha256": "62b25b67f711a7caca17f4bcc0f383cf3961433e835b9e96ad56a3e6f5daa420"
     }
   ]
 }

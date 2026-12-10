@@ -308,3 +308,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 @media(min-width:900px){body{overflow-x:clip}#lateral{top:var(--nex-header-height,72px);max-height:calc(100vh - var(--nex-header-height,72px))}#nd-status{top:var(--nex-header-height,72px)}}
 #nq-output,#nq-queries,.nd-advanced{scroll-margin-top:calc(var(--nex-header-height,72px) + 16px)}#nq-output .achado{margin:8px 0}#nq-output.nq-stale{border:1px dashed var(--borda);padding:10px;border-radius:10px}
 @media(min-width:900px){body{height:auto;min-height:100vh}#topo{position:fixed;inset:0 0 auto 0;background:rgba(6,14,30,.96)}#workspace{padding-top:var(--nex-header-height,72px);min-height:100vh}html[data-tema=claro] #topo{background:rgba(235,244,255,.98)}html[data-tema=claro] #lateral{background:rgba(229,240,253,.93)}html[data-tema=claro] #abas button.ativa{color:var(--texto)}}
+
+/* V38: formatação independente; respeita os dois temas e o topo fixo. */
+#nq-format-panel[hidden],.nq-main button[hidden]{display:none!important}#nq-format-panel{scroll-margin-top:calc(var(--nex-header-height,72px) + 16px);margin-top:12px}#nq-formatted{min-height:200px;line-height:1.55;tab-size:4;resize:vertical}#nq-format-panel h3{margin-top:0}

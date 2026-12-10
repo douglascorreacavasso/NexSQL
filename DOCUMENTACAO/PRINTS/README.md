@@ -1,6 +1,14 @@
-# Galeria — NexSQL V37
+# Galeria — NexSQL V38
 
 Capturas do HTML/CSS/JS real em Chromium desktop (dados sintéticos, não montagens). O ambiente bloqueou a navegação localhost; a renderização foi feita em memória. A janela nativa Windows não foi capturada.
+
+## Organizar SELECT
+
+![Tela da formatação](08_organizar_select.webp)
+
+## Organizar código concatenado
+
+![Tela da formatação de Querry](09_organizar_querry.webp)
 
 ## Entrada principal
 

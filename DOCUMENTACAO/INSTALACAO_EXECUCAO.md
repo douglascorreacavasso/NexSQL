@@ -20,3 +20,6 @@ A instalação e o ícone da barra de tarefas precisam de confirmação em Windo
 
 ## V37 — modo manual
 A tela Análise rápida abre no início. O servidor local é somente o suporte da interface e da memória: as rotas de execução de SQL e conexão externa estão bloqueadas. A versão de download contém fonte e inicializador, não executável assinado. Dados existentes permanecem no diretório local; a atualização não os exclui.
+
+## V38 — organização independente
+A tela inicial oferece **Organizar SELECT** (Ctrl+Shift+Enter) e **Analisar** (Ctrl+Enter). A organização apenas gera uma prévia, sem análise, conexão ou execução. O instalador e o diretório de dados da V37 permanecem inalterados.

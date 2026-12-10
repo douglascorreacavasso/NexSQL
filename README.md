@@ -1,24 +1,30 @@
-# NexSQL V37 — Desktop, modo manual
+# NexSQL V38 — Desktop, organização independente
 
-**Cole o SELECT, clique em Analisar e acrescente o retorno somente quando necessário.** Aplicativo local Windows, sem execução de consultas pelo usuário dentro do programa e sem conexão ao banco de dados externo. O NexSQL gera SQL e interpreta os retornos que você executou e exportou no seu ambiente autorizado.
+**Cole o SELECT e escolha Organizar SELECT (só formatação) ou Analisar (diagnóstico).** Aplicativo local Windows, sem execução de consultas pelo usuário dentro do programa e sem conexão ao banco de dados externo. O NexSQL gera SQL e interpreta os retornos que você executou e exportou no seu ambiente autorizado.
 
 ![Tela atual da análise rápida](DOCUMENTACAO/PRINTS/01_analise_rapida.webp)
+
+## Novidades V38
+- **Organizar SELECT** na entrada principal e na tela Início: formata sem iniciar análise, sem alterar filtros, valores ou parâmetros. Prévia, copiar, aplicar e desfazer; Ctrl+Shift+Enter.
+- Preserva literais, comentários e identificadores; reconhece `Querry = Querry + ...`. A formatação é conservadora, sem alterar a capitalização. Casos ambíguos ou concatenações não reconhecidas são recusados, sem substituir o original.
+- Corrige seleção de tabelas de CTE, nomes entre colchetes, parâmetros dentro de literais e estado de resultados/arquivos alterados.
+- [Detalhes da V38](DOCUMENTACAO/V38_ORGANIZAR_SELECT.md) · [Prints atualizados](DOCUMENTACAO/PRINTS/README.md).
 
 ## Começar
 1. Extraia o ZIP inteiro e execute `INICIAR.bat` (Windows 10/11).
 2. O inicializador verifica Python 3.11+, cria/reutiliza o ambiente local e instala pywebview quando necessário. Abre a janela própria NexSQL; o primeiro preparo pode exigir internet.
-3. A tela **Análise rápida** abre automaticamente. Cole o SQL (ou `Querry = Querry + ...`) e clique **Analisar** / Ctrl+Enter. Não exige cliente, ambiente, datas ou objetivo.
+3. A tela **Análise rápida** abre automaticamente. Cole o SQL (ou `Querry = Querry + ...`) e clique **Analisar** / Ctrl+Enter ou **Organizar SELECT** / Ctrl+Shift+Enter. Não exige cliente, ambiente, datas ou objetivo.
 4. Opcional: cole o retorno ou importe TXT/TSV/CSV, informe o erro ou a quantidade esperada, gere SELECTs por tabela e copie para executar externamente. Depois cole o novo retorno.
 5. Quando necessário, abra **Investigação avançada** para três listas e cruzamento, ou **Casos e memória** para manter histórico separado por cliente/ambiente. A correção é candidata; revise antes de executar.
 
 ## Modo manual V37
 - 18 telas legadas dependentes de execução ou conexão ficam indisponíveis; seus fontes e documentação histórica permanecem no projeto. A interface HTTP usa uma lista de rotas permitidas e recusa consulta, conexão, alteração e execução de laboratório. O armazenamento interno do programa continua usando SQLite para suas próprias funções; não executa o SQL colado pelo usuário. O código de testes legados, fora da interface, permanece para manutenção com dados sintéticos.
 - Resultados vazios, status zero, duplicações integrais e por pessoa são distintos. As tabelas para amostragem são selecionáveis; os exemplos são editáveis, não um diagnóstico definitivo de cobertura.
-- 24 telas acessíveis, 31 capturas atuais, tema claro/escuro, topo fixo na rolagem, menu recolhível. Consulte [manual e relatório V37](DOCUMENTACAO/V37_MODO_MANUAL.md) e [galeria de prints](DOCUMENTACAO/PRINTS/README.md).
+- 24 telas acessíveis, 33 capturas atuais, tema claro/escuro, topo fixo na rolagem, menu recolhível. Consulte [manual e relatório V37](DOCUMENTACAO/V37_MODO_MANUAL.md) e [galeria de prints](DOCUMENTACAO/PRINTS/README.md).
 - Verificação de interface: 1440×900 e 1024×768; 13 rotas bloqueadas; sem erros JS observados. Navegação localhost no Chromium bloqueada pelo ambiente de teste; captura com os mesmos HTML/CSS/JS incorporados e HTTP testado separadamente. Instalador/WebView2 Windows real não homologado aqui.
 
 ## GitHub
-Envie o conteúdo da raiz deste ZIP (sem criar uma pasta adicional) ao repositório. O `index.html` da raiz é uma página de apresentação/download, não uma versão móvel ou web do aplicativo. Habilite Pages na branch desejada, pasta `/ (root)`. O arquivo `downloads/NexSQL_Windows.zip` contém o código e inicializador da versão V37. Não publique `APP/dados`, logs privados, credenciais ou exportações de clientes. O workflow em `.github/workflows/validar.yml` é para manutenção; não foi executado no GitHub nesta entrega.
+Envie o conteúdo da raiz deste ZIP (sem criar uma pasta adicional) ao repositório. O `index.html` da raiz é uma página de apresentação/download, não uma versão móvel ou web do aplicativo. Habilite Pages na branch desejada, pasta `/ (root)`. O arquivo `downloads/NexSQL_Windows.zip` contém o código e inicializador da versão V38. Não publique `APP/dados`, logs privados, credenciais ou exportações de clientes. O workflow em `.github/workflows/validar.yml` é para manutenção; não foi executado no GitHub nesta entrega.
 
 ---
 
