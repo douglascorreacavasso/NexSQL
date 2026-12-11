@@ -1,10 +1,17 @@
-# NexSQL V38 — Desktop, organização independente
+# NexSQL V39 — Desktop, Aula e base de conhecimento
 
-**Cole o SELECT e escolha Organizar SELECT (só formatação) ou Analisar (diagnóstico).** Aplicativo local Windows, sem execução de consultas pelo usuário dentro do programa e sem conexão ao banco de dados externo. O NexSQL gera SQL e interpreta os retornos que você executou e exportou no seu ambiente autorizado.
+**Cole o SELECT e escolha Organizar SELECT (só formatação) ou Analisar (diagnóstico).** Aplicativo local Windows, sem execução de SQL profissional e sem conexão ao banco de dados externo; Aula simula apenas dados fictícios. O NexSQL gera SQL e interpreta os retornos que você executou e exportou no seu ambiente autorizado.
 
 ![Tela atual da análise rápida](DOCUMENTACAO/PRINTS/01_analise_rapida.webp)
 
-## Novidades V38
+## Novidades V39
+- Regressão de 26 telas em 1440×900 e 1024×768, 13 rotas bloqueadas, 68 gabaritos e teste de conclusão do primeiro nível. [Capturas V39](DOCUMENTACAO/PRINTS/V39.md).
+- Aula reativada, trilha de 14 níveis, desafios, revisão, simulação didática e explicação estática passo a passo.
+- Tutorial atualizado; SQL profissional nunca é simulado automaticamente.
+- Central de conhecimento com 18 capítulos, FAQ, PDF V38 histórico, atualização V39, prompt NotebookLM e cálculo manual de indicadores.
+- [Atualização V39](APP/web/docs/Atualizacao_V39.md).
+
+## Novidades V38 (preservadas)
 - **Organizar SELECT** na entrada principal e na tela Início: formata sem iniciar análise, sem alterar filtros, valores ou parâmetros. Prévia, copiar, aplicar e desfazer; Ctrl+Shift+Enter.
 - Preserva literais, comentários e identificadores; reconhece `Querry = Querry + ...`. A formatação é conservadora, sem alterar a capitalização. Casos ambíguos ou concatenações não reconhecidas são recusados, sem substituir o original.
 - Corrige seleção de tabelas de CTE, nomes entre colchetes, parâmetros dentro de literais e estado de resultados/arquivos alterados.
@@ -17,14 +24,14 @@
 4. Opcional: cole o retorno ou importe TXT/TSV/CSV, informe o erro ou a quantidade esperada, gere SELECTs por tabela e copie para executar externamente. Depois cole o novo retorno.
 5. Quando necessário, abra **Investigação avançada** para três listas e cruzamento, ou **Casos e memória** para manter histórico separado por cliente/ambiente. A correção é candidata; revise antes de executar.
 
-## Modo manual V37
-- 18 telas legadas dependentes de execução ou conexão ficam indisponíveis; seus fontes e documentação histórica permanecem no projeto. A interface HTTP usa uma lista de rotas permitidas e recusa consulta, conexão, alteração e execução de laboratório. O armazenamento interno do programa continua usando SQLite para suas próprias funções; não executa o SQL colado pelo usuário. O código de testes legados, fora da interface, permanece para manutenção com dados sintéticos.
+## Histórico do modo manual V37 (a Aula foi reativada na V39)
+- Na V37, 18 telas legadas dependentes de execução ou conexão ficam indisponíveis; seus fontes e documentação histórica permanecem no projeto. A interface HTTP usa uma lista de rotas permitidas e recusa consulta, conexão, alteração e execução de laboratório. O armazenamento interno do programa continua usando SQLite para suas próprias funções; não executa o SQL colado pelo usuário. O código de testes legados, fora da interface, permanece para manutenção com dados sintéticos.
 - Resultados vazios, status zero, duplicações integrais e por pessoa são distintos. As tabelas para amostragem são selecionáveis; os exemplos são editáveis, não um diagnóstico definitivo de cobertura.
-- 24 telas acessíveis, 33 capturas atuais, tema claro/escuro, topo fixo na rolagem, menu recolhível. Consulte [manual e relatório V37](DOCUMENTACAO/V37_MODO_MANUAL.md) e [galeria de prints](DOCUMENTACAO/PRINTS/README.md).
+- Na V37/V38, 24 telas acessíveis, 33 capturas históricas, tema claro/escuro, topo fixo na rolagem, menu recolhível. Consulte [manual e relatório V37](DOCUMENTACAO/V37_MODO_MANUAL.md) e [galeria de prints](DOCUMENTACAO/PRINTS/README.md).
 - Verificação de interface: 1440×900 e 1024×768; 13 rotas bloqueadas; sem erros JS observados. Navegação localhost no Chromium bloqueada pelo ambiente de teste; captura com os mesmos HTML/CSS/JS incorporados e HTTP testado separadamente. Instalador/WebView2 Windows real não homologado aqui.
 
 ## GitHub
-Envie o conteúdo da raiz deste ZIP (sem criar uma pasta adicional) ao repositório. O `index.html` da raiz é uma página de apresentação/download, não uma versão móvel ou web do aplicativo. Habilite Pages na branch desejada, pasta `/ (root)`. O arquivo `downloads/NexSQL_Windows.zip` contém o código e inicializador da versão V38. Não publique `APP/dados`, logs privados, credenciais ou exportações de clientes. O workflow em `.github/workflows/validar.yml` é para manutenção; não foi executado no GitHub nesta entrega.
+Envie o conteúdo da raiz deste ZIP (sem criar uma pasta adicional) ao repositório. O `index.html` da raiz é uma página de apresentação/download, não uma versão móvel ou web do aplicativo. Habilite Pages na branch desejada, pasta `/ (root)`. O arquivo `downloads/NexSQL_Windows.zip` contém o código e inicializador da versão V39. Não publique `APP/dados`, logs privados, credenciais ou exportações de clientes. O workflow em `.github/workflows/validar.yml` é para manutenção; não foi executado no GitHub nesta entrega.
 
 ---
 

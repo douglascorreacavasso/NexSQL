@@ -1,4 +1,7 @@
-# Galeria — NexSQL V38
+# Galeria — NexSQL V39
+
+[Novas capturas V39: Aula, central e indicadores](V39.md). As imagens abaixo preservam os fluxos da V38 e foram atualizadas na regressão quando aplicável.
+
 
 Capturas do HTML/CSS/JS real em Chromium desktop (dados sintéticos, não montagens). O ambiente bloqueou a navegação localhost; a renderização foi feita em memória. A janela nativa Windows não foi capturada.
 

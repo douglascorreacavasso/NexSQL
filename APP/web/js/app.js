@@ -3,9 +3,10 @@
 'use strict';
 (function (G) {
   const telas = [];
-  const bloqueadas = new Set(['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao','alterar','backups','versoes','auditoria','migracao','privacidade','aula','replica']);
-  const guardar = (k, v) => { if (['ultimaEntrada','esquemaTexto','posEsquema'].includes(k)) return; try { localStorage.setItem('sqlp_' + k, JSON.stringify(v)); } catch (e) { /* navegador sem armazenamento: segue sem lembrar */ } };
-  const ler = (k, padrao) => { if (['ultimaEntrada','esquemaTexto','posEsquema'].includes(k)) return padrao; try { const v = localStorage.getItem('sqlp_' + k); return v === null ? padrao : JSON.parse(v); } catch (e) { return padrao; } };
+  const bloqueadas = new Set(['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao','alterar','backups','versoes','auditoria','migracao','privacidade','replica']);
+  const memoriaSessao = new Map();
+  const guardar = (k, v) => { if (['ultimaEntrada','esquemaTexto','posEsquema'].includes(k)) return; try { localStorage.setItem('sqlp_' + k, JSON.stringify(v)); } catch (e) { memoriaSessao.set(k,JSON.stringify(v)); } };
+  const ler = (k, padrao) => { if (['ultimaEntrada','esquemaTexto','posEsquema'].includes(k)) return padrao; try { const v = localStorage.getItem('sqlp_' + k); return v === null ? padrao : JSON.parse(v); } catch (e) { return memoriaSessao.has(k)?JSON.parse(memoriaSessao.get(k)):padrao; } };
 
   const App = {
     estado: { dialeto: 'auto', esquema: null, esquemaTexto: '' },
@@ -73,6 +74,7 @@
     abrir(id, extra) {
       if(bloqueadas.has(id)){App.aviso("Modo manual: gere o SQL e execute no seu sistema.");id="investigacao_direta";}
       if(!telas.some(t=>t.id===id))return;
+      const anterior=telas.find(t=>t.id===App.atual);if(anterior && anterior.id!==id && anterior.aoSair)anterior.aoSair();
       for (const t of telas) {
         t._el.classList.toggle('ativa', t.id === id);
         t._bt.classList.toggle('ativa', t.id === id);
@@ -80,7 +82,7 @@
       const t = telas.find(x => x.id === id);
       if (t && t.aoAbrir) t.aoAbrir(extra);
       App.atual = id; guardar('tela', id);
-      const mode=document.getElementById('modo-atual');if(mode){const m='MODO MANUAL · análise e geração · nenhuma execução de SQL';mode.textContent=m;mode.dataset.mode=id;}
+      const mode=document.getElementById('modo-atual');if(mode){const m=id==='aula'?'MODO AULA · simulação local em dados fictícios · sem conexão externa':'MODO MANUAL · análise e geração · execute SQL no seu sistema autorizado';mode.textContent=m;mode.dataset.mode=id;}
       if(window.innerWidth<900){document.body.classList.add('nav-closed');document.getElementById('btNav').setAttribute('aria-expanded','false');}
       window.scrollTo(0, 0);
     },
@@ -93,7 +95,7 @@
     },
     iniciar() {
       const abas = document.getElementById('abas'), conteudo = document.getElementById('conteudo');
-      const sections=[['Análise e criação',['investigacao_direta','inicio','esquema','replica','clone','novo','investigar','investigacao_dinamica','negocio','glossario','tradutor_contextual','traducao_pt','dialetos','equivalencia','causa_raiz','complexos','planilha','json','massivo','auditoria','migracao']],['Consultas e dados',['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao']],['Controle e aprendizado',['alterar','backups','versoes','aula','grafo','receitas','auditoria_motores','cofre','config','ajuda','privacidade']]];
+      const sections=[['Análise e criação',['investigacao_direta','inicio','esquema','replica','clone','novo','investigar','investigacao_dinamica','negocio','glossario','tradutor_contextual','traducao_pt','dialetos','equivalencia','causa_raiz','complexos','planilha','json','massivo','auditoria','migracao']],['Consultas e dados',['consulta','comparar','busca','arquivo','conexoes','mysql','sqlserver','padroes','visualsql','otimizacao']],['Controle e aprendizado',['alterar','backups','versoes','aula','grafo','receitas','auditoria_motores','cofre','conhecimento','config','ajuda','privacidade']]];
       const slots=new Map();for(const [label,ids] of sections){const group=App.el('div',{class:'nav-group'},App.el('div',{class:'nav-label'},label));abas.append(group);for(const id of ids)slots.set(id,group);}
       for (const t of telas) {
         t._el = App.el('section', { class: 'tela', id: 'tela-' + t.id });

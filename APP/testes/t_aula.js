@@ -10,3 +10,5 @@ for(const d of ['sqlserver','mysql'])for(const n of C.SQLAulaConteudo.NIVEIS)n.e
   catch(err){ruim++;console.log('ERRO',d,n.id,i,err.message,'\n   ',g);}
 });
 console.log('gabaritos ok:',ok,'erros:',ruim);
+
+if(ruim||ok!==68)process.exitCode=1;
