@@ -3,7 +3,7 @@ from unittest.mock import patch
 import cofre as c, memoria_investigativa as m, servidor as s
 class Cofre(unittest.TestCase):
  def setUp(self):
-  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=pathlib.Path(self.tmp.name)/'investigacoes.sqlite';self.v=self.p.with_suffix('.nexvault');self.pw='Senha forte teste 2026!';self.ctx={'cliente':'Cliente X','ambiente':'Prod'};self.addCleanup(c.SESSION.clear)
+  self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=pathlib.Path(self.tmp.name).resolve()/'investigacoes.sqlite';self.v=self.p.with_suffix('.nexvault');self.pw='Senha forte teste 2026!';self.ctx={'cliente':'Cliente X','ambiente':'Prod'};self.addCleanup(c.SESSION.clear)
  def enable(self):return c.operate(self.p,dict(action='enable',password=self.pw,repeat=self.pw,confirm='ATIVAR COFRE'))
  def save(self,**kw):return c.memory(self.p,dict(self.ctx,action='save',titulo='Caso',observado='2026-01-01',data={'sql':'SELECT 1','conclusao':'CANARIO_PRIVADO_NEXSQL'},**kw))
  def test_migrate_lock_reopen(self):
