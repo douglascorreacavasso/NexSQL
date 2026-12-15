@@ -18,8 +18,8 @@
 - [Detalhes da V38](DOCUMENTACAO/V38_ORGANIZAR_SELECT.md) · [Prints atualizados](DOCUMENTACAO/PRINTS/README.md).
 
 ## Começar
-1. Extraia o ZIP inteiro e execute `INICIAR.bat` (Windows 10/11).
-2. O inicializador verifica Python 3.11+, cria/reutiliza o ambiente local e instala pywebview quando necessário. Abre a janela própria NexSQL; o primeiro preparo pode exigir internet.
+1. Baixe [Instalar_Windows.exe](Instalar_Windows.exe) na raiz (Windows 10/11 x64, candidato 39.0.1).
+2. Execute o mesmo instalador para instalar, atualizar ou reparar. Python incorporado; requer WebView2 Runtime. [CI Windows aprovada](https://github.com/douglascorreacavasso/NexSQL/actions/runs/49486568118): instalação, atualização de empacotamento, reparo, autoteste HTTP do EXE, bloqueio de SQL profissional e preservação de fixture externa. Sem assinatura digital; abertura GUI, migração real de dados do BAT legado e rollback integral pendentes. O ZIP antigo é somente alternativa de desenvolvimento.
 3. A tela **Análise rápida** abre automaticamente. Cole o SQL (ou `Querry = Querry + ...`) e clique **Analisar** / Ctrl+Enter ou **Organizar SELECT** / Ctrl+Shift+Enter. Não exige cliente, ambiente, datas ou objetivo.
 4. Opcional: cole o retorno ou importe TXT/TSV/CSV, informe o erro ou a quantidade esperada, gere SELECTs por tabela e copie para executar externamente. Depois cole o novo retorno.
 5. Quando necessário, abra **Investigação avançada** para três listas e cruzamento, ou **Casos e memória** para manter histórico separado por cliente/ambiente. A correção é candidata; revise antes de executar.
