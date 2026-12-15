@@ -1,0 +1,10 @@
+{
+  "source_commit": "8351c4aa9b047a7104c0824aee8672f80b932711",
+  "bytes": 27234312,
+  "os": "windows",
+  "status": "candidato_testado_ci",
+  "arch": "x64",
+  "version": "39.0.1",
+  "sha256": "494811bc0108029bdb112c0ad6a452b6f9322c4340336cb7724ff75424c760a3",
+  "artifact": "Instalar_Windows.exe"
+}
