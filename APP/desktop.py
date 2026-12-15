@@ -38,10 +38,36 @@ def set_native_icon(window):
                 handle=u.LoadImageW(None,str(ICON),1,size,size,0x10)
                 if handle: u.SendMessageW(hwnd,0x80,kind,handle)
 
+def self_test(servidor):
+    import json
+    from urllib.request import urlopen, Request
+    from urllib.error import HTTPError
+    server=ThreadingHTTPServer(('127.0.0.1',0),servidor.Handler)
+    worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
+    origin=f'http://127.0.0.1:{server.server_port}'
+    try:
+        with urlopen(origin+'/',timeout=10) as r:
+            if r.status!=200 or len(r.read())<500:raise RuntimeError('Interface ausente')
+        with urlopen(origin+'/api/token',timeout=10) as r:
+            token=json.load(r)['token']
+        req=Request(origin+'/api/query',data=b'{"sql":"SELECT 1"}',headers={'X-SQLP-Token':token,'Content-Type':'application/json','Origin':origin})
+        try:
+            with urlopen(req,timeout=10):raise RuntimeError('Rota profissional indevidamente habilitada')
+        except HTTPError as exc:
+            if exc.code not in (400,403,404):raise
+        report=pathlib.Path(os.environ['SQLP_DATA_DIR'])/'installer-self-test.json'
+        report.parent.mkdir(parents=True,exist_ok=True)
+        report.write_text(json.dumps({'ok':True,'interface':True,'professional_query_blocked':True}),encoding='utf-8')
+        return 0
+    finally:
+        server.shutdown();server.server_close();worker.join(timeout=5)
+
 def main():
     configure_windows()
-    import webview
     import servidor
+    if '--self-test' in sys.argv:
+        return self_test(servidor)
+    import webview
     server=ThreadingHTTPServer(('127.0.0.1',0),servidor.Handler)
     worker=threading.Thread(target=server.serve_forever,daemon=True)
     worker.start()
