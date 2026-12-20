@@ -7,5 +7,6 @@
     "*.exe"
   ],
   "prerelease": true,
-  "observacao": "Instalador único candidato PTSA."
+  "observacao": "Instalador único candidato PTSA.",
+  "revisao": 2
 }
