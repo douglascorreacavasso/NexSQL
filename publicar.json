@@ -1,0 +1,11 @@
+{
+  "nome": "NexSQL",
+  "versao": "0.1.0",
+  "fonte": "ptsa-windows.yml",
+  "artefato": "NexSQL-Windows-x64-candidato",
+  "arquivos": [
+    "*.exe"
+  ],
+  "prerelease": true,
+  "observacao": "Instalador único candidato PTSA."
+}
