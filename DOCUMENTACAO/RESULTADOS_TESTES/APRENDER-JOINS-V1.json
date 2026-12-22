@@ -1,0 +1,43 @@
+{
+  "treino_esquemas": 4,
+  "revisoes": 12,
+  "holdout_esquemas": 5,
+  "linhas": [
+    {
+      "schema": "holdout0",
+      "baseline": false,
+      "aprender": true,
+      "perfil": true
+    },
+    {
+      "schema": "holdout1",
+      "baseline": false,
+      "aprender": true,
+      "perfil": true
+    },
+    {
+      "schema": "holdout2",
+      "baseline": true,
+      "aprender": true,
+      "perfil": true
+    },
+    {
+      "schema": "holdout3",
+      "baseline": false,
+      "aprender": true,
+      "perfil": true
+    },
+    {
+      "schema": "holdout4",
+      "baseline": false,
+      "aprender": true,
+      "perfil": true
+    }
+  ],
+  "baseline_bfs": 1,
+  "baseline_perfil": 5,
+  "candidato": 5,
+  "grafo_inalterado": true,
+  "sql_somente_leitura": true,
+  "escopo": "SQLite com esquemas sintéticos e API real; não valida dados atuais, filtros ou outros bancos"
+}

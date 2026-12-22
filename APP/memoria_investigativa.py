@@ -49,9 +49,13 @@ def operate_db(db,p):
         graph=grafo_relacional.build([('sessao',0,'','',json.dumps({'plano':{'relacoes':[relation]}}))])
         if len(graph['edges'])!=1:raise ValueError('Relação ambígua ou não suportada.')
         return {'cardinality':grafo_relacional.cardinality_probe(graph['edges'][0])}
-    if op=='graph':
+    if op in ('graph','graph_rank'):
         rows=db.execute('SELECT id,rev,observado,titulo,dados FROM casos k WHERE cliente=? AND ambiente=? AND rev=(SELECT MAX(rev) FROM casos WHERE id=k.id) ORDER BY observado DESC, recebido DESC',(c,a))
         graph=grafo_relacional.build(list(rows)+engenharia_reversa.graph_rows(engenharia_reversa.latest(db,c,a)))
+        if op=='graph_rank':
+            from aprender_joins import rank
+            return rank(graph,p.get('from'),p.get('to'),p.get('reviews',[]))
+
         if p.get('edge'):
             e=next((e for e in graph['edges'] if e['id']==p['edge']),None)
             if not e:raise ValueError('Relação não encontrada neste contexto atual.')
