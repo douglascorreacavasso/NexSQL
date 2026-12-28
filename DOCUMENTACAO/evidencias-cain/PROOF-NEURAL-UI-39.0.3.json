@@ -1,0 +1,12 @@
+{
+  "real_http_ui": true,
+  "alternatives": 3,
+  "automatic_mismatch": true,
+  "feedback": true,
+  "manual_neural_evidence_cold_start": true,
+  "original_unchanged": true,
+  "stale_guard": true,
+  "external_sent": 0,
+  "blocked_antivirus": 1,
+  "page_errors": 0
+}
