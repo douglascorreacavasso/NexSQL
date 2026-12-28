@@ -55,19 +55,26 @@ def self_test(servidor):
             with urlopen(req,timeout=10):raise RuntimeError('Rota profissional indevidamente habilitada')
         except HTTPError as exc:
             if exc.code not in (400,403,404):raise
-        cain_ok=None
+        cain_ok=None;neural_ok=None
         if os.environ.get('NEXSQL_CAIN_QA')=='1':
             def post(route,p):
                 req=Request(origin+route,data=json.dumps(p).encode(),headers={'X-SQLP-Token':token,'Content-Type':'application/json','Origin':origin})
                 with urlopen(req,timeout=20) as resp:return json.load(resp)
-            x=post('/api/cain/design',{'table':'fixture','column':'k','dialect':'sqlite','reason':'mismatch'})
+            import secrets
+            n=10000+secrets.randbelow(1000000)
+            x=post('/api/cain/design',{'table':'fixture_'+secrets.token_hex(6),'column':'k','dialect':'sqlite','reason':'mismatch','descriptors':[.3,.25,.25,.5,.01,.25,1,.08]})
             if x['status']!='proposed' or len(x['alternatives'])!=3:raise RuntimeError('CAIN frozen recusou desenho')
             y=post('/api/cain/feedback',{'receipt':x['alternatives'][0]['receipt'],'ok':True})
             if y['status']!='recorded':raise RuntimeError('Feedback CAIN frozen não gravado')
             cain_ok=True
+            exact={'total_rows':n+3,'null_rows':1,'distinct_keys':n,'duplicate_rows':2}
+            evidence=[{'receipt':a['receipt'],'counts':{k:exact[k] for k in ['total_rows',*a['metrics']]}} for a in x['alternatives']]
+            result=post('/api/cain/validate-manual',{'batch':x['batch'],'same_snapshot':True,'results':evidence})
+            neural_ok=result['consistent'] and result['neural']['status']=='cold_start'
+            if not neural_ok:raise RuntimeError('CAIN neural cold-start não comprovado no EXE')
         report=pathlib.Path(os.environ['SQLP_DATA_DIR'])/'installer-self-test.json'
         report.parent.mkdir(parents=True,exist_ok=True)
-        report.write_text(json.dumps({'ok':True,'interface':True,'professional_query_blocked':True,'cain24_manual_only':cain_ok}),encoding='utf-8')
+        report.write_text(json.dumps({'ok':True,'interface':True,'professional_query_blocked':True,'cain24_manual_only':cain_ok,'cain24_neural_cold_start':neural_ok}),encoding='utf-8')
         return 0
     finally:
         server.shutdown();server.server_close();worker.join(timeout=5)

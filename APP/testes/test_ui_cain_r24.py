@@ -34,6 +34,12 @@ with TemporaryDirectory(prefix="nexsql-cain-ui-") as t:
    for q in f('cain').locator('pre').all():assert 'COUNT(' in q.inner_text() and 'SELECT' in q.inner_text()
    f('cain').get_by_role('button',name='Útil',exact=True).first.click()
    expect(f('status')).to_contain_text('registrada: 1')
+   expected={'total_rows':'3','null_rows':'0','distinct_keys':'2','duplicate_rows':'1'}
+   for field in f('cain').locator('input[type=number]').all():field.fill(expected[field.get_attribute('placeholder')])
+   f('cain').locator('input[type=checkbox]').check()
+   f('cain').get_by_role('button',name='Validar contagens para CAIN').click()
+   expect(f('cain')).to_contain_text('Evidência coerente; rede cold_start; amostras 1')
+
    assert f('corrected').input_value()==''
    assert f('sql').input_value()=='SELECT STD_ID_PERSON, status FROM items'
    page.screenshot(path=str(root.parent/'QA-NEXSQL-CAIN.png'),full_page=True,animations='disabled')
@@ -43,7 +49,7 @@ with TemporaryDirectory(prefix="nexsql-cain-ui-") as t:
    assert not errs,errs
    assert all(x.startswith('http://me.kis.v2.scr.kaspersky-labs.com/') for x in ext),ext
    b.close()
-   proof={"real_http_ui":True,"alternatives":3,"automatic_mismatch":True,"feedback":True,"original_unchanged":True,"stale_guard":True,"external_sent":0,"blocked_antivirus":len(ext),"page_errors":len(errs)}
+   proof={"real_http_ui":True,"alternatives":3,"automatic_mismatch":True,"feedback":True,"manual_neural_evidence_cold_start":True,"original_unchanged":True,"stale_guard":True,"external_sent":0,"blocked_antivirus":len(ext),"page_errors":len(errs)}
    (root.parent/'PROOF-UI.json').write_text(json.dumps(proof,indent=2),'utf-8')
    print(json.dumps(proof))
  finally:s.shutdown();s.server_close();th.join(5)

@@ -33,18 +33,18 @@ function Check([string]$version) {
   if (!$p.WaitForExit(90000)) { $p.Kill(); throw 'Self-test timeout' }
   if ($p.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Self-test failed' }
   $result=Get-Content $report -Raw | ConvertFrom-Json
-  if (!$result.ok -or !$result.professional_query_blocked -or !$result.cain24_manual_only) { throw 'Manual-mode contract failed' }
+  if (!$result.ok -or !$result.professional_query_blocked -or !$result.cain24_manual_only -or !$result.cain24_neural_cold_start) { throw 'Manual-mode contract failed' }
   Copy-Item $report (Join-Path $evidence "self-test-$version.json")
 }
-$old=Build '39.0.1'
+$old=Build '39.0.2'
 Install $old '01-install.log' @(('/DIR="'+$target+'"'))
-Check '39.0.1'
-$new=Build '39.0.2'
-Install $new '02-update.log'
 Check '39.0.2'
+$new=Build '39.0.3'
+Install $new '02-update.log'
+Check '39.0.3'
 Remove-Item (Join-Path $target 'NexSQL.exe')
 Install $new '03-repair.log'
-Check '39.0.2'
+Check '39.0.3'
 Install (Join-Path $target 'unins000.exe') '04-uninstall.log'
 if (Test-Path (Join-Path $target 'NexSQL.exe')) { throw 'Uninstall failed' }
 if ((Get-Content -Raw $fixture).Trim() -ne 'PTSA fixture') { throw 'Data removed' }

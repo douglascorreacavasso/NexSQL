@@ -23,12 +23,26 @@
    if(!meta||!column||!meta.colunas.some(c=>c.nome.toLowerCase()===column.toLowerCase())){cainPanel.hidden=false;cainPanel.replaceChildren(el('h3',{},'CAIN R24 — diagnóstico'),note('Não há coluna de chave confirmada em esquema e tabela do SELECT. Cole o esquema e o retorno para evitar adivinhar nomes.'));return;}
    const d=App.dialeto(sql.value);cainPanel.hidden=false;cainPanel.replaceChildren(el('h3',{},'CAIN R24 — diagnóstico adicional'),note('Buscando combinações de agregados com o esquema fornecido. Nenhuma consulta será executada.'));
    try{
-    const r=await cainApi('/api/cain/design',{table,column,dialect:d,reason});
+    const ar=a.result,clamp=v=>Math.max(0,Math.min(1,v||0));
+    const descriptors=ar&&ar.rows>0?[clamp(ar.expected?Math.abs((ar.expected.found||0)-ar.expected.n)/Math.max(1,ar.expected.found||0,ar.expected.n):0),
+      clamp(ar.missing/ar.rows),clamp((ar.extra||0)/ar.rows),clamp((ar.people||0)/ar.rows),clamp(ar.headers.length/200),
+      ({sqlite:.25,mysql:.5,mariadb:.5,sqlserver:.75,postgresql:1,postgres:1}[d]||0),reason==='mismatch'?1:0,clamp(a.inspection.tables.length/12)]:null;
+    const r=await cainApi('/api/cain/design',{table,column,dialect:d,reason,descriptors});
     if(stampBefore!==val()||schema!==App.estado.esquema){cainPanel.hidden=true;return;}
     cainPanel.replaceChildren(el('h3',{},'CAIN R24 — alternativas de diagnóstico'),note(r.note));
-    for(const a of r.alternatives){const card=el('div',{class:'cartao'},el('strong',{},a.metrics.join(' + ')),el('pre',{},a.sql),btn('Copiar diagnóstico',()=>{if(stampBefore===val()&&schema===App.estado.esquema)App.copiar(a.sql);else cainPanel.hidden=true}));
+    const resultsInput=[];for(const a of r.alternatives){const card=el('div',{class:'cartao'},el('strong',{},a.metrics.join(' + ')),el('pre',{},a.sql),btn('Copiar diagnóstico',()=>{if(stampBefore===val()&&schema===App.estado.esquema)App.copiar(a.sql);else cainPanel.hidden=true}));
      for(const ok of [true,false]){const f=btn(ok?'Útil':'Não útil',async()=>{try{if(stampBefore!==val()||schema!==App.estado.esquema)throw Error('Reanalise a entrada ou esquema.');const z=await cainApi('/api/cain/feedback',{receipt:a.receipt,ok});status.textContent='Experiência CAIN isolada registrada: '+z.total;}catch(e){status.textContent=e.message;}});card.append(f);}
+     if(r.batch){const counts={};for(const k of ['total_rows',...a.metrics]){const inp=el('input',{type:'number',min:'0',step:'1',class:'campo',placeholder:k});counts[k]=inp;card.append(el('label',{},k,inp));}resultsInput.push({receipt:a.receipt,counts});}
      cainPanel.append(card);}
+    if(r.batch){const confirm=el('input',{type:'checkbox'}),state=el('p',{role:'status',class:'nota'});
+      cainPanel.append(el('label',{},confirm,' Confirmo que executei manualmente os três diagnósticos sobre o mesmo snapshot autorizado.'),btn('Validar contagens para CAIN',async()=>{
+       try{if(stampBefore!==val()||schema!==App.estado.esquema||!confirm.checked)throw Error('Confirme o snapshot e mantenha a entrada original.');
+         const results=resultsInput.map(a=>({receipt:a.receipt,counts:Object.fromEntries(Object.entries(a.counts).map(([k,v])=>{if(!v.value.trim())throw Error('Preencha todas as contagens.');return[k,Number(v.value)]}))}));
+         const n=await cainApi('/api/cain/validate-manual',{batch:r.batch,same_snapshot:true,results});
+         state.textContent='Evidência '+(n.consistent?'coerente':'contraditória')+'; rede '+n.neural.status+'; amostras '+n.neural.count+'. Somente coerência aritmética, sem validação de origem.';
+       }catch(e){state.textContent=e.message;}
+      }),state);}
+
    }catch(e){if(stampBefore===val())cainPanel.append(note(e.message));}
   }
   const $=id=>root.querySelector('#nq-'+id), requireFresh=()=>{if(!last||stamp!==val())throw Error('Clique em Analisar para considerar as entradas atuais.');};const safe=f=>()=>{try{f();}catch(e){status.textContent=e.message;}};

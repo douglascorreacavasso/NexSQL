@@ -1,5 +1,5 @@
 #ifndef PackageVersion
-  #define PackageVersion "39.0.2"
+  #define PackageVersion "39.0.3"
 #endif
 [Setup]
 AppId=Douglas.NexSQL.App

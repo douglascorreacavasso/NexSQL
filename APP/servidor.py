@@ -141,7 +141,7 @@ MANUAL_ROUTES=frozenset({
  '/api/investigation/memory','/api/investigation/security','/api/clone/infer',
  '/api/clone/ocr','/api/recipes','/api/stream/sample','/api/design',
  '/api/json/table','/api/json/repair','/api/json/rebuild','/api/export/xlsx','/api/graph',
- '/api/cain/design','/api/cain/feedback',
+ '/api/cain/design','/api/cain/feedback','/api/cain/validate-manual',
 })
 from cain_design import Design
 CAIN_DESIGN=Design()
@@ -151,6 +151,7 @@ def manual_dispatch(route,p):
  return dispatch(route,p)
 
 def dispatch(route,p):
+ if route=='/api/cain/validate-manual':return CAIN_DESIGN.validate_manual(DATA,p)
  if route=='/api/cain/design':return CAIN_DESIGN.run(DATA,p)
  if route=='/api/cain/feedback':return CAIN_DESIGN.feedback(DATA,p)
  if route=='/api/investigation/memory':return cofre.memory(DATA/'investigacoes.sqlite',p)
