@@ -55,9 +55,19 @@ def self_test(servidor):
             with urlopen(req,timeout=10):raise RuntimeError('Rota profissional indevidamente habilitada')
         except HTTPError as exc:
             if exc.code not in (400,403,404):raise
+        cain_ok=None
+        if os.environ.get('NEXSQL_CAIN_QA')=='1':
+            def post(route,p):
+                req=Request(origin+route,data=json.dumps(p).encode(),headers={'X-SQLP-Token':token,'Content-Type':'application/json','Origin':origin})
+                with urlopen(req,timeout=20) as resp:return json.load(resp)
+            x=post('/api/cain/design',{'table':'fixture','column':'k','dialect':'sqlite','reason':'mismatch'})
+            if x['status']!='proposed' or len(x['alternatives'])!=3:raise RuntimeError('CAIN frozen recusou desenho')
+            y=post('/api/cain/feedback',{'receipt':x['alternatives'][0]['receipt'],'ok':True})
+            if y['status']!='recorded':raise RuntimeError('Feedback CAIN frozen não gravado')
+            cain_ok=True
         report=pathlib.Path(os.environ['SQLP_DATA_DIR'])/'installer-self-test.json'
         report.parent.mkdir(parents=True,exist_ok=True)
-        report.write_text(json.dumps({'ok':True,'interface':True,'professional_query_blocked':True}),encoding='utf-8')
+        report.write_text(json.dumps({'ok':True,'interface':True,'professional_query_blocked':True,'cain24_manual_only':cain_ok}),encoding='utf-8')
         return 0
     finally:
         server.shutdown();server.server_close();worker.join(timeout=5)

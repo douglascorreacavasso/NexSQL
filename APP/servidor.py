@@ -141,13 +141,18 @@ MANUAL_ROUTES=frozenset({
  '/api/investigation/memory','/api/investigation/security','/api/clone/infer',
  '/api/clone/ocr','/api/recipes','/api/stream/sample','/api/design',
  '/api/json/table','/api/json/repair','/api/json/rebuild','/api/export/xlsx','/api/graph',
+ '/api/cain/design','/api/cain/feedback',
 })
+from cain_design import Design
+CAIN_DESIGN=Design()
 def manual_dispatch(route,p):
  if route not in MANUAL_ROUTES:
   raise ValueError('Modo manual: NexSQL não executa consultas nem conecta ao banco. Copie o SQL, execute no seu sistema e cole o retorno.')
  return dispatch(route,p)
 
 def dispatch(route,p):
+ if route=='/api/cain/design':return CAIN_DESIGN.run(DATA,p)
+ if route=='/api/cain/feedback':return CAIN_DESIGN.feedback(DATA,p)
  if route=='/api/investigation/memory':return cofre.memory(DATA/'investigacoes.sqlite',p)
  if route=='/api/investigation/security':return cofre.operate(DATA/'investigacoes.sqlite',p)
  if route in ('/api/sqlserver/schema','/api/sqlserver/query'):

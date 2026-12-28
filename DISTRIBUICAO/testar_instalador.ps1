@@ -5,6 +5,7 @@ $compiler=Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
 if (!(Test-Path $compiler)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno Setup unavailable' } }
 $root=(Get-Location).Path
 $target=Join-Path $env:RUNNER_TEMP 'NexSQL teste instalado'
+$env:NEXSQL_CAIN_QA='1'
 $env:SQLP_DATA_DIR=Join-Path $env:RUNNER_TEMP 'NexSQL dados isolados'
 New-Item -ItemType Directory -Force $env:SQLP_DATA_DIR | Out-Null
 $fixture=Join-Path $env:SQLP_DATA_DIR 'ptsa-fixture.txt'
@@ -32,18 +33,18 @@ function Check([string]$version) {
   if (!$p.WaitForExit(90000)) { $p.Kill(); throw 'Self-test timeout' }
   if ($p.ExitCode -ne 0 -or !(Test-Path $report)) { throw 'Self-test failed' }
   $result=Get-Content $report -Raw | ConvertFrom-Json
-  if (!$result.ok -or !$result.professional_query_blocked) { throw 'Manual-mode contract failed' }
+  if (!$result.ok -or !$result.professional_query_blocked -or !$result.cain24_manual_only) { throw 'Manual-mode contract failed' }
   Copy-Item $report (Join-Path $evidence "self-test-$version.json")
 }
-$old=Build '39.0.0'
+$old=Build '39.0.1'
 Install $old '01-install.log' @(('/DIR="'+$target+'"'))
-Check '39.0.0'
-$new=Build '39.0.1'
-Install $new '02-update.log'
 Check '39.0.1'
+$new=Build '39.0.2'
+Install $new '02-update.log'
+Check '39.0.2'
 Remove-Item (Join-Path $target 'NexSQL.exe')
 Install $new '03-repair.log'
-Check '39.0.1'
+Check '39.0.2'
 Install (Join-Path $target 'unins000.exe') '04-uninstall.log'
 if (Test-Path (Join-Path $target 'NexSQL.exe')) { throw 'Uninstall failed' }
 if ((Get-Content -Raw $fixture).Trim() -ne 'PTSA fixture') { throw 'Data removed' }

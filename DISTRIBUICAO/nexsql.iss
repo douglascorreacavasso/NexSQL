@@ -1,5 +1,5 @@
 #ifndef PackageVersion
-  #define PackageVersion "39.0.1"
+  #define PackageVersion "39.0.2"
 #endif
 [Setup]
 AppId=Douglas.NexSQL.App
@@ -12,7 +12,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UsePreviousAppDir=yes
-CloseApplications=yes
+CloseApplications=no
 RestartApplications=no
 WizardStyle=modern
 Compression=lzma2
