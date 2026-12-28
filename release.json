@@ -1,10 +1,10 @@
 {
-  "artifact": "Instalar_Windows.exe",
-  "sha256": "37bab17fc7fa9b774edc9d26d7bd38f5f8bb5dd78b78d43b3fae04b99a694306",
-  "version": "39.0.2",
+  "bytes": 28672097,
+  "source_commit": "0cd0a725521a6aa18242cd6cd5ac6ab0b8da69dd",
   "status": "candidato_testado_ci",
-  "source_commit": "6c1cef5ffd18d8af5576e478e138a31109e3fa21",
-  "bytes": 28665724,
+  "artifact": "Instalar_Windows.exe",
+  "sha256": "e0ad74206e4e24bcd18c38745a1cfa0beedf2bdceea56c096c6f4db4b20eb140",
   "os": "windows",
+  "version": "39.0.3",
   "arch": "x64"
 }
