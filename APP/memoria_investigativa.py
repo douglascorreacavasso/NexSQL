@@ -23,6 +23,11 @@ def operate_db(db,p):
     correcoes_traducao.ensure(db)
     receitas_investigativas.ensure(db)
     op=p.get('action','list')
+    if op in ('sequence_case_start','sequence_case_view','sequence_case_accept'):
+        from nexsql_sequence_case_adapter import operate_case
+        req=p.get('request')
+        if set(p)!={'action','request'} or not isinstance(req,dict) or req.get('action')!=op.removeprefix('sequence_'):raise ValueError('Invalid sequence action envelope')
+        return operate_case(db,operate_db,req)
     if op=='scopes':
         return {'scopes':[{'cliente':a,'ambiente':b} for a,b in db.execute('SELECT cliente,ambiente FROM casos UNION SELECT cliente,ambiente FROM metadados UNION SELECT cliente,ambiente FROM negocio UNION SELECT cliente,ambiente FROM glossario UNION SELECT cliente,ambiente FROM dicionario UNION SELECT cliente,ambiente FROM correcoes_traducao ORDER BY cliente,ambiente')]}
     c,a=chave(p['cliente']),chave(p['ambiente'])
