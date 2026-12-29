@@ -1,0 +1,50 @@
+{
+  "schema": "nexsql-sequence-candidate-protocol.v1",
+  "created_utc": "2026-12-29T21:14:00.626425+00:00",
+  "baseline_sources": {
+    "memoria_investigativa.py": "d9f6414384fa1d00dd0bfbb062ec64fcdd4701781fcd8e420ca28d0910b3d898",
+    "receitas_investigativas.py": "12a59b8fd34505f8901b263d590e7b9366510ece2a858e57042fe0e2012f6797",
+    "estrategias.py": "b120f347127ce8f664e0611227b52a697ab31b0cd07eaed138eb0468a02ab4f6",
+    "web/js/nucleo/planejador.js": "422a43a8921aabc08a146d9673559d201809b0eefd82ab682df1cede4e095191",
+    "web/js/nucleo/investigacao_dinamica.js": "3b2d77b1d2e0af74d6bcb7124e2f63f402316eabb9214e3b29ed40aaec34d23f",
+    "web/js/nucleo/investigacao_direta.js": "60fe152a452567447d9b03247f3c44240b40602a8cc7f9487200ce8716758509",
+    "web/js/nucleo/lexer.js": "65a74ea42ec110b3b9a36b5f77d26b9374ee3aaa4e557273193acb2a9a46c1e1",
+    "cofre.py": "7b542b1ad04ac33ec6fa17f21fddc707a59a06b463140477ba905e3ecee80caa",
+    "testes/carregar.js": "7caff026c9c70f8147c0f018f37b9e5b61adbc1108db895520b8feaba76c6044"
+  },
+  "baseline": {
+    "generic_duplicate_tests": 2,
+    "next_after_empty": null,
+    "generic_independent_top_samples": 3,
+    "grouped_count_for_three_layers": false
+  },
+  "scope": "Synthetic fictional report/daily/review tables only; no client database, real data, production or code reuse of proprietary schemas. Explicit declared mapping; no dynamic SQL from result strings.",
+  "fixture": {
+    "target": "B",
+    "reference": "A",
+    "target_report_rows": 0,
+    "target_daily_rows": 3,
+    "target_review_rows": 3,
+    "target_approval_rows": 0,
+    "reference_report_rows": 2,
+    "reference_daily_rows": 2,
+    "reference_review_approved": 2
+  },
+  "planned_checks": [
+    "three grouped stages against read-only SQLite",
+    "manual result/replay and duplicate",
+    "existing SQL parser read-only generation",
+    "SQL Server parameterized text only",
+    "scope and snapshot mismatch",
+    "identifier namespace collation injection",
+    "write/query alteration",
+    "result instruction injection",
+    "incomplete/duplicate/negative results",
+    "stale and conflicting evidence",
+    "no-rule and reference ambiguity",
+    "inconsistent repeated snapshot",
+    "native case memory save/restore with ephemeral SQLite"
+  ],
+  "repository_baseline_commit": "c26cc970b5867bc1e603da2f0141ea333f9e843a",
+  "baseline_note": "Nine module contents match the published candidate baseline byte-for-byte. Server source was not executed by R1 and is excluded from this standalone R1 verification."
+}
