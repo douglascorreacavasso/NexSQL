@@ -97,7 +97,7 @@ def unlock(vault,blob,password):
     with closing(connect(raw)) as db:validate(db)
     SESSION[vault]=(key,salt,time.monotonic());return raw
 
-def write_ops(op):return op in ('save','delete') or op.endswith(('_save','_delete','_approve','_withdraw','_retire','_extract','_propose','_import'))
+def write_ops(op):return op in ('save','delete','sequence_case_start','sequence_case_accept') or op.endswith(('_save','_delete','_approve','_withdraw','_retire','_extract','_propose','_import'))
 
 def memory(path,p):
     path=path.resolve();vault=path.with_suffix('.nexvault')
