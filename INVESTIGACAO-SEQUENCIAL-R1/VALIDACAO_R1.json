@@ -1,0 +1,32 @@
+{
+  "schema": "nexsql-sequence-candidate-proof.v1",
+  "protocol_sha256": "e5dac6a919e588ae3bd34a06c51a018e2d5b3e853471c29732b101393d6de96e",
+  "candidate_sha256": "9243b73463328c2ebebf03f01a20e9a5937d448ef2aba8c018c97106518fdae0",
+  "memory_adapter_sha256": "9ce930b500dcb581ee195ea1d354a5c8071cb040ffcecf3778a2e6633fbb14d3",
+  "pre": {
+    "generated_duplicate_tests": 2,
+    "manual_top_samples": 3,
+    "next_after_empty": null,
+    "automatic_grouped_diagnostic": false
+  },
+  "post": {
+    "grouped_queries": 3,
+    "facts": 14,
+    "diagnostic": "coerente_com_regra_declarada",
+    "causality_proven": false,
+    "case_version_count": 4
+  },
+  "passed": 37,
+  "total": 37,
+  "sqlite_only_executed_in_memory": true,
+  "sqlserver_parser_only_no_real_connection": true,
+  "no_external_data": true,
+  "production_modified": false,
+  "installed": false,
+  "published": false,
+  "limitations": [
+    "Explicit declared schema/column/period/collation mapping is required; no inference of arbitrary schemas or customer rule definitions.",
+    "Hashes prove consistency, not authenticity of manually supplied results or source-rule provenance.",
+    "SQL Server syntax passed existing parser only; no real engine, no UI route, no deployment. Candidate case adapter uses injected existing memory API."
+  ]
+}
