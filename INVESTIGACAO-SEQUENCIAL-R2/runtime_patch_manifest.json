@@ -1,0 +1,14 @@
+{
+  "memoria_investigativa.py": {
+    "before_sha256": "d9f6414384fa1d00dd0bfbb062ec64fcdd4701781fcd8e420ca28d0910b3d898",
+    "after_sha256": "fa6ecd009ba849b4ba1d16573a20a625089ca0b607ca74e05c822c446e9c6271"
+  },
+  "cofre.py": {
+    "before_sha256": "7b542b1ad04ac33ec6fa17f21fddc707a59a06b463140477ba905e3ecee80caa",
+    "after_sha256": "44884f3ef047c6593f00ed12a65ed6f41964add1b6c27b7a5e30bbba73e82bab"
+  },
+  "servidor.py": {
+    "before_sha256": "b9caf667758b4a130e3ea18d86e2731161396bca473d5af21ec942008a15aead",
+    "after_sha256": "8e7ce89dcba6d89f1d8df4a5d4fca379a5a0eef659c3d596fb92d4732a68d2d3"
+  }
+}

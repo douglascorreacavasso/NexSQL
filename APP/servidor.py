@@ -138,7 +138,7 @@ def graph(action=None,rule=None):
 # V37: the distributed HTTP interface only offers text/data processing.
 # Legacy laboratory functions remain in source for development, not callable from the app.
 MANUAL_ROUTES=frozenset({
- '/api/investigation/memory','/api/investigation/security','/api/clone/infer',
+ '/api/investigation/memory','/api/investigation/security','/api/investigation/sequence','/api/clone/infer',
  '/api/clone/ocr','/api/recipes','/api/stream/sample','/api/design',
  '/api/json/table','/api/json/repair','/api/json/rebuild','/api/export/xlsx','/api/graph',
  '/api/cain/design','/api/cain/feedback','/api/cain/validate-manual',
@@ -154,6 +154,9 @@ def dispatch(route,p):
  if route=='/api/cain/validate-manual':return CAIN_DESIGN.validate_manual(DATA,p)
  if route=='/api/cain/design':return CAIN_DESIGN.run(DATA,p)
  if route=='/api/cain/feedback':return CAIN_DESIGN.feedback(DATA,p)
+ if route=='/api/investigation/sequence':
+  if not isinstance(p,dict) or p.get('action') not in ('case_start','case_view','case_accept'):raise ValueError('Invalid assisted sequence action')
+  return cofre.memory(DATA/'investigacoes.sqlite',{'action':'sequence_'+p['action'],'request':p})
  if route=='/api/investigation/memory':return cofre.memory(DATA/'investigacoes.sqlite',p)
  if route=='/api/investigation/security':return cofre.operate(DATA/'investigacoes.sqlite',p)
  if route in ('/api/sqlserver/schema','/api/sqlserver/query'):
@@ -335,7 +338,9 @@ class Handler(SimpleHTTPRequestHandler):
      self.connection.settimeout(30);q=parse_qs(urlsplit(self.path).query);self.send_json(200,avancado.scan(self.rfile,n,strict_json,offset=int(q.get('offset',['0'])[0]),page_size=int(q.get('size',['5'])[0])));return
     finally:STREAM_LOCK.release()
    if not 0<n<=MAX:raise ValueError('Limite de 16 MB por requisição')
-   p=json.loads(self.rfile.read(n));r=manual_dispatch(urlsplit(self.path).path,p);self.send_json(200,r)
+   route=urlsplit(self.path).path;raw=self.rfile.read(n)
+   p=strict_json(raw.decode('utf-8')) if route=='/api/investigation/sequence' else json.loads(raw)
+   r=manual_dispatch(route,p);self.send_json(200,r)
   except (ValueError,KeyError,TypeError,sqlite3.Error,RecursionError,OverflowError) as e:self.send_json(400,{'error':str(e)})
   except Exception:self.send_json(500,{'error':'Falha interna; operação interrompida.'})
  def do_HEAD(self):
